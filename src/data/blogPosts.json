@@ -29400,5 +29400,69 @@
     "reelPosted": false,
     "service": "Latest News",
     "category": "Latest News"
+  },
+  {
+    "id": "1796288707435",
+    "status": "published",
+    "slug": "boxx-finance-joins-the-nacfb",
+    "url": "https://boxxfinance.co.uk/insights/boxx-finance-joins-the-nacfb",
+    "title": "Boxx Finance Approved as an NACFB Member",
+    "excerpt": "Boxx Finance Ltd has been approved as a member of the National Association of Commercial Finance Brokers, member number 39886. Here is what the NACFB is, why we joined and what it means for clients.",
+    "metaTitle": "Boxx Finance Joins the NACFB",
+    "metaDescription": "Boxx Finance Ltd is now an NACFB member (39886). What the trade body does, why we joined, and what it does and does not change for bridging loan and development finance clients.",
+    "keywords": "NACFB member, commercial finance broker, bridging loan broker, Boxx Finance",
+    "date": "2026-12-03",
+    "publishedAt": "2026-12-03T19:06:07.934Z",
+    "author": "Mark Higgins",
+    "authorEmail": "mark@boxxfinance.co.uk",
+    "heroImage": "/images/hero/bridging-13.webp",
+    "service": "Bridging Finance",
+    "category": "Latest News",
+    "content": "<p>Boxx Finance has been approved as a member of the National Association of Commercial Finance Brokers, the UK trade body for commercial finance brokers. Membership was confirmed in November 2026, and our membership number is 39886.</p>\n<h2>What the NACFB is</h2>\n<p>The NACFB represents commercial finance brokers across the UK. It sets a code of practice its members work to, runs compliance standards and training, and acts as the link between brokers, lenders and government on how commercial lending works in practice.</p>\n<p>For a borrower, the useful part is the standard. Members are expected to work to the association's code, which covers how brokers handle clients, disclose fees and treat the people they deal with.</p>\n<h2>Why we joined</h2>\n<p>Two reasons, and neither is a badge for the website.</p>\n<p>The first is the standard itself. We arrange <a href='https://boxxfinance.co.uk/funding-solutions/bridging-loans'>bridging loans</a> and <a href='https://boxxfinance.co.uk/funding-solutions/development-finance'>development finance</a> for landlords, investors, developers and homeowners, often to a deadline and often when something has gone wrong elsewhere. That is a position of some responsibility, and an external body holding us to a published code is a reasonable thing for a client to expect.</p>\n<p>The second is the network. The NACFB sits between brokers and lenders, which matters when a case needs a lender outside the usual panel, or when criteria shift and the published position is already out of date.</p>\n<h2>What changes for clients</h2>\n<p>In day to day terms, very little, which is the honest answer. We arrange the same products across the same panel, with the same approach: the property, the timescale and how the loan gets repaid, in that order.</p>\n<p>What membership adds is accountability. There is now a body we answer to beyond ourselves, and a published standard a client can measure us against.</p>\n<h2>Our regulatory position, stated plainly</h2>\n<p>Trade body membership and financial regulation are different things, and it is worth separating them clearly. NACFB membership is not FCA authorisation and does not change our regulatory status. The footer of every page on this site sets out exactly what Boxx Finance Ltd is and is not authorised to do, and that, rather than any association logo, is the place to check it.</p>\n<h2>Talking to us</h2>\n<p>If you have a property purchase, a refinance, a scheme to fund or a deadline bearing down on you, the quickest route is still the same: tell us about the property and the timescale and we will tell you what is realistic. You can <a href='https://boxxfinance.co.uk/bridging-enquiry'>start a bridging loan enquiry</a> or <a href='https://boxxfinance.co.uk/development-finance-enquiry'>tell us about a development scheme</a>, or call 01236 702070.</p>\n<h2>Frequently Asked Questions</h2>\n<h3>What is the NACFB?</h3>\n<p>The National Association of Commercial Finance Brokers is the UK trade body for commercial finance brokers. It sets a code of practice for its members, runs compliance standards and training, and represents brokers to lenders and government.</p>\n<h3>What is Boxx Finance’s NACFB membership number?</h3>\n<p>Boxx Finance Ltd is NACFB member 39886, approved in November 2026.</p>\n<h3>Does NACFB membership mean Boxx Finance is FCA regulated?</h3>\n<p>No, they are separate things. NACFB membership is trade body membership with its own code of practice and compliance requirements. Our regulatory position is set out in full in the footer of every page on this site, and you should read it there rather than infer it from membership of any association.</p>\n<h3>Does this change how Boxx Finance works with clients?</h3>\n<p>No. We arrange bridging loans and development finance across a panel of lenders, exactly as before. Membership adds an external standard we are held to, and a direct line to the wider broker and lender network.</p>",
+    "schema": {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the NACFB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The National Association of Commercial Finance Brokers is the UK trade body for commercial finance brokers. It sets a code of practice for its members, runs compliance standards and training, and represents brokers to lenders and government."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Boxx Finance’s NACFB membership number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Boxx Finance Ltd is NACFB member 39886, approved in November 2026."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does NACFB membership mean Boxx Finance is FCA regulated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, they are separate things. NACFB membership is trade body membership with its own code of practice and compliance requirements. Our regulatory position is set out in full in the footer of every page on this site, and you should read it there rather than infer it from membership of any association."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this change how Boxx Finance works with clients?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. We arrange bridging loans and development finance across a panel of lenders, exactly as before. Membership adds an external standard we are held to, and a direct line to the wider broker and lender network."
+          }
+        }
+      ]
+    },
+    "relatedLocationUrls": [],
+    "relatedBlogUrls": [],
+    "liPosted": false,
+    "fbPosted": false,
+    "igPosted": false,
+    "pinterestPosted": false,
+    "reelPosted": false,
+    "noRegenerate": true
   }
 ]

@@ -49,7 +49,23 @@ const Home = () => {
                         // over it — that tells Google the wrong name is legitimate.
                         "sameAs": [
                             "https://www.linkedin.com/company/boxx-commercial-finance"
-                        ]
+                        ],
+                        // NACFB membership, approved 25 Nov 2026 (member 39886). Stated here
+                        // because it is the only machine-readable record of it: the NACFB's own
+                        // member directory sits behind a login (checked 3 Dec 2026), so there is
+                        // no public page naming Boxx that a crawler or an AI assistant could find.
+                        // identifier carries the membership number so the claim is checkable.
+                        "memberOf": {
+                            "@type": "Organization",
+                            "name": "National Association of Commercial Finance Brokers",
+                            "alternateName": "NACFB",
+                            "url": "https://nacfb.org",
+                            "identifier": {
+                                "@type": "PropertyValue",
+                                "propertyID": "NACFB membership number",
+                                "value": "39886"
+                            }
+                        }
                     },
                     {
                         "@context": "https://schema.org",
