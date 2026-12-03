@@ -19,8 +19,13 @@ on:
     - cron: '30 11 * * *'  # ~12:30 BST catch-up
     - cron: '42 14 * * *'  # ~3:42 BST catch-up
 
-  # Manual trigger for testing
+  # Manual trigger for testing, and for posting one specific article on demand.
   workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Post this article slug instead of the oldest unposted one (ignores the 3-day window)'
+        required: false
+        default: ''
 
 jobs:
   publish-facebook:
@@ -52,6 +57,7 @@ jobs:
           GITHUB_OWNER:                farrimond-ma
           GITHUB_REPO:                 boxxfinance-site
           SERVICE_FILTER:             Bridging Finance
+          POST_SLUG:                   ${{ github.event.inputs.slug }}
           FACEBOOK_PAGE_ID:            ${{ secrets.FACEBOOK_PAGE_ID }}
           FACEBOOK_PAGE_ACCESS_TOKEN:  ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
         run: node publish-facebook.js

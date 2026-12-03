@@ -149,7 +149,19 @@ async function main() {
   console.log('[Facebook Publisher]');
   const { posts } = await getBlogPostsFile();
 
-  const post = getUnpostedBlog(posts, 'fbPosted');
+  // POST_SLUG targets one article regardless of the 3-day window, for a post that
+  // matters on its own (a company announcement, say) and would otherwise age out of the
+  // queue unposted. Still refuses to post the same article twice.
+  const slug = (process.env.POST_SLUG || '').trim();
+  let post;
+  if (slug) {
+    post = posts.find(p => p.slug === slug) || null;
+    if (!post) { console.error('POST_SLUG "' + slug + '" matches no post.'); process.exit(1); }
+    if (post.status !== 'published') { console.error('"' + slug + '" is not published.'); process.exit(1); }
+    if (post.fbPosted) { console.log('"' + slug + '" has already been posted to Facebook. Nothing to do.'); return; }
+  } else {
+    post = getUnpostedBlog(posts, 'fbPosted');
+  }
   if (!post) { console.log('No unposted blogs in the last 3 days.'); return; }
   console.log('Found: "' + post.title + '" (' + post.date + ')');
   const postText   = await generateFacebookPost(post);
