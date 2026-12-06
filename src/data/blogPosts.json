@@ -26390,8 +26390,8 @@
     "relatedLocationUrls": [],
     "relatedBlogUrls": [
       "https://boxxfinance.co.uk/insights/landlords-exit-planning-retirement-portfolios",
-      "https://boxxfinance.co.uk/insights/landlord-database-faqs-what-it-means",
-      "https://boxxfinance.co.uk/insights/landlord-sell-offs-tenant-displacement-prs"
+      "https://boxxfinance.co.uk/insights/boundary-wall-collapse-landlord-liability",
+      "https://boxxfinance.co.uk/insights/landlord-database-faqs-what-it-means"
     ],
     "content": "<p>A growing number of landlords are asking the same question: if I'm going to trim my portfolio, which properties should go first? A new piece from <a href=\"https://www.property118.com/which-properties-should-i-consider-selling-first/\">Property118</a> tackles exactly that, framing the decision not as a panic sale but as a deliberate restructuring exercise aimed at building a property business that produces better income, takes up less time and gives landlords' families a clearer financial future.</p><p>This matters because plenty of landlords are sitting on portfolios built up over many years, often made up of a mix of good performers and properties that quietly drain time, cash or patience. The Property118 piece argues that the starting point isn't a spreadsheet of yields, it's deciding what you actually want your wealth to do next. That's a mindset shift for landlords used to thinking purely in terms of rental income and capital growth.</p><h2>Why selling decisions are becoming more common</h2><p>Buy-to-let has become harder to run profitably for some landlords in recent years, with tighter mortgage criteria, higher borrowing costs at various points, and tax changes all squeezing margins on certain properties. Against that backdrop, it's understandable that more landlords are reviewing their portfolios and asking whether every property still earns its place. The Property118 article positions this as an opportunity rather than a retreat, suggesting that selling the right properties can actually strengthen a portfolio by freeing up time and capital to focus on the assets that perform best.</p><h2>What ordinary landlords should take from this</h2><p>For a landlord with two or three properties, or someone managing a larger portfolio alongside a day job, the practical takeaway is to look honestly at each property rather than treating the portfolio as one block. Properties that demand disproportionate time, such as those with frequent maintenance issues, high tenant turnover or weak local demand, may be worth reconsidering even if they still turn a modest profit. Conversely, well-performing properties with low management overhead and solid tenant demand are the ones worth holding onto and potentially building around.</p><p>The Property118 piece also touches on the idea that this is as much about family and long-term planning as it is about yield calculations. That's a useful reminder that portfolio decisions shouldn't be made purely on numbers from a single year, but on where a landlord wants to be in five or ten years' time, and how much time and stress they're willing to put in to get there.</p><h2>Refinancing instead of selling everything</h2><p>Selling isn't always the only option. Some landlords find that refinancing a property, rather than offloading it, lets them release equity to reinvest elsewhere or to pay down debt on weaker-performing assets, while keeping a property that still has long-term potential in the portfolio. Landlords weighing up these options alongside a sale may find it useful to look at <a href=\"https://boxxfinance.co.uk/funding-solutions/buy-to-let-refinance\">buy-to-let refinancing options</a> as part of the wider restructuring picture, rather than assuming a sale is the only route to freeing up capital.</p><h2>Timing and practicalities matter too</h2><p>Once a landlord has decided which properties to sell, the practical side of the sale, including timing around tenancies, mortgage redemption terms and chain-free buyers, can significantly affect how smoothly the process goes and how much value is retained. None of this changes the core message from Property118, which is that the decision should start with a clear view of the end goal, not simply with whichever property happens to be easiest to list.</p><h2>Frequently Asked Questions</h2><h3>How do I know if a rental property is worth keeping?</h3><p>Look beyond the headline rental yield and consider how much time and money the property actually demands, how reliable tenant demand has been, and whether it fits with your long-term plans for the portfolio rather than just its current year's profit.</p><h3>Should I sell my worst-performing property or my best one?</h3><p>There's no single right answer, but the general principle from portfolio restructuring advice is to sell properties that take disproportionate time or money relative to their return, while holding onto those that are low-maintenance and perform reliably.</p><h3>Is refinancing a sensible alternative to selling a buy-to-let property?</h3><p>It can be, particularly if the property still has long-term potential but you need to release capital. Refinancing lets you access equity without giving up the asset, though it depends on your mortgage terms, rental income and overall financial position.</p><p>Landlords weighing up a sale, a refinance, or a mix of both across their portfolio may want to explore the range of options available through <a href=\"https://boxxfinance.co.uk/funding-solutions\">Boxx Finance's funding solutions</a>, which can help bridge the gap while a longer-term restructuring plan comes together.</p>",
     "liPosted": false,
@@ -29760,5 +29760,65 @@
     "igPosted": false,
     "pinterestPosted": false,
     "reelPosted": false
+  },
+  {
+    "id": 1796574264901,
+    "status": "published",
+    "slug": "boundary-wall-collapse-landlord-liability",
+    "url": "/insights/boundary-wall-collapse-landlord-liability",
+    "title": "Boundary wall collapsed next door? Why your landlord neighbour can still be on the hook for repairs",
+    "excerpt": "A reader whose boundary wall blew down in high winds is struggling to get their landlord neighbour to pay half the repair bill. Here's what the law actually says about shared walls.",
+    "metaTitle": "Boundary Wall Disputes: Can You Force a Landlord to Pay?",
+    "metaDescription": "A boundary wall collapse dispute with a landlord neighbour raises questions every homeowner and landlord should understand about shared repair costs.",
+    "keywords": "landlord, buy-to-let, rental property, tenant, tenancy, mortgage",
+    "date": "2026-12-06",
+    "publishedAt": "2026-12-06T16:24:24.901Z",
+    "author": "Mark Higgins",
+    "authorEmail": "mark@boxxfinance.co.uk",
+    "heroImage": "/images/blog/boundary-wall-collapse-landlord-liability.webp",
+    "heroVersion": 39660322,
+    "schema": {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I find out who owns a boundary wall?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the title deeds for both properties via the Land Registry, which often show boundary lines and sometimes specify ownership of walls or fences. Where the deeds are unclear, a chartered surveyor can help interpret historical plans and physical evidence like which side the wall's footings or piers sit on."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I make my neighbour pay without going to court?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, most boundary disputes are resolved through direct negotiation or mediation rather than court. Sending a clear written request with supporting evidence, such as repair quotes and proof of shared ownership, is often enough to prompt a response before things need to become formal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it matter that the neighbouring property is rented out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, the legal owner of the property remains responsible for shared structures regardless of whether it's occupied by a tenant or the owner themselves. A landlord cannot point to their tenant as the responsible party for boundary repairs."
+          }
+        }
+      ]
+    },
+    "relatedLocationUrls": [],
+    "relatedBlogUrls": [
+      "https://boxxfinance.co.uk/insights/landlords-deciding-which-rental-properties-sell-first",
+      "https://boxxfinance.co.uk/insights/selling-buy-to-let-with-tenants-in-situ",
+      "https://boxxfinance.co.uk/insights/landlords-exit-planning-retirement-portfolios"
+    ],
+    "content": "<p>A reader's boundary wall blew down in high winds last year, and the house next door, which is rented out, has a landlord who is refusing to pay half the cost of rebuilding it. The reader wants to know if they can force the landlord to contribute. As <a href=\"https://www.thisismoney.co.uk/money/mortgageshome/article-16344619/My-boundary-wall-collapsed-landlord-neighbour-wont-pay-half-fix-force-cough-up.html?ns_mchannel=rss&ns_campaign=1490&ito=1490\">This Is Money reports</a>, the answer depends on who legally owns the wall and whether it's a true party structure, but the case is a useful reminder that owning a let property doesn't let a landlord off the hook when it comes to boundaries and shared structures.</p><p>This matters well beyond one collapsed wall. Boundary disputes are one of the most common and most stressful issues between neighbours, and when one side of the boundary is a rental property, there's often confusion about who's actually responsible. Tenants living next door have no legal obligation to fix a shared wall. That responsibility sits with the property owner, in this case the landlord, whether they live there or not.</p><h2>Why letting out a property doesn't change ownership responsibilities</h2><p>Renting a house out doesn't transfer legal responsibility for the structure to the tenant. The landlord remains the owner, and if a boundary wall is jointly owned or sits on the boundary line itself, that ownership comes with obligations that don't disappear just because someone else is living there day to day. A landlord who ignores a legitimate request to contribute to repairs isn't protected by the fact that they don't personally occupy the property.</p><p>The tricky part, and the part that trips a lot of neighbours up, is establishing who actually owns the wall and in what proportion. Deeds, title plans and historical boundary agreements can all affect this, and it isn't always as simple as assuming a 50/50 split just because the wall sits between two gardens. Anyone in this position should check their title deeds with the Land Registry before assuming anything about liability, and it may be worth getting a chartered surveyor to confirm the wall's status if the neighbour disputes it.</p><h2>What landlords should take from this</h2><p>For landlords, this is a reminder that owning a rental property means staying on top of obligations that have nothing to do with tenancy agreements. A boundary wall, a shared fence, a party structure, these are landlord responsibilities, not things that can be left to drift because the property is tenanted and out of sight. Ignoring a reasonable request from a neighbour can escalate into formal legal letters, mediation, or even a small claims court case, all of which cost more time and money than simply addressing the issue early.</p><p>It's also worth landlords remembering that unexpected repair costs like this are one of the less glamorous realities of letting a property out. Where a larger repair bill coincides with other refinancing needs on a portfolio, it can be worth reviewing wider funding options, and landlords looking to free up equity or restructure borrowing across their properties may want to look at <a href=\"https://boxxfinance.co.uk/funding-solutions/buy-to-let-refinance\">buy-to-let refinance options</a> designed around exactly this kind of situation.</p><h2>What to do if a neighbour won't pay</h2><p>If informal requests don't work, the next step is usually a formal letter setting out the ownership position and the cost involved, followed by mediation if the neighbour still won't engage. Court action is possible but should generally be a last resort given the cost and time involved relative to the size of a typical wall repair bill. Keeping quotes, photos and correspondence from the start makes any later claim far easier to support.</p><h2>Frequently Asked Questions</h2><h3>How do I find out who owns a boundary wall?</h3><p>Check the title deeds for both properties via the Land Registry, which often show boundary lines and sometimes specify ownership of walls or fences. Where the deeds are unclear, a chartered surveyor can help interpret historical plans and physical evidence like which side the wall's footings or piers sit on.</p><h3>Can I make my neighbour pay without going to court?</h3><p>Yes, most boundary disputes are resolved through direct negotiation or mediation rather than court. Sending a clear written request with supporting evidence, such as repair quotes and proof of shared ownership, is often enough to prompt a response before things need to become formal.</p><h3>Does it matter that the neighbouring property is rented out?</h3><p>No, the legal owner of the property remains responsible for shared structures regardless of whether it's occupied by a tenant or the owner themselves. A landlord cannot point to their tenant as the responsible party for boundary repairs.</p><p>If a repair bill like this lands at an awkward time financially, whether for a homeowner or a landlord juggling costs across a portfolio, it's worth knowing what short-term funding options exist. Boxx Finance's <a href=\"https://boxxfinance.co.uk/funding-solutions\">funding solutions</a> are designed to help bridge exactly these kinds of unexpected costs.</p>",
+    "liPosted": false,
+    "fbPosted": false,
+    "igPosted": false,
+    "pinterestPosted": false,
+    "reelPosted": false,
+    "service": "Latest News",
+    "category": "Latest News"
   }
 ]
