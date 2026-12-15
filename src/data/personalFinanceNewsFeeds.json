@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-11-09T15:28:21.182Z",
+  "lastChecked": "2026-12-15T00:49:56.673Z",
   "feeds": [
     {
       "url": "https://www.theguardian.com/money/property/rss",
@@ -106,8 +106,8 @@
       "url": "https://www.landlordzone.co.uk/",
       "articlePattern": "^/news/[a-z0-9-]{15,}$",
       "name": "LandlordZONE",
-      "status": "candidate",
-      "note": "demoted 2026-10-19 — listing page: HTTP 403"
+      "status": "active",
+      "note": "promoted 2026-12-15 — listing page: 15 dated articles"
     },
     {
       "type": "listing",
