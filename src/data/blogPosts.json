@@ -25386,8 +25386,8 @@
     "relatedLocationUrls": [],
     "relatedBlogUrls": [
       "https://boxxfinance.co.uk/insights/landlord-registration-scheme-december-2026",
-      "https://boxxfinance.co.uk/insights/landlord-database-signup-process-explained",
-      "https://boxxfinance.co.uk/insights/tenant-fraud-fake-altered-documents-landlords"
+      "https://boxxfinance.co.uk/insights/interest-rate-forecasts-base-rate-cut",
+      "https://boxxfinance.co.uk/insights/landlord-database-signup-process-explained"
     ],
     "content": "<p>More than 4,000 landlords signed up to a recent session run by the National Residential Landlords Association (NRLA) alongside Government officials, all wanting to know more about the planned landlord database. The turnout alone tells you something: this is a change landlords are taking seriously, because it will bring new registration requirements and ongoing administrative obligations to anyone letting out property in the UK.</p><p>The database itself isn't new news exactly, it has been flagged as part of wider rental reforms for some time, but the scale of interest in the NRLA's recent question-and-answer session shows that many landlords still have basic questions about how it will actually work day to day. The NRLA has now published answers to some of those frequently asked questions, as reported by <a href=\"https://www.nrla.org.uk/news/landlord-database-your-faqs\">NRLA News</a>, covering what landlords will need to do, when, and why.</p><h2>Why a database changes the way you run a let</h2><p>For landlords used to managing properties with minimal formal reporting, a mandatory database shifts things from informal good practice to a compliance requirement with a paper trail. In practice, that likely means registering details about yourself and your properties, and keeping that information current as circumstances change, such as new tenancies, property sales, or changes in management arrangements.</p><p>The exact mechanics, including what information will be required and how often it needs updating, are still being worked through, and landlords should expect further detail to follow before any registration deadline is confirmed. What's clear from the level of engagement with the NRLA's session is that this isn't something landlords can safely ignore until the last minute.</p><h2>What this means if you're a smaller or part-time landlord</h2><p>Landlords with one or two properties, who may not have formal letting agency support, are often the ones most exposed when new administrative systems land. Larger portfolio landlords tend to have systems, software or agents already handling compliance tasks. If you're managing a let yourself alongside a full-time job, a new database requirement is another thing to track, alongside gas safety certificates, deposit protection, and the usual run of safety checks.</p><p>It's worth treating this as a prompt to review your overall compliance position now, rather than waiting for a final deadline. Landlords who are already behind on other registration or certification requirements may find a database check acts as a trigger for wider scrutiny of their portfolio.</p><h2>Could this affect landlords refinancing or restructuring portfolios</h2><p>For landlords thinking about refinancing, consolidating borrowing across several properties, or releasing equity to fund further purchases, the arrival of a formal database adds another administrative layer to factor into timing. If you're reviewing your buy-to-let finances in the months ahead, it may be worth looking at <a href=\"https://boxxfinance.co.uk/funding-solutions/buy-to-let-refinance\">buy-to-let refinance options</a> alongside any compliance changes you need to make, so the two don't end up competing for your attention at short notice.</p><p>None of this means landlords need to rush into major financial decisions because of the database alone. It's a regulatory and administrative change, not a trigger for urgent borrowing. But landlords who are already planning a refinance, sale, or portfolio restructuring might reasonably choose to align that work with whatever registration timetable eventually emerges.</p><h2>Frequently Asked Questions</h2><h3>Do all landlords have to join the database?</h3><p>The database is expected to apply broadly to residential landlords, though the detailed scope, including any exemptions, has not been fully confirmed. Landlords should watch for further Government and NRLA guidance rather than assume they are excluded.</p><h3>When does the landlord database become mandatory?</h3><p>A firm start date had not been set at the time the NRLA held its FAQ session, and landlords are advised to keep checking official updates rather than rely on a fixed timeline.</p><h3>What happens if a landlord doesn't register?</h3><p>Details of enforcement and any penalties for non-compliance were still being clarified. Landlords are encouraged to stay informed through bodies like the NRLA so they aren't caught out once rules are finalised.</p><p>If the database prompts a wider look at how your rental business is structured or financed, Boxx Finance's <a href=\"https://boxxfinance.co.uk/funding-solutions\">funding solutions</a> page is a reasonable starting point for exploring your options.</p>",
     "liPosted": false,
@@ -30796,5 +30796,65 @@
     "igPosted": false,
     "pinterestPosted": false,
     "reelPosted": false
+  },
+  {
+    "id": 1797772922614,
+    "status": "published",
+    "slug": "interest-rate-forecasts-base-rate-cut",
+    "url": "/insights/interest-rate-forecasts-base-rate-cut",
+    "title": "Interest rates tipped to rise further before any cut, forecasts suggest",
+    "excerpt": "New forecasts suggest the Bank of England base rate could keep climbing over the next year as it tries to control inflation, before any cuts come into view.",
+    "metaTitle": "When Will Interest Rates Fall? Base Rate Forecasts Explained",
+    "metaDescription": "Forecasts suggest UK interest rates may rise further before falling. Here's what that means for homeowners, buyers and landlords watching mortgage costs.",
+    "keywords": "landlord, buy-to-let, portfolio landlord, yield, mortgage, remortgage",
+    "date": "2026-12-20",
+    "publishedAt": "2026-12-20T13:22:02.615Z",
+    "author": "Mark Higgins",
+    "authorEmail": "mark@boxxfinance.co.uk",
+    "heroImage": "/images/blog/interest-rate-forecasts-base-rate-cut.webp",
+    "heroVersion": 4854415,
+    "schema": {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why are interest rates expected to rise rather than fall?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The report suggests the Bank of England is responding to a rebound in inflation, and raising rates is the main tool it has to try to bring inflation back under control. Until inflation shows clearer signs of easing, further rate rises remain a possibility."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I lock in a fixed rate mortgage now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There's no one-size-fits-all answer, as it depends on your personal circumstances, how long you have left on any current deal, and your appetite for risk. Given forecasts suggest rates may rise further before falling, some borrowers may prefer the certainty of a fixed rate rather than waiting and hoping for a cut."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do rising rates affect landlords specifically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Landlords with buy-to-let mortgages, particularly those on trackers or approaching the end of a fixed term, are likely to see higher borrowing costs if rates rise further. This can affect rental yields and the affordability calculations lenders use when assessing remortgage applications."
+          }
+        }
+      ]
+    },
+    "relatedLocationUrls": [],
+    "relatedBlogUrls": [
+      "https://boxxfinance.co.uk/insights/landlord-database-faqs-what-it-means",
+      "https://boxxfinance.co.uk/insights/mortgage-rates-lock-in-gilt-yields-rise",
+      "https://boxxfinance.co.uk/insights/protect-mortgage-bond-market-turmoil"
+    ],
+    "content": "<p>Anyone hoping for cheaper mortgages soon may need to brace for a longer wait. According to a report by <a href=\"https://www.thisismoney.co.uk/money/mortgageshome/article-11885727/When-rates-start-fall-Base-rate-forecasts.html?ns_mchannel=rss&ns_campaign=1490&ito=1490\">This Is Money</a>, interest rates are expected to rise over the coming 12 months as the Bank of England works to curb a rebound in inflation. That means the base rate cut many borrowers are waiting for looks further away than some had hoped.</p><p>For most people, the base rate feels like background noise until it hits their own mortgage statement or their landlord's rent review. But it's the single biggest driver of what banks and building societies charge to lend, and it shapes everything from tracker mortgage payments to the rates offered on new fixed deals. When forecasts point to further rises rather than cuts, it has real knock-on effects for anyone with borrowing tied to property.</p><h2>What this means for homeowners and buyers</h2><p>If you're on a tracker or variable rate mortgage, further base rate moves will likely feed through fairly quickly into your monthly payments. Anyone coming to the end of a fixed deal in the near future should expect that remortgaging onto a new rate could be more expensive than their current one, rather than less, at least until the picture becomes clearer. Buyers weighing up whether to lock in a fixed rate now or wait for a better deal later face a genuinely tricky decision, since the forecasts suggest patience may not be rewarded in the short term.</p><p>It's worth remembering that forecasts are not guarantees. Rate predictions get revised regularly as new inflation data comes in, and the path of the base rate over the next year is still uncertain. But the direction of travel described in this report, a rise before any eventual fall, is a useful reality check for anyone budgeting on the assumption that cheaper borrowing is just around the corner.</p><h2>Why landlords should be paying close attention</h2><p>Buy-to-let mortgages are particularly sensitive to base rate movements, and landlords often feel the effects faster than owner-occupiers because many buy-to-let products are structured around shorter fixed terms or tracker arrangements. If borrowing costs rise further, landlords refinancing existing properties or looking to expand a portfolio could see their margins squeezed, especially where rental income is already stretched to cover mortgage payments under lender affordability tests.</p><p>This also matters for decisions around timing. Landlords considering whether to remortgage now, extend an existing deal, or hold off may want to review their numbers against a scenario where rates stay higher for longer rather than assuming imminent relief. Portfolio landlords juggling multiple renewals at once will feel this most acutely, since even modest rate increases can add up meaningfully across several properties.</p><h2>What to do while the picture is uncertain</h2><p>With forecasts pointing one way but no certainty attached to them, the sensible approach for most homeowners and landlords is to plan for a range of outcomes rather than bet everything on rates falling quickly. That might mean stress-testing your budget against a higher rate than you currently pay, speaking to a broker well ahead of any fixed deal ending, or reviewing whether a property's rental income still comfortably covers its costs if borrowing becomes more expensive.</p><h2>Frequently Asked Questions</h2><h3>Why are interest rates expected to rise rather than fall?</h3><p>The report suggests the Bank of England is responding to a rebound in inflation, and raising rates is the main tool it has to try to bring inflation back under control. Until inflation shows clearer signs of easing, further rate rises remain a possibility.</p><h3>Should I lock in a fixed rate mortgage now?</h3><p>There's no one-size-fits-all answer, as it depends on your personal circumstances, how long you have left on any current deal, and your appetite for risk. Given forecasts suggest rates may rise further before falling, some borrowers may prefer the certainty of a fixed rate rather than waiting and hoping for a cut.</p><h3>How do rising rates affect landlords specifically?</h3><p>Landlords with buy-to-let mortgages, particularly those on trackers or approaching the end of a fixed term, are likely to see higher borrowing costs if rates rise further. This can affect rental yields and the affordability calculations lenders use when assessing remortgage applications.</p><p>For landlords and property investors reassessing their borrowing options while rates remain unsettled, it can help to understand the full range of finance available, including short-term and bridging solutions. You can explore <a href=\"https://boxxfinance.co.uk/funding-solutions\">Boxx Finance's funding solutions</a> to see what options might suit your situation.</p>",
+    "liPosted": false,
+    "fbPosted": false,
+    "igPosted": false,
+    "pinterestPosted": false,
+    "reelPosted": false,
+    "service": "Latest News",
+    "category": "Latest News"
   }
 ]
