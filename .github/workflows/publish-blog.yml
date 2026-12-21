@@ -57,6 +57,10 @@ on:
         description: 'Override SERVICE_FILTER (blank = bridging only)'
         required: false
         default: ''
+      topic_filter:
+        description: 'Override TOPIC_FILTER regex (blank = repossession campaign)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -127,5 +131,17 @@ jobs:
             ${{ github.event.inputs.service_filter != ''
                 && github.event.inputs.service_filter
                 || 'Bridging Finance' }}
+          # Restricting to Bridging Finance was not enough on its own. The queue
+          # is taken in sheet order, so the 25 repossession rows (eligible since
+          # 30 Nov 2026) sat behind roughly 250 older bridging rows and never
+          # published. TOPIC_FILTER pins the publisher to the campaign keywords
+          # until it is cleared.
+          # TO REVERT when the campaign ends: delete this TOPIC_FILTER block,
+          # put Tuesday back to 'Development Finance,Bridging Finance' and
+          # Saturday back to 'Landlord Guides', and drop the Friday cron above.
+          TOPIC_FILTER: >-
+            ${{ github.event.inputs.topic_filter != ''
+                && github.event.inputs.topic_filter
+                || 'repossess|arrears|receiver|eviction|mortgage payment|possession order|calling-up' }}
         run: node publish-blog.js
         working-directory: scripts/content-engine

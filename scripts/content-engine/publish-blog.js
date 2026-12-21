@@ -359,6 +359,23 @@ async function getScheduledRow(sheets) {
     .map(s => s.trim().toLowerCase())
     .filter(Boolean);
 
+  // TOPIC_FILTER restricts eligibility to rows whose keyword matches this
+  // regex. The queue is picked in sheet order, so a campaign added later sits
+  // behind everything already in the sheet however it is dated — which is why
+  // the repossession campaign Mark approved in Nov 2026 never published: its
+  // 25 rows were eligible from 30 Nov but ~250 older rows came first. Set this
+  // to run a campaign to completion, then clear it to resume the normal queue.
+  let topicFilter = null;
+  if (process.env.TOPIC_FILTER) {
+    try {
+      topicFilter = new RegExp(process.env.TOPIC_FILTER, 'i');
+    } catch (err) {
+      // A bad pattern must not silently publish the whole queue instead.
+      console.error(`TOPIC_FILTER is not a valid regex: ${err.message}`);
+      process.exit(1);
+    }
+  }
+
   // A2:AD, not A2:AC — column AD carries contentFramework (e.g. 'trigger-event'),
   // an unused trailing column reused rather than inserted, so every other
   // script's fixed-width A2:AC/A:AC reads and appends stay untouched.
@@ -372,6 +389,9 @@ async function getScheduledRow(sheets) {
 
   if (serviceFilter.length) {
     console.log(`  SERVICE_FILTER active: only publishing ${serviceFilter.length} service(s) — ${process.env.SERVICE_FILTER}`);
+  }
+  if (topicFilter) {
+    console.log(`  TOPIC_FILTER active: only keywords matching /${process.env.TOPIC_FILTER}/i`);
   }
 
   const buildRow = (row, i) => ({
@@ -411,6 +431,7 @@ async function getScheduledRow(sheets) {
       const service     = (row[5] || '').trim();
 
       if (serviceFilter.length && !serviceFilter.includes(service.toLowerCase())) continue;
+      if (topicFilter && !topicFilter.test(row[7] || '')) continue;
       if (type === 'blog' && status === 'scheduled' && publishDate <= today && publishSlot === slot) {
         candidates.push(buildRow(row, i));
       }

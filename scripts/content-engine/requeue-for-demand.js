@@ -149,7 +149,12 @@ async function main() {
     return;
   }
 
-  const toSkip = [...buckets.RETIRED, ...buckets['NO-DEMAND'], ...buckets.JUNK, ...buckets.STALE];
+  // RETIRED rows are deliberately NOT skipped. SERVICE_FILTER in
+  // publish-blog.yml already makes them ineligible, so they are inert, and a
+  // few are mis-tagged ("commercial bridging loan rates uk" is filed under
+  // Commercial Mortgage but is a bridging topic). Skipping them would throw
+  // away usable topics to no benefit. Re-tag them if they are ever wanted.
+  const toSkip = [...buckets['NO-DEMAND'], ...buckets.JUNK, ...buckets.STALE];
   if (!toSkip.length) { console.log('\nNothing to skip.'); return; }
 
   // Sheets caps the number of ranges in one batch, so chunk it.
