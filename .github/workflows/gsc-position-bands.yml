@@ -1,0 +1,26 @@
+name: GSC Position Bands
+
+# Read-only. Shows where the site actually ranks, grouped into position bands,
+# so traffic potential can be judged rather than guessed at. Manual only.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  bands:
+    name: Report position bands
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install --legacy-peer-deps
+        working-directory: scripts/content-engine
+      - name: Run report
+        working-directory: scripts/content-engine
+        env:
+          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
+        run: node gsc-position-bands.js
