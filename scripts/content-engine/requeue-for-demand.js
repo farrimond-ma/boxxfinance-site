@@ -2,26 +2,30 @@
  * Boxx Finance — Requeue For Demand
  *
  * Why this exists (Dec 2026):
- * The scheduled blog queue had filled up with occupation keywords —
- * "bridging finance for accountants", "...for dentists", "...for pharmacies",
- * "...for transport companies" — which have no meaningful search demand and
- * are not about property, which is the actual business. Meanwhile Search
- * Console showed real impressions sitting at positions 20-45 for the terms
- * that matter ("bridging loans", "fast bridging loans", "bad credit bridging
- * loans", "bridging loan broker") and for repossession intent ("missed
- * mortgage payment", "how many missed mortgage payments before repossession").
- * The publisher was working the wrong list.
+ * The scheduled blog queue had grown to ~400 rows and the publisher was
+ * working the wrong end of it. The near-term rows were business-lending
+ * framings of bridging ("bridging finance for ecommerce / vans / trucks /
+ * stock / cash flow gaps") and occupation keywords ("...for accountants,
+ * dentists, pharmacies"), none of which are about property and none of which
+ * have meaningful search demand. Further down sat the topics that match what
+ * Search Console actually shows demand for — auction finance, refurbishment
+ * finance, second charge, "best bridging loan lenders UK" — plus the
+ * repossession campaign.
  *
- * What it does:
- *   --audit  (default) prints every scheduled blog row, flags which ones match
- *            the no-demand patterns, and changes nothing.
- *   --apply  sets status 'skipped' on the flagged rows. Reversible: it only
- *            rewrites the status cell, so setting them back to 'scheduled'
- *            restores them. Nothing is deleted.
+ * Buckets:
+ *   RETIRED   service is not a focus service (business loans, asset finance,
+ *             equipment finance). Mark stopped publishing these in Nov 2026.
+ *   NO-DEMAND occupation and non-property business framings.
+ *   JUNK      brand terms, typos and harvested nonsense queries that would
+ *             publish as embarrassing articles ("sallford unifersity bridging
+ *             loans", "boxx creative", "box loans").
+ *   STALE     a past year baked into the keyword.
+ *   KEEP      everything else.
  *
- * Skipping is deliberately conservative: a row is only flagged if its keyword
- * matches one of the explicit patterns below. Anything unmatched is left alone
- * and listed under KEEP so it can be reviewed by eye.
+ * --audit (default) classifies and prints, writing nothing.
+ * --apply sets status 'skipped' on RETIRED, NO-DEMAND, JUNK and STALE rows.
+ *         Status-only write, so setting a cell back to 'scheduled' restores
+ *         the row. Nothing is deleted.
  *
  * Run: node requeue-for-demand.js [--apply]
  */
@@ -31,22 +35,46 @@ const { google } = require('googleapis');
 
 const SPREADSHEET_ID = process.env.SPREADSHEET_ID;
 
-// Occupation and sector keywords with no property intent and no real volume.
-// Each pattern is anchored on "for <thing>" so that genuine property topics
-// ("bridging loan for auction purchase") are never caught.
-const NO_DEMAND_PATTERNS = [
+// Matches src/data/serviceFocus.js — the only services still being published.
+const FOCUS_SERVICES = ['bridging finance', 'bridging loans', 'development finance'];
+
+const NO_DEMAND = [
+  // occupations
   /\bfor\s+(accountants?|solicitors?|dentists?|pharmac(y|ies)|opticians?|vets?|veterinary)\b/i,
-  /\bfor\s+(retailers?|manufacturers?|wholesalers?|distributors?)\b/i,
+  /\bfor\s+(retailers?|manufacturers?|wholesalers?|distributors?|contractors?)\b/i,
   /\bfor\s+(hospitality|restaurants?|cafes?|pubs?|hotels?|takeaways?)\b/i,
-  /\bfor\s+(transport|haulage|logistics|courier)\s*(companies|businesses|firms)?\b/i,
+  /\bfor\s+(transport|haulage|logistics|courier)\b/i,
   /\bfor\s+(construction|engineering|manufacturing)\s*(companies|businesses|firms)\b/i,
-  /\bfor\s+(startups?|small businesses|sole traders?|franchises?|charities)\b/i,
-  /\bfor\s+(gyms?|salons?|nurseries|care homes?|schools?)\b/i,
+  /\bfor\s+(startups?|small businesses|sole traders?|franchises?|charities|partnerships)\b/i,
+  /\bfor\s+(gyms?|salons?|nurseries|care homes?|schools?|ecommerce)\b/i,
+  // business-lending framings with no property intent
+  /\bfor\s+(vans?|trucks?|equipment|stock|premises|expansion|growth|cash\s*flow)\b/i,
+  /\bcash\s*flow\s*gaps?\b/i,
 ];
 
-function classify(keyword) {
-  const hit = NO_DEMAND_PATTERNS.find(p => p.test(keyword));
-  return hit ? { skip: true, reason: hit.source.slice(0, 40) } : { skip: false };
+// Brand names, harvested nonsense and misspellings. These came in from Search
+// Console query harvesting and would publish as real articles if left alone.
+const JUNK = [
+  /\bboxx\s+creative\b/i,
+  /\bbox\s+loans\b/i,
+  /\bbusiness\s+lending\s+exchange\b/i,
+  /\bsallford|unifersity|indepent|solictor|specialing\b/i,
+];
+
+const currentYear = new Date().getFullYear();
+function isStale(keyword) {
+  const years = [...keyword.matchAll(/\b(20\d{2})\b/g)].map(m => Number(m[1]));
+  return years.length > 0 && years.every(y => y < currentYear);
+}
+
+function classify(row) {
+  const kw = row.keyword;
+  const svc = row.service.toLowerCase();
+  if (svc && !FOCUS_SERVICES.some(f => svc.includes(f))) return 'RETIRED';
+  if (JUNK.some(p => p.test(kw))) return 'JUNK';
+  if (NO_DEMAND.some(p => p.test(kw))) return 'NO-DEMAND';
+  if (isStale(kw)) return 'STALE';
+  return 'KEEP';
 }
 
 async function getSheetsClient() {
@@ -65,8 +93,8 @@ async function main() {
   const apply = process.argv.includes('--apply');
 
   console.log('\n=== Boxx Content Engine: Requeue For Demand ===');
-  console.log(apply ? 'MODE: APPLY — flagged rows will be set to skipped\n'
-                    : 'MODE: AUDIT — nothing will be written\n');
+  console.log(apply ? 'MODE: APPLY — flagged rows set to skipped\n'
+                    : 'MODE: AUDIT — nothing written\n');
 
   const sheets = await getSheetsClient();
   const res = await sheets.spreadsheets.values.get({
@@ -81,49 +109,64 @@ async function main() {
     const status = (row[2] || '').toLowerCase().trim();
     if (type !== 'blog' || status !== 'scheduled') return;
     scheduled.push({
-      rowIndex: i + 2,                 // sheet rows are 1-based with a header
+      rowIndex: i + 2,
       publishDate: (row[3] || '').trim(),
       service: (row[5] || '').trim(),
       keyword: (row[7] || '').trim(),
-      title: (row[9] || '').trim(),
     });
   });
 
-  console.log(`${scheduled.length} scheduled blog row(s) in the queue\n`);
+  const buckets = { RETIRED: [], 'NO-DEMAND': [], JUNK: [], STALE: [], KEEP: [] };
+  scheduled.forEach(r => buckets[classify(r)].push(r));
 
-  const toSkip = [];
-  const toKeep = [];
-  for (const r of scheduled) {
-    (classify(r.keyword).skip ? toSkip : toKeep).push(r);
+  console.log(`${scheduled.length} scheduled blog row(s)\n`);
+  for (const [name, list] of Object.entries(buckets)) {
+    console.log(`${name}: ${list.length}`);
   }
 
-  console.log(`--- SKIP (${toSkip.length}) — no search demand, not property ---`);
-  toSkip.forEach(r => console.log(`  row ${r.rowIndex}  ${r.publishDate}  ${r.keyword}`));
+  for (const name of ['RETIRED', 'NO-DEMAND', 'JUNK', 'STALE']) {
+    const list = buckets[name];
+    if (!list.length) continue;
+    console.log(`\n--- ${name} (${list.length}), first 20 ---`);
+    list.slice(0, 20).forEach(r => console.log(`  ${r.rowIndex}  ${r.publishDate}  [${r.service}]  ${r.keyword}`));
+  }
 
-  console.log(`\n--- KEEP (${toKeep.length}) — review these by eye ---`);
-  toKeep.forEach(r => console.log(`  row ${r.rowIndex}  ${r.publishDate}  ${r.keyword}`));
+  // What the publisher reaches first once the junk is cleared. The publisher
+  // takes eligible rows in sheet order, so this is the real running order.
+  const today = new Date().toISOString().slice(0, 10);
+  const nextUp = buckets.KEEP.filter(r => r.publishDate <= today).slice(0, 25);
+  console.log(`\n--- NEXT UP after cleanup (${nextUp.length} shown of ${buckets.KEEP.filter(r => r.publishDate <= today).length} eligible) ---`);
+  nextUp.forEach(r => console.log(`  ${r.rowIndex}  ${r.publishDate}  [${r.service}]  ${r.keyword}`));
+
+  // The repossession campaign Mark approved in Nov 2026. Report whether it is
+  // in the queue at all and when it is dated, because it has not published.
+  const repo = scheduled.filter(r => /repossess|arrears|receiver|eviction|mortgage payment|section 21/i.test(r.keyword));
+  console.log(`\n--- REPOSSESSION CAMPAIGN rows in queue: ${repo.length} ---`);
+  repo.slice(0, 30).forEach(r => console.log(`  ${r.rowIndex}  ${r.publishDate}  ${r.keyword}`));
 
   if (!apply) {
-    console.log('\nAudit only. Re-run with --apply to set the SKIP rows to skipped.');
-    return;
-  }
-  if (!toSkip.length) {
-    console.log('\nNothing to skip.');
+    console.log('\nAudit only. Re-run with apply ticked to skip the flagged rows.');
     return;
   }
 
-  await sheets.spreadsheets.values.batchUpdate({
-    spreadsheetId: SPREADSHEET_ID,
-    requestBody: {
-      valueInputOption: 'RAW',
-      data: toSkip.map(r => ({
-        range: `ContentEngine!C${r.rowIndex}`,
-        values: [['skipped']],
-      })),
-    },
-  });
+  const toSkip = [...buckets.RETIRED, ...buckets['NO-DEMAND'], ...buckets.JUNK, ...buckets.STALE];
+  if (!toSkip.length) { console.log('\nNothing to skip.'); return; }
 
-  console.log(`\nSet ${toSkip.length} row(s) to skipped. ${toKeep.length} row(s) still scheduled.`);
+  // Sheets caps the number of ranges in one batch, so chunk it.
+  const CHUNK = 200;
+  for (let i = 0; i < toSkip.length; i += CHUNK) {
+    const slice = toSkip.slice(i, i + CHUNK);
+    await sheets.spreadsheets.values.batchUpdate({
+      spreadsheetId: SPREADSHEET_ID,
+      requestBody: {
+        valueInputOption: 'RAW',
+        data: slice.map(r => ({ range: `ContentEngine!C${r.rowIndex}`, values: [['skipped']] })),
+      },
+    });
+    console.log(`  skipped ${Math.min(i + CHUNK, toSkip.length)}/${toSkip.length}`);
+  }
+
+  console.log(`\nSet ${toSkip.length} row(s) to skipped. ${buckets.KEEP.length} row(s) still scheduled.`);
   console.log('To reverse: set those status cells back to "scheduled".');
 }
 
