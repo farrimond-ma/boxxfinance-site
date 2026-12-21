@@ -1,0 +1,39 @@
+name: Requeue For Demand
+
+# Clears no-demand occupation keywords out of the scheduled blog queue so the
+# publisher works on topics people actually search for. Manual only — this
+# edits the ContentEngine queue and should never run on a timer.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Apply changes (unticked = audit only, writes nothing)'
+        type: boolean
+        required: false
+        default: false
+
+jobs:
+  requeue:
+    name: Audit or clear the scheduled blog queue
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install --legacy-peer-deps
+        working-directory: scripts/content-engine
+      - name: Run requeue script
+        working-directory: scripts/content-engine
+        env:
+          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
+          SPREADSHEET_ID:     ${{ secrets.SPREADSHEET_ID }}
+        run: |
+          if [ "${{ github.event.inputs.apply }}" = "true" ]; then
+            node requeue-for-demand.js --apply
+          else
+            node requeue-for-demand.js
+          fi

@@ -245,8 +245,9 @@ const AdLandingBridgingLoans = () => {
             </section>
 
             <footer className="adlp-footer">
+                <p>Boxx Finance Ltd is registered in Scotland, company number SC905235. Registered office: Atrium Business Centre, North Caldeen Road, Coatbridge ML5 4EF. We are a finance broker and not a lender. Regulated bridging loans are handled by Mark Higgins t/a Boxx Mortgages (FCA reference number 834273), Atrium Business Centre, North Caldeen Road, Coatbridge ML5 4EF.</p>
                 <p>
-                    We work with a panel of lenders whose particulars will be supplied upon request to find a potentially suitable arrangement for your consideration. We are a commercial finance broker and not a lender. Funding is subject to lender criteria, status
+                    We work with a panel of lenders whose particulars will be supplied upon request to find a potentially suitable arrangement for your consideration. Funding is subject to lender criteria, status
                     and terms. Commercial finance is not regulated by the Financial Conduct Authority. Typically we will receive
                     commission from lenders for arranging finance. The amount of commission may vary depending on the
                     lender and product.

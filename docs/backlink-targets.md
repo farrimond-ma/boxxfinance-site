@@ -120,7 +120,56 @@ links. Scottish solicitor-estate agents such as Aberdein Considine use in-house
 mortgage advisers. The realistic solicitor links are firms Boxx already refers
 work to — a "recommended partners" mention — not strangers.
 
+## Paid routes — journalist request services, assessed 2026-12-18
+
+Checked because the earned-editorial route (below) is dead for this sector and
+Mark asked which paid services are worth paying for. Prices below are from each
+vendor's own pricing page on 18 Dec 2026, not from comparison blogs, which
+disagreed wildly. Re-check before committing.
+
+| Service | Focus | Published price | Free tier | Relevant categories |
+| --- | --- | --- | --- | --- |
+| **ResponseSource** | UK | **From £625 + VAT per category per year**, annual, price varies by category | No, free trial only | **Yes** — Business & Finance, Construction & Property, Personal Finance (25 categories; pay only for the ones you pick) |
+| Qwoted | US/global (not stated) | Free Basic; Pro $149.99/mo or $1,188/yr; Team and Amplify on request | Yes — 2 pitches a month, 2-hour delivery delay | None published; has a "Mortgage Experts" tag |
+| Featured | US (Scottsdale AZ) | Free; Lite $29/mo annual; Pro $79/mo annual; higher tiers to $1,199/mo | Yes — daily credit allowance, roughly 2–3 opportunities a week | None published |
+
+**Verdict: ResponseSource is the one to try.** It is the only UK-focused option,
+it is the only one with categories that match what Boxx does, and the outlets in
+its own sample feed are the right ones (The Times, The London Standard, Stylist,
+SmallBusiness.co.uk, ICAEW Insights). Pricing is per category, so a single
+category is the entry point rather than the full £625 × 3.
+
+Caveats before spending:
+
+- The cost is the subscription **plus Mark's time**. These only work if someone
+  with genuine expertise replies within the hour, in quotable sentences. No
+  subscription produces links on its own.
+- A quote is a mention. It becomes a link only if the journalist chooses to give
+  one, and the trade-press finding below (mentions, not backlinks) applies here
+  too. Expect national and consumer property titles to link more readily than
+  the bridging trade press.
+- Qwoted's free Basic tier costs nothing, so it can run alongside as a control.
+  Its requests skew US, which limits the value for a UK broker.
+- Start with one ResponseSource category for a year and count the links before
+  widening. That is a measurable test, not an open-ended retainer.
+
+**Ruled out, same assessment:** packaged link-building ("X dofollow links a
+month"), paid guest-post networks, and bulk directory submissions. These are
+link schemes under Google's spam policies, and the downside is worse for a
+financial site than for most. Digital PR agencies (£1,000–£3,000/mo) do work but
+are disproportionate at the site's current traffic; revisit if search clicks
+pass roughly 500 a month.
+
 ## When the NACFB listing goes live
+
+**Checked 2026-12-02: there is no public listing, and there may never be one.**
+Boxx Finance was approved as NACFB member 39886 in November 2026, but the NACFB
+member directory sits behind a login ("You must be logged in as a Patron or
+Member to access the directory"). Googlebot cannot reach it, so the membership
+produces **no crawlable link**. This contradicts the earlier rating of the NACFB
+as the top link target elsewhere in this file; treat the membership as a
+credibility and network asset, not an SEO one. The notes below still apply if
+the NACFB ever opens the directory publicly.
 
 Worth getting right first time:
 

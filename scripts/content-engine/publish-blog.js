@@ -1456,7 +1456,14 @@ async function main() {
     keywords: Array.isArray(article.secondaryKeywords)
       ? article.secondaryKeywords.join(', ')
       : (article.secondaryKeywords || row.keyword),
-    date: row.publishDate,
+    // Use the real publish date, not the sheet's scheduled date. The queue runs
+    // behind whenever a backlog builds, and row.publishDate is when the row was
+    // *meant* to go out. In Dec 2026 that shipped articles dated three weeks in
+    // the past: they rendered as stale on the day they appeared and sorted below
+    // older posts in /insights. publishedAt is the moment this run actually
+    // published, so take the date from that and let the schedule only control
+    // ordering.
+    date: publishedAt.slice(0, 10),
     publishedAt,
     author: row.author || 'Mark Higgins',
     authorEmail: authorEmails[row.author] || 'mark@boxxfinance.co.uk',
