@@ -443,7 +443,12 @@ function buildBlogRow(id, date, slot, topic) {
     topic.slug,
     '',          // url (filled after publish)
     topic.title + ' | Boxx Finance',
-    `${topic.title}. Expert advice from Boxx Finance, a whole-of-market UK bridging finance broker.`,
+    // Left blank deliberately. This used to seed "<Title>. Expert advice from
+    // Boxx Finance, a whole-of-market UK bridging finance broker." The
+    // publisher preferred the sheet value, so that placeholder shipped as the
+    // live meta description on 69 pages and was the sentence Google showed
+    // searchers. Blank means the description written for the article is used.
+    '',
     SERVICE,
     '',          // contentBrief
     SERVICE_URL, // internalLinkService

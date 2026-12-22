@@ -1473,7 +1473,23 @@ async function main() {
     // so a baked-in suffix renders a doubled "| Boxx ... | Boxx ..." title tag
     metaTitle: (row.metaTitle || article.metaTitle || '')
       .replace(/(\s*\|\s*Boxx Finance)+\s*$/i, '').trim(),
-    metaDescription: row.metaDescription || article.metaDescription,
+    // seed-content-engine.js fills the sheet's metaDescription with a
+    // placeholder: "<Title>. Expert advice from Boxx Finance, a whole-of-market
+    // UK bridging finance broker." Because the sheet value won, that
+    // placeholder shipped as the description on 69 published pages and was
+    // what Google showed searchers, which is a large part of why pages ranking
+    // 4-10 were earning a 0.15% click-through rate. Ignore it, and anything
+    // else that merely restates the title, in favour of the description
+    // actually written for the article.
+    metaDescription: (() => {
+      const fromSheet = (row.metaDescription || '').trim();
+      const boilerplate = /Expert advice from Boxx Finance/i.test(fromSheet);
+      const restatesTitle = fromSheet.toLowerCase()
+        .startsWith((row.title || '').toLowerCase().slice(0, 30));
+      return (!fromSheet || boilerplate || restatesTitle)
+        ? article.metaDescription
+        : fromSheet;
+    })(),
     keywords: Array.isArray(article.secondaryKeywords)
       ? article.secondaryKeywords.join(', ')
       : (article.secondaryKeywords || row.keyword),
