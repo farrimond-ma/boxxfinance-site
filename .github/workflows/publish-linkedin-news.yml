@@ -38,6 +38,12 @@ jobs:
           GH_TOKEN:                      ${{ secrets.GH_PAT }}
           GITHUB_OWNER:                  farrimond-ma
           GITHUB_REPO:                   boxxfinance-site
+          # See publish-linkedin.yml: refresh tokens preferred, static access
+          # tokens are the 60-day fallback.
+          LINKEDIN_REFRESH_TOKEN_MARK:   ${{ secrets.LINKEDIN_REFRESH_TOKEN_MARK }}
+          LINKEDIN_REFRESH_TOKEN_ANDREW: ${{ secrets.LINKEDIN_REFRESH_TOKEN_ANDREW }}
+          LINKEDIN_CLIENT_ID:            ${{ secrets.LINKEDIN_CLIENT_ID }}
+          LINKEDIN_CLIENT_SECRET:        ${{ secrets.LINKEDIN_CLIENT_SECRET }}
           LINKEDIN_ACCESS_TOKEN_MARK:    ${{ secrets.LINKEDIN_ACCESS_TOKEN_MARK }}
           LINKEDIN_ACCESS_TOKEN_ANDREW:  ${{ secrets.LINKEDIN_ACCESS_TOKEN_ANDREW }}
           LINKEDIN_ORG_ID:               ${{ secrets.LINKEDIN_ORG_ID }}

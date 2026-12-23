@@ -39,3 +39,5 @@ public/content/
 # NACFB compliance document drafts — not website content, not for the
 # public repo. Local storage only.
 NACFB/
+linkedin-refresh-*.txt
+linkedin-access-*.txt

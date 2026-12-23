@@ -55,6 +55,14 @@ jobs:
           GITHUB_OWNER:                farrimond-ma
           GITHUB_REPO:                 boxxfinance-site
           SERVICE_FILTER:             Bridging Finance
+          # Refresh tokens are preferred: they last a year and the script
+          # mints a fresh access token each run. The static access tokens
+          # below are the fallback and expire every 60 days, which is how
+          # this job died silently from 2026-08-20 to 2026-12-23.
+          LINKEDIN_REFRESH_TOKEN_MARK:   ${{ secrets.LINKEDIN_REFRESH_TOKEN_MARK }}
+          LINKEDIN_REFRESH_TOKEN_ANDREW: ${{ secrets.LINKEDIN_REFRESH_TOKEN_ANDREW }}
+          LINKEDIN_CLIENT_ID:            ${{ secrets.LINKEDIN_CLIENT_ID }}
+          LINKEDIN_CLIENT_SECRET:        ${{ secrets.LINKEDIN_CLIENT_SECRET }}
           LINKEDIN_ACCESS_TOKEN_MARK:  ${{ secrets.LINKEDIN_ACCESS_TOKEN_MARK }}
           LINKEDIN_ACCESS_TOKEN_ANDREW: ${{ secrets.LINKEDIN_ACCESS_TOKEN_ANDREW }}
           LINKEDIN_ORG_ID:             ${{ secrets.LINKEDIN_ORG_ID }}

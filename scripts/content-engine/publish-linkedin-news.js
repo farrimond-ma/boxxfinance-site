@@ -1,6 +1,7 @@
 require('dotenv').config();
 const { Octokit } = require('@octokit/rest');
 const Anthropic = require('@anthropic-ai/sdk');
+const { getAccessToken } = require('./linkedin-token');
 
 const GITHUB_OWNER = process.env.GITHUB_OWNER || 'farrimond-ma';
 const GITHUB_REPO  = process.env.GITHUB_REPO  || 'boxxfinance-site';
@@ -166,9 +167,9 @@ Output the commentary text only. No labels, no preamble.`;
 
 // ── LinkedIn API ──────────────────────────────────────────────────────────────
 async function postLinkShare(article, author, commentary) {
-  const isAndrew = author.toLowerCase().includes('andrew');
-  const token    = isAndrew ? process.env.LINKEDIN_ACCESS_TOKEN_ANDREW : process.env.LINKEDIN_ACCESS_TOKEN_MARK;
-  if (!token) throw new Error(`Missing LinkedIn token for ${author}`);
+  // Minted per run from a refresh token where one is set, so the job stops
+  // dying every 60 days. See linkedin-token.js.
+  const token = await getAccessToken(author);
 
   const pr = await fetch('https://api.linkedin.com/v2/userinfo', { headers: { Authorization: `Bearer ${token}` } });
   if (!pr.ok) throw new Error(`Profile lookup failed: ${await pr.text()}`);
