@@ -61,6 +61,36 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://boxxfinance.co.uk/bridging-loans/auction</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://boxxfinance.co.uk/bridging-loans/refurbishment</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://boxxfinance.co.uk/bridging-loans/broken-chain</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://boxxfinance.co.uk/bridging-loans/probate</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://boxxfinance.co.uk/bridging-loans/stop-repossession</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://boxxfinance.co.uk/bridging-loans/building-and-conversion</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://boxxfinance.co.uk/funding-solutions/asset-finance</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

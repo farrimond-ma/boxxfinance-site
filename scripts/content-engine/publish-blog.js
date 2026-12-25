@@ -50,7 +50,7 @@ const ARTICLE_SCHEMA = {
       'MUST contain at least 4 internal links total, and every one of the following: ' +
       '(1) 3 or more contextual links to the service page, each with DIFFERENT keyword-rich 2-5 word anchor text; ' +
       '(2) one link in the opening paragraph to the service page; ' +
-      '(3) one link to the /funding-solutions hub near the end; ' +
+      '(3) no links to, or promotion of, other kinds of funding: only bridging loans and development finance; ' +
       '(4) a mid-article CTA and a separate closing CTA, both linking to /chat-about-funding with keyword-rich anchors; ' +
       '(5) the supplied related-blog and location links, embedded naturally in sentences. ' +
       'Anchor text is NEVER "click here", "read more", "learn more", "contact us", "get in touch", or "speak to a specialist". ' +
@@ -480,7 +480,9 @@ async function getPublishedLocations(_sheets, service) {
 // and 225 of 263 published posts had no internal link pointing at them.
 function pickRelatedBlogs(row, posts, limit = 3) {
   const planned = topicTokens(`${row.keyword || ''} ${row.title || ''} ${row.topic || ''}`);
-  return relatedByTopic(planned, posts, row.service, limit)
+  // Only posts the site still links to: see src/lib/focus.js.
+  const linked = posts.filter(p => /^(bridging|development|latest news|landlord guides)/i.test(p.service || ''));
+  return relatedByTopic(planned, linked, row.service, limit)
     .map(p => ({ url: `https://boxxfinance.co.uk/insights/${p.slug}`, title: p.title, slug: p.slug }));
 }
 
@@ -663,7 +665,7 @@ ${isGuide ? `LINKS FOR THIS GUIDE: the finance page link(s) and the closing CTA 
 
 INTERNAL LINKS — anchor text rules are MANDATORY. Follow 2026 SEO/AEO best practices: descriptive 2-5 word anchors, never generic single words. Never use "here", "this page", "click here", "read more", "learn more", "find out more", "our services", "our page", "speak to a specialist", or "get in touch".
 - Service page (${serviceUrl}): include at least 3 contextual links. Use keyword-rich 2-5 word anchor text that names the product and its benefit or audience, e.g. "${row.keyword} for UK businesses", "${row.keyword} options", "UK ${row.keyword} solutions", "${row.keyword} rates UK" — vary the phrasing across the 3+ links so they are not identical
-- Funding solutions hub https://boxxfinance.co.uk/funding-solutions: include once near the end of the article using descriptive anchor text like "UK commercial funding solutions" or "business funding options" (2-5 words, specific)
+- Do NOT link to https://boxxfinance.co.uk/funding-solutions or to pages about other kinds of funding (business loans, invoice finance, asset finance, commercial mortgages, secured loans, buy-to-let refinance and so on), and do not say Boxx Finance arranges them
 - UK SME Funding Index https://boxxfinance.co.uk/uk-sme-funding-index: link this ONLY IF the article genuinely discusses interest rates, the cost of borrowing, Bank of England rates, or UK lending-market conditions. It is a live index of Bank of England SME lending data, so it is relevant to rate/market articles and irrelevant to most others — do NOT force it in. When it fits, use descriptive anchor text such as "UK SME lending rates" or "current SME funding costs" (2-5 words). If the topic is unrelated, omit it entirely.
 - Related blog posts: embed naturally in a sentence using keyword-rich anchor text describing what the post covers, NOT the raw post title and NOT generic phrases. E.g. for a post about bridging loan rates write "current UK bridging loan rates" — NEVER "Read Article", "this article", or just the page URL
 - Location links: use the exact anchor text provided in the location links list below — do not alter it — only link to the URLs explicitly provided, never invent location URLs
@@ -910,14 +912,14 @@ function auditContentHtml(html, keyword, { guide = false } = {}) {
 
   const minTotal = guide ? 2 : MIN_TOTAL_LINKS; // guide: finance page + closing CTA
   if (hrefs.length < minTotal)
-    issues.push(`Only ${hrefs.length} link(s) in the article — needs at least ${minTotal} (3+ service page, 1 funding-solutions hub, related blog and location links, plus mid-article and closing CTAs)`);
+    issues.push(`Only ${hrefs.length} link(s) in the article — needs at least ${minTotal} (3+ service page, related blog and location links, plus mid-article and closing CTAs)`);
 
   const serviceLinks = hrefs.filter(h => /\/funding-solutions\/[a-z-]+/i.test(h)).length;
   if (serviceLinks < MIN_SERVICE_LINKS)
     issues.push(`Only ${serviceLinks} service-page link(s) — needs at least ${MIN_SERVICE_LINKS}, each with distinct keyword-rich anchor text`);
 
-  if (!guide && !hrefs.some(h => /\/funding-solutions\/?$/i.test(h)))
-    issues.push('No link to the /funding-solutions hub — add one near the end using descriptive 2-5 word anchor text');
+  if (hrefs.some(h => /\/funding-solutions(?:\/?$|\/(?!bridging|development))/i.test(h)))
+    issues.push('Links to the funding-solutions hub or another kind of funding — remove it: only bridging loans and development finance pages may be linked');
 
   if (!hrefs.some(h => /\/chat-about-funding/i.test(h)))
     issues.push('No CTA link to /chat-about-funding — add mid-article and closing CTAs with keyword-rich anchors');

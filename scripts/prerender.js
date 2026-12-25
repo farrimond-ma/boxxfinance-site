@@ -179,7 +179,7 @@ async function renderRoute(browser, route, options = {}) {
     // there would fetch ~146KB the page never paints, on top of the 51KB it
     // does. media= keeps each device to the one it will actually use.
     const full = heroMatch[1];
-    const mobile = full.replace(/\.webp$/i, '-800.webp');
+    const mobile = (html.match(/--hero-image-mobile:\s*url\(\s*(?:&quot;|["'])?([^"'&)]+)/) || [])[1] || full;
     const tags = [
       `<link rel="preload" as="image" href="${mobile}" media="(max-width: 640px)">`,
       `<link rel="preload" as="image" href="${full}" media="(min-width: 641px)">`,
@@ -400,7 +400,10 @@ async function main() {
   const locationPages = JSON.parse(fs.readFileSync(locationDataPath, 'utf8'));
   const publishedLocationPages = locationPages.filter((page) => page.status === 'published');
 
-  const routes = readSitemapRoutes();
+  // PRERENDER_ONLY="/,/about-us" saves just those pages, for a quick local test.
+  // Never set it for a real build.
+  const only = process.env.PRERENDER_ONLY?.split(",");
+  const routes = readSitemapRoutes().filter((r) => !only || only.includes(r));
 
   const executablePath =
     process.env.PUPPETEER_EXECUTABLE_PATH ||
@@ -439,9 +442,16 @@ async function main() {
   console.log(`Prerendering ${routes.length} routes discovered from the sitemap...\n`);
 
   try {
-    for (const route of routes) {
-      await renderRoute(browser, route, optionsForRoute(route, ctx));
-    }
+    // One page at a time by default, as the deploy has always done. Set
+    // PRERENDER_WORKERS to save several at once on a machine that can take it.
+    const queue = [...routes];
+    const workers = Math.max(1, Number(process.env.PRERENDER_WORKERS) || 1);
+    await Promise.all(Array.from({ length: workers }, async () => {
+      while (queue.length) {
+        const route = queue.shift();
+        await renderRoute(browser, route, optionsForRoute(route, ctx));
+      }
+    }));
 
     // 404.html — Apache serves this (with a real 404 status) for any URL that isn't a
     // prerendered page, via ErrorDocument in public/.htaccess. Without it, every made-up

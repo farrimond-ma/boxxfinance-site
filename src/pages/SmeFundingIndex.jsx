@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import smeData from '../data/smeFundingData.json';
+import { ResourceHero } from '../components/resource/ResourceHero';
 import './SmeFundingIndex.css';
 
 // UK SME Funding Index — rebuilt 2026-07-15 on real Bank of England data.
@@ -60,7 +61,7 @@ const Sparkline = ({ observations, months = 36 }) => {
                 <path d={d} className="sme-line" fill="none" />
                 <circle cx={x(pts.length - 1)} cy={y(pts[pts.length - 1].value)} r="4" className="sme-dot" />
                 <text x={P} y={y(max) - 8} className="sme-tick">{max.toFixed(2)}%</text>
-                <text x={P} y={y(min) + 16} className="sme-tick">{min.toFixed(2)}%</text>
+                <text x={P} y={y(min) - 6} className="sme-tick">{min.toFixed(2)}%</text>
                 <text x={P} y={H - 8} className="sme-tick">{fmtMonth(pts[0].date)}</text>
                 <text x={W - P} y={H - 8} className="sme-tick" textAnchor="end">{fmtMonth(pts[pts.length - 1].date)}</text>
             </svg>
@@ -117,22 +118,15 @@ const SmeFundingIndex = () => {
             <link rel="canonical" href={`${SITE}/uk-sme-funding-index`} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-            <header className="sme-hero">
-                <div className="container">
-                    <h1>UK SME Funding <span className="text-highlight">Index</span></h1>
-                    <p className="sme-sub">
-                        What UK small and medium-sized businesses actually pay to borrow — taken directly from
-                        Bank of England published statistics, not our own estimates.
-                    </p>
-                    <p className="sme-asof">
-                        Latest available data: <strong>{smeData.dataAsOfLabel}</strong>. The Bank of England
-                        publishes effective interest rates in arrears, so this is the most recent month released —
-                        not the current month.
-                    </p>
-                </div>
-            </header>
+            <ResourceHero plain title="UK SME Funding Index" showActions={false}
+                description="What UK small and medium-sized businesses pay to borrow, taken directly from Bank of England statistics.">
+                <p className="sme-asof">
+                    Latest available data: <strong>{smeData.dataAsOfLabel}</strong>. The Bank of England publishes these
+                    rates in arrears, so this is the most recent month released, not the current month.
+                </p>
+            </ResourceHero>
 
-            <div className="container sme-body">
+            <div className="in sme-body">
                 <section className="sme-section">
                     <div className="sme-stats">
                         <div className="sme-stat headline">

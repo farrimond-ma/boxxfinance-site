@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { LOAN_TYPES } from '../src/data/loanTypes.js';
 
 // ES Module fix for __dirname
 const __filename = fileURLToPath(import.meta.url);
@@ -24,6 +25,7 @@ const staticRoutes = [
     '/privacy-policy',
     '/legal-disclaimer',
     '/terms-and-conditions',
+    ...LOAN_TYPES.map((t) => `/bridging-loans/${t.slug}`),
 ];
 
 // Helper to read file content

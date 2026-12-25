@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import SEO from './SEO';
 import { useChatWidget } from './chat/ChatWidgetContext';
+import { PHONE, PHONE_HREF } from '../lib/contact';
 import '../pages/MultiStepForm.css';
 
 // Same Apps Script endpoint every other form on the site posts to.
@@ -55,7 +56,7 @@ const ApplicationForm = ({
     // Link-preview image for these client-facing links (WhatsApp, SMS, email). The signing-desk
     // photo read as too formal, so both application pages default to the brand card: the gold
     // logo on navy, centred so it survives a square crop.
-    seoImage = '/og-boxx.png',
+    seoImage = '/social-card.jpg',
     fundingTypeLabel,
     enableTokenLookup = true,
     showQuestionsLink = true,
@@ -201,6 +202,8 @@ const ApplicationForm = ({
                 if (form.hasAdverseCredit === 'yes') crmParams.append('adverse_credit_details', form.adverseCreditDetails);
                 const landingPage = sessionStorage.getItem('boxx_landing_page');
                 if (landingPage) crmParams.append('landing_page', landingPage);
+                const referrer = sessionStorage.getItem('boxx_referrer');
+                if (referrer) crmParams.append('referrer', referrer);
                 Object.entries(buildCommonFields()).forEach(([k, v]) => crmParams.append(k, v));
                 fetch(CRM_INTAKE_URL, {
                     method: 'POST',
@@ -412,7 +415,7 @@ const ApplicationForm = ({
                                     {multiStep && step === 1 ? 'Next →' : status === 'sending' ? 'Sending…' : 'Submit details'}
                                 </button>
                             </div>
-                            {status === 'error' && <p style={{ color: '#a3271f', marginTop: '0.75rem' }}>Something went wrong — call <a href="tel:01236702070">01236 702070</a> instead.</p>}
+                            {status === 'error' && <p style={{ color: '#a3271f', marginTop: '0.75rem' }}>That didn’t send. Please ring us on <a href={PHONE_HREF}>{PHONE}</a>.</p>}
                         </form>
                     )}
                 </div>

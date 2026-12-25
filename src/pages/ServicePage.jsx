@@ -1,38 +1,40 @@
-import React from 'react';
-import { useParams, Link } from 'react-router-dom';
-import './ServicePage.css';
-
+import React, { useEffect, useRef, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { serviceContent } from '../data/services';
 import SEO from '../components/SEO';
 import BridgingCalculator from '../components/BridgingCalculator';
-import ResourceHero, { FinalCtaBand } from '../components/resource/ResourceHero';
-import FundingCards from '../components/resource/FundingCards';
+import LoanTypePicker from '../components/LoanTypePicker';
+import QuoteSection from '../components/QuoteSection';
+import { EnquirySection } from '../components/EnquiryForm';
+import { ResourceHero, FinalCtaBand } from '../components/resource/ResourceHero';
+import { TocFold, TocSide } from '../components/resource/TableOfContents';
+import { headingId } from '../components/resource/articleHtml';
 import { pickHero } from '../components/resource/heroPool';
+import NotFound from './NotFound';
 import '../components/resource/ResourcePage.css';
 
-const ServicePage = () => {
-    const { slug } = useParams();
-    const service = serviceContent[slug];
+// Bridging and development have their form on the page. Everything else keeps
+// its own enquiry page.
+const ON_PAGE_FORM = ['bridging-loans', 'development-finance'];
+const ctaFor = (slug) => (ON_PAGE_FORM.includes(slug) ? '#quote' : `/chat-about-funding/${slug}`);
 
-    if (!service) {
-        return (
-            <div className="container section text-center">
-                <h2>Service Not Found</h2>
-                <Link to="/" className="btn btn-primary">Return Home</Link>
-            </div>
-        );
-    }
+const Service = ({ slug, service }) => {
+    const isBridging = slug === 'bridging-loans';
+    const ctaTo = ctaFor(slug);
+    const text = useRef(null);
+    const [toc, setToc] = useState([]);
 
-    // Bridging service gets a property hero from the pool; others use a
-    // service-specific Pexels image (fetched to /images/hero/service-<slug>.webp).
-    // The blended hero falls back to solid navy if the file is missing.
-    const isBridging = slug === 'bridging-loans' || (service.title || '').toLowerCase().includes('bridging');
-    const heroImage = isBridging ? pickHero(slug) : `/images/hero/service-${slug}.webp`;
-    // Every CTA on the page goes to this service's own enquiry form.
-    const ctaTo = `/chat-about-funding/${slug}`;
+    // The headings live inside the service's own markup, so the side menu is
+    // read from the page once it has rendered.
+    useEffect(() => {
+        setToc([...text.current.querySelectorAll('h3')].map((h) => {
+            h.id = headingId(h.textContent);
+            return { id: h.id, text: h.textContent };
+        }));
+    }, []);
 
     return (
-        <div className="resource-page">
+        <>
             <SEO
                 title={service.metaTitle || service.title}
                 description={service.metaDescription || service.description}
@@ -40,37 +42,34 @@ const ServicePage = () => {
                 schema={service.schema}
                 type="service"
             />
-
             <ResourceHero
                 title={service.title}
                 description={service.description}
-                heroImage={heroImage}
+                heroImage={isBridging ? pickHero(slug) : `/images/hero/service-${slug}.webp`}
                 primaryCtaTo={ctaTo}
             />
-
-            <div className="resource-column">
-                <div className="resource-main-card">
-                    {/* service-page-content: service content only ever uses h3 as its
-                        one heading level (no h2), so it needs real subheading
-                        styling. blog-post-content's h3 rule is deliberately styled as
-                        an FAQ question chip (small, grey card) for blog Q&A pairs —
-                        wrong here, and smaller than body text to boot. See ServicePage.css. */}
-                    <div className="blog-post-content service-page-content">
-                        {service.content}
-                    </div>
-                </div>
-
-                {/* Bridging only — the calculator models monthly-rate, retained
-                    and rolled-up interest, which is a bridging structure. It
-                    would be actively misleading on asset or invoice finance. */}
-                {slug === 'bridging-loans' && <BridgingCalculator />}
-
-                <FundingCards currentService={slug} />
+            {isBridging && <section className="sec"><div className="in"><LoanTypePicker /></div></section>}
+            <div className={`in art${isBridging ? ' flush' : ''}`}>
+                <TocSide items={toc} ctaTo={ctaTo} />
+                <article className="txt">
+                    <TocFold items={toc} />
+                    <div className="prose service-text" ref={text}>{service.content}</div>
+                </article>
             </div>
-
-            <FinalCtaBand ctaTo={ctaTo} />
-        </div>
+            {/* Bridging only: the sums model monthly rates and retained or
+                rolled-up interest, which would mislead on other products. */}
+            {isBridging && <BridgingCalculator />}
+            {isBridging && <QuoteSection page="Bridging loans page: /funding-solutions/bridging-loans" />}
+            {slug === 'development-finance' && <EnquirySection service="development" />}
+            {!ON_PAGE_FORM.includes(slug) && <FinalCtaBand ctaTo={ctaTo} />}
+        </>
     );
+};
+
+const ServicePage = () => {
+    const { slug } = useParams();
+    const service = Object.hasOwn(serviceContent, slug) ? serviceContent[slug] : null;
+    return service ? <Service key={slug} slug={slug} service={service} /> : <NotFound />;
 };
 
 export default ServicePage;

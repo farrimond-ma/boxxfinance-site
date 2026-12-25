@@ -355,8 +355,8 @@ function validateArticle(article, story) {
   if (!html.includes(story.link)) {
     problems.push(`missing source citation link to ${story.link}`);
   }
-  if (!/href=["']https:\/\/boxxfinance\.co\.uk\/funding-solutions/i.test(html)) {
-    problems.push('missing funding-solutions link');
+  if (!/href=["']https:\/\/boxxfinance\.co\.uk\/funding-solutions\/bridging-loans/i.test(html)) {
+    problems.push('missing bridging loans page link');
   }
   // A themed story should carry its contextual link. Warn rather than reject:
   // the prompt tells the model to leave it out if the story gives no natural
@@ -461,18 +461,18 @@ const STORY_LINKS = [
   {
     theme: 'mortgage decline or credit history',
     match: /mortgage (?:rejected|declined|refused|decline)|credit score|adverse credit|bad credit|\bccj\b|county court judgment|mortgage prisoner|affordability (?:rules|criteria|test)/i,
-    url: 'https://boxxfinance.co.uk/funding-solutions/bad-credit-mortgages', // no dedicated article yet — see note above
+    url: 'https://boxxfinance.co.uk/insights/bridging-loan-bad-credit-uk',
   },
   {
     theme: 'landlords and buy-to-let',
     match: /landlord|buy.to.let|\bbtl\b|rental propert|rented sector|tenanc|tenant|letting|holiday let|serviced accommodation/i,
-    url: 'https://boxxfinance.co.uk/funding-solutions/buy-to-let-refinance', // no dedicated article yet — see note above
+    url: 'https://boxxfinance.co.uk/insights/bridging-finance-for-buy-to-let',
   },
 ];
 
 // First match wins. Returns null when the story fits none of them, in which
 // case the article carries only its source citation and the closing
-// funding-solutions signpost — better than forcing an irrelevant link.
+// bridging loans signpost — better than forcing an irrelevant link.
 function pickStoryLink(story, article) {
   const text = `${story.title} ${story.description} ${article ? article.title : ''}`;
   return STORY_LINKS.find(l => l.match.test(text)) || null;
@@ -481,7 +481,7 @@ function pickStoryLink(story, article) {
 async function generateArticle(story, marketAngle, problems = []) {
   const storyLink = pickStoryLink(story, null);
   const corrections = problems.length
-    ? `\n\nYOUR PREVIOUS ATTEMPT WAS REJECTED for these reasons:\n${problems.map(p => `- ${p}`).join('\n')}\nFix every one of them. The source citation link and the funding-solutions link are both mandatory and must appear as real <a href="..."> anchors in contentHtml.`
+    ? `\n\nYOUR PREVIOUS ATTEMPT WAS REJECTED for these reasons:\n${problems.map(p => `- ${p}`).join('\n')}\nFix every one of them. The source citation link and the bridging loans link are both mandatory and must appear as real <a href="..."> anchors in contentHtml.`
     : '';
 
   const response = await openai.chat.completions.create({
@@ -506,11 +506,11 @@ Why this story matters to our readers (the angle it was selected on): ${marketAn
 
 Do not simply summarise the source — explain what it actually means for an ordinary UK homeowner, buyer or landlord reading this today. Only state facts and figures that are actually in the source summary above; if you need more detail than is given, describe it in general hedged terms rather than inventing specifics.
 
-Funnel link to include near the end: https://boxxfinance.co.uk/funding-solutions (Boxx Finance's funding solutions hub) — anchor text should read naturally in context. Keep this to a light closing signpost; do not manufacture a funding need this story does not support.
+Funnel link to include near the end: https://boxxfinance.co.uk/funding-solutions/bridging-loans (Boxx Finance's bridging loans page) — anchor text should read naturally in context. Keep this to a light closing signpost; do not manufacture a funding need this story does not support, and do not promote any other kind of funding.
 
 Both of these must appear in contentHtml as real anchors, or the article will be rejected:
 1. <a href="${story.link}">...</a> crediting ${story.source}
-2. <a href="https://boxxfinance.co.uk/funding-solutions">...</a>
+2. <a href="https://boxxfinance.co.uk/funding-solutions/bridging-loans">...</a>
 
 ${storyLink ? `This story touches on ${storyLink.theme}, so ALSO include ONE contextual link, mid-article rather than in the closing paragraph, to:
 <a href="${storyLink.url}">...</a>

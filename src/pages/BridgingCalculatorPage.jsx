@@ -2,9 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import BridgingCalculator from '../components/BridgingCalculator';
-import ResourceHero, { FinalCtaBand } from '../components/resource/ResourceHero';
-import FundingCards from '../components/resource/FundingCards';
-import { pickHero } from '../components/resource/heroPool';
+import QuoteSection from '../components/QuoteSection';
+import Faqs from '../components/resource/Faqs';
+import { ResourceHero } from '../components/resource/ResourceHero';
+import { faqSchemaFrom } from '../lib/faqSchema';
 import '../components/resource/ResourcePage.css';
 
 /**
@@ -22,133 +23,52 @@ import '../components/resource/ResourcePage.css';
  * .htaccess consolidation redirects exist to clean up.
  */
 const CALCULATOR_FAQ = [
-    {
-        q: 'How is bridging loan interest calculated?',
-        a: 'Bridging interest is quoted as a monthly rate rather than an annual one. '
-            + 'It can be serviced (paid monthly), retained (deducted from the advance up front) '
-            + 'or rolled up (added to the balance and settled at the end). Rolled-up interest '
-            + 'compounds each month, so it costs more than the same rate paid monthly.',
-    },
-    {
-        q: 'Why is the money I receive less than the loan amount?',
-        a: 'The arrangement fee, valuation and legal costs come out of the advance, and with '
-            + 'retained interest the whole term of interest is deducted up front too. On a '
-            + '£250,000 facility that gap can be well over £20,000, which is why the net '
-            + 'advance matters more than the headline loan.',
-    },
-    {
-        q: 'Are these figures a quote?',
-        a: 'No. The calculator works from the numbers you enter, so it is an illustration only. '
-            + 'It is not a quote, a rate we have offered, or a decision in principle. Actual '
-            + 'terms depend on the property, your exit plan and the lender.',
-    },
+    ['How is bridging loan interest calculated?', 'Bridging interest is quoted as a monthly rate, not a yearly one. You can pay it each month (serviced), add it to the loan at the start (retained) or let it build up and settle it at the end (rolled up). Rolled-up interest compounds each month, so it costs more than the same rate paid monthly.'],
+    ['Why is the loan bigger than the amount I need?', 'So that you receive the full amount. The arrangement fee, valuation and legal costs are added on top. If you choose to pay the interest up front, that’s added too. To receive £250,000 with a 2% arrangement fee and £2,500 of valuation and legal costs, you’d need a loan of about £257,650 before any interest.'],
+    ['Are these figures a quote?', 'No. The calculator works from the numbers you enter, so it is an illustration only. It is not a quote, a rate we have offered or a decision in principle. Actual terms depend on the property, how you’ll repay and the lender.'],
 ];
 
-const BridgingCalculatorPage = () => {
-    const faqSchema = {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: CALCULATOR_FAQ.map((f) => ({
-            '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: f.a },
-        })),
-    };
-
-    return (
-        <div className="resource-page">
-            <SEO
-                title="Bridging Loan Calculator"
-                description="Work out what a bridging loan actually costs — including arrangement, valuation and legal fees, and the difference between serviced, retained and rolled-up interest. See what reaches your account on day one."
-                keywords="bridging loan calculator, bridging finance calculator, bridging loan cost, rolled up interest, retained interest"
-                schema={faqSchema}
-            />
-
-            <ResourceHero
-                title="Bridging Loan Calculator"
-                description="Most calculators show interest and stop there. This one includes the fees and shows the net advance — what actually reaches your account on day one."
-                heroImage={pickHero('bridging-loan-calculator')}
-                primaryCtaTo="/chat-about-funding/bridging-loans"
-            />
-
-            <BridgingCalculator />
-
-            <div className="resource-column">
-                <div className="resource-main-card">
-                    <div className="blog-post-content">
-                        <h2>What the calculator is doing</h2>
-                        <p>
-                            Bridging interest is quoted monthly, not annually, and how it is charged
-                            changes the cost more than most people expect. There are three structures,
-                            and the calculator models all of them.
-                        </p>
-                        <ul>
-                            <li>
-                                <strong>Serviced</strong> — you pay the interest monthly, like a
-                                standard loan, and repay the principal at exit.
-                            </li>
-                            <li>
-                                <strong>Retained</strong> — interest for the whole term is deducted
-                                from the advance up front. Your monthly outgoings are nil, but you
-                                receive considerably less on day one.
-                            </li>
-                            <li>
-                                <strong>Rolled up</strong> — interest is added to the balance and
-                                settled in full at exit. It compounds monthly, so the total is higher
-                                than the same rate serviced.
-                            </li>
-                        </ul>
-
-                        <h2>Why the net advance is the number that matters</h2>
-                        <p>
-                            The arrangement fee, valuation and legal costs come out of the loan, and
-                            with retained interest the full term of interest does too. A £250,000
-                            facility can put well under £230,000 in your account. If your purchase
-                            needs the full amount, that gap is the thing that breaks the deal, and it
-                            is the figure this calculator leads on.
-                        </p>
-
-                        <h2>Read more</h2>
-                        <p>
-                            These go into the detail the calculator summarises:
-                        </p>
-                        <ul>
-                            <li>
-                                <Link to="/insights/bridging-loan-calculator-uk">
-                                    How bridging loan costs really work
-                                </Link>{' '}
-                                — fees, rates and the mistakes people make with online calculators.
-                            </li>
-                            <li>
-                                <Link to="/insights/how-bridging-loan-interest-is-calculated">
-                                    How bridging loan interest is calculated
-                                </Link>{' '}
-                                — monthly rates, compounding, and the three interest structures.
-                            </li>
-                            <li>
-                                <Link to="/funding-solutions/bridging-loans">
-                                    Bridging loans explained
-                                </Link>{' '}
-                                — what they are for, timescales, and how we arrange them.
-                            </li>
-                        </ul>
-
-                        <h2>Frequently asked questions</h2>
-                        {CALCULATOR_FAQ.map((f) => (
-                            <div key={f.q}>
-                                <h3>{f.q}</h3>
-                                <p>{f.a}</p>
-                            </div>
-                        ))}
-                    </div>
+const BridgingCalculatorPage = () => (
+    <>
+        <SEO
+            title="Bridging Loan Calculator"
+            description="Work out what a bridging loan costs, with the arrangement, valuation and legal fees included. Compare paying interest monthly, up front or at the end."
+            keywords="bridging loan calculator, bridging loan cost, bridging loan interest, rolled up interest, retained interest"
+            schema={faqSchemaFrom(CALCULATOR_FAQ)}
+        />
+        <ResourceHero
+            title="Bridging loan calculator"
+            description="Most calculators show the interest and stop there. Enter the amount you need and this one adds the fees too, so you can see the full cost."
+            heroImage="/images/hero/home-brick-homes.webp"
+            primaryCtaTo="#calculator"
+            ctaLabel="Work out the cost"
+        />
+        <BridgingCalculator heading="Your loan" />
+        <div className="in art single">
+            <article className="txt">
+                <div className="prose">
+                    <h2>Three ways to pay the interest</h2>
+                    <p>Bridging interest is quoted monthly, and how you pay it changes the cost.</p>
+                    <ul>
+                        <li><strong>Monthly (serviced).</strong> You pay the interest each month and repay the loan at the end.</li>
+                        <li><strong>Up front (retained).</strong> Interest for the whole term is added to the loan at the start. There’s nothing to pay each month, but you need a bigger loan.</li>
+                        <li><strong>At the end (rolled up).</strong> Interest is added to the loan and settled when you repay. It compounds monthly, so the total is higher than the same rate paid monthly.</li>
+                    </ul>
+                    <h2>Ask for the amount you need</h2>
+                    <p>Tell us how much money you need to receive, not the size of loan you think you should ask for. The fees are added on top, so the loan will be larger. Lenders work out the loan to value on that larger figure, so check it against the value of your property.</p>
+                    <h2>Read more</h2>
+                    <ul>
+                        <li><Link to="/insights/bridging-loan-calculator-uk">How bridging loan costs work</Link></li>
+                        <li><Link to="/insights/how-bridging-loan-interest-is-calculated">How bridging loan interest is calculated</Link></li>
+                        <li><Link to="/funding-solutions/bridging-loans">What bridging loans are used for</Link></li>
+                    </ul>
                 </div>
-
-                <FundingCards currentService="bridging-loans" />
-            </div>
-
-            <FinalCtaBand ctaTo="/chat-about-funding/bridging-loans" />
+                <h2>Common questions</h2>
+                <div><Faqs items={CALCULATOR_FAQ} /></div>
+            </article>
         </div>
-    );
-};
+        <QuoteSection page="Bridging loan calculator" />
+    </>
+);
 
 export default BridgingCalculatorPage;

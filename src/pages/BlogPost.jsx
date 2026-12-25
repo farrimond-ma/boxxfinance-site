@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import blogPosts from '../data/blogIndex.json';
 import SEO from '../components/SEO';
 import ResourcePage from '../components/resource/ResourcePage';
+import ResourceHero from '../components/resource/ResourceHero';
 import { heroForPost } from '../components/resource/heroPool';
 import { publishedAtOf } from '../data/postDates';
 
@@ -10,14 +11,14 @@ const AUTHORS = {
     'Mark Higgins': {
         title: 'Managing Partner, Commercial Finance',
         image: '/images/mark-higgins.webp',
-        bio: 'With extensive experience across commercial mortgages, development finance and structured lending, Mark leads client relationships and complex case structuring. He has helped hundreds of UK businesses secure the right funding at the right terms.',
+        bio: 'Mark leads client relationships and complex case structuring across bridging loans and development finance. He has helped hundreds of UK businesses secure the right funding at the right terms.',
         email: 'mark@boxxfinance.co.uk',
         linkedIn: 'https://www.linkedin.com/in/mark-higgins-05ab363b2/',
     },
     'Tara Jameson': {
         title: 'Commercial Finance and Bridging Loans Specialist',
         image: '/images/tara-jameson.webp',
-        bio: 'Tara specialises in bridging loans, invoice finance, asset finance and working capital solutions, with a strong track record in helping property investors and growth-stage businesses unlock the funding they need. Her whole-of-market approach ensures clients receive competitive, lender-agnostic advice.',
+        bio: 'Tara specialises in bridging loans, helping property investors and growing businesses find a suitable lender from a panel of 50+.',
         email: 'tara@boxxfinance.co.uk',
         linkedIn: 'https://www.linkedin.com/in/commercial-funding/',
     },
@@ -70,38 +71,26 @@ const BlogPost = () => {
 
     if (!post) {
         return (
-            <div className="blog-post-page">
-                <SEO title="Article Not Found" description="The requested article could not be found." keywords="boxx commercial finance, insights" />
-                <div className="service-hero">
-                    <div className="container">
-                        <h1>Article <span className="text-highlight">Not Found</span></h1>
-                        <p>The article you requested could not be found.</p>
-                    </div>
-                </div>
-                <div className="container" style={{ paddingTop: '3rem', paddingBottom: '4rem' }}>
-                    <div className="blog-main-card" style={{ padding: '2rem' }}>
-                        <p><Link to="/insights" className="read-more">← Back to Insights</Link></p>
-                    </div>
-                </div>
-            </div>
+            <>
+                <SEO title="Article Not Found" description="The requested article could not be found." noIndex={true} />
+                <ResourceHero plain title="Article Not Found" description="It may have moved or been taken down." primaryCtaTo="/insights" ctaLabel="See all articles" />
+            </>
         );
     }
 
     const authorData = AUTHORS[post.author] || AUTHORS['Mark Higgins'];
-    // Shared with the /insights cards (heroForPost) so a card always matches the
-    // article it links to. Bridging posts use the curated property pool for
-    // variety — their per-slug /images/blog files are near-duplicate stock — with
-    // a small allowlist for genuinely bespoke shots (e.g. the HMO conversion).
+    // Shared with the /insights cards, so a card always matches its article.
     const heroImage = heroForPost(post);
+    const isBridging = /bridging/i.test(post.service || '');
 
     const articleSchema = {
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: post.metaTitle || post.title,
-        description: post.metaDescription || post.excerpt || '',
+        description: fullPost?.excerpt || post.metaDescription || post.excerpt || '',
         // Matches DEFAULT_OG_IMAGE in SEO.jsx — header_bg.png was a retired
         // stock photo still being served to Google as an article image.
-        image: heroImage ? (heroImage.startsWith('http') ? heroImage : `${SITE_URL}${heroImage}`) : `${SITE_URL}/hero-desktop.webp`,
+        image: heroImage ? (heroImage.startsWith('http') ? heroImage : `${SITE_URL}${heroImage}`) : `${SITE_URL}/social-card.jpg`,
         // Real publication time where known — post.date is the SCHEDULED date
         // for the bridging pipeline and can run days early (see postDates.js).
         datePublished: publishedAtOf(post) || '',
@@ -116,22 +105,21 @@ const BlogPost = () => {
         mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/insights/${post.slug}` },
     };
 
-    const heroDescription =
-        post.metaDescription || post.excerpt ||
-        'Practical insight from the commercial finance specialists at Boxx Finance.';
+    const heroDescription = post.metaDescription || post.excerpt || '';
 
     return (
         <>
             <SEO
                 title={post.metaTitle || post.title}
                 description={post.metaDescription || post.excerpt}
-                keywords={post.keywords}
+                keywords={fullPost?.keywords}
                 schema={fullPost && fullPost.schema ? [articleSchema, fullPost.schema] : articleSchema}
                 type="article"
                 canonical={`/insights/${post.slug}`}
                 image={heroImage}
             />
             <ResourcePage
+                crumb={<><Link to="/insights">Insights</Link> &nbsp;/&nbsp; {isBridging ? <Link to="/funding-solutions/bridging-loans">Bridging loans</Link> : post.service}</>}
                 title={post.title}
                 heroDescription={heroDescription}
                 heroImage={heroImage}
@@ -142,7 +130,8 @@ const BlogPost = () => {
                 videoId={post.videoId}
                 publishedDate={publishedAtOf(post)}
                 updatedDate={post.updatedAt}
-                relatedSlug={post.slug}
+                post={fullPost ? { ...post, ...fullPost } : post}
+                formPage={`Article: /insights/${post.slug}`}
             />
         </>
     );

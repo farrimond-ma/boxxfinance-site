@@ -1,562 +1,64 @@
-/* ── Resource page: shared single-column layout for articles + locations ─────
-   Pattern follows the best-performing broker content sites: hero with image,
-   one centered readable column, in-content CTAs, one floating CTA. ────────── */
+/* Articles, town and county pages, service pages and legal pages. */
+.art { display: grid; grid-template-columns: 260px minmax(0, 740px); gap: clamp(40px, 7vw, 116px); padding-block: clamp(44px, 6vw, 84px); }
+.toc { position: sticky; top: 112px; align-self: start; max-height: calc(100vh - 130px); overflow-y: auto; }
+.toc h2 { font-size: 18px; letter-spacing: 0; margin-bottom: 10px; }
+.toc li a { display: block; padding: 9px 0 9px 16px; border-left: 2px solid var(--line); font-size: 16px; line-height: 1.4; } .toc li a:hover { color: var(--brick); } .toc a.on { border-color: var(--brick); color: var(--brick); font-weight: 600; }
+.toc .b { margin-top: 22px; min-height: 50px; width: 100%; font-size: 17px; }
+.mt { display: none; }
+.resource-skeleton { min-height: 900px; }
 
-/* White edge-to-edge like the reference sites — a grey page with a floating
-   white card reads as a narrow boxed window on wide monitors */
-.resource-page {
-    background: #fff;
-}
+.txt { font-size: 18px; line-height: 1.7; }
+.txt h2 { font-size: clamp(27px, 2.6vw, 35px); line-height: 1.15; margin: 52px 0 16px; scroll-margin-top: 100px; }
+.prose > :first-child, .txt > h2:first-child { margin-top: 0; } .blog-post-content > .prose:not(:first-child) > h2:first-child { margin-top: 52px; }
+.prose p { margin-bottom: 22px; } .prose h3 { margin: 34px 0 10px; font-size: 23px; } .prose h4 { margin: 28px 0 8px; }
+.prose a { color: var(--brick); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; } .prose a:hover { text-decoration-thickness: 2px; }
+.prose strong { color: var(--ink); font-weight: 600; }
+.prose ul, .prose ol { margin: 0 0 24px; padding-left: 24px; } .prose ul { list-style: disc; } .prose ol { list-style: decimal; } .prose li { margin-bottom: 9px; padding-left: 4px; } .prose li::marker { color: var(--brick); font-weight: 600; }
+.prose dt { font-weight: 600; color: var(--ink); margin-top: 18px; } .prose dd { margin: 4px 0 0; } .prose dl { margin-bottom: 24px; }
+.table-wrap { overflow-x: auto; margin: 6px 0 28px; } .table-wrap table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; } .table-wrap th, .table-wrap td { text-align: left; vertical-align: top; padding: 12px 18px 12px 0; border-bottom: 1px solid var(--line); min-width: 110px; } .table-wrap th { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--ink); }
+.txt .acc p { font-size: 17px; } .closing { margin-top: 30px; }
+.video-embed { margin-top: 44px; } .video-embed iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 8px; }
 
-/* Hero — top padding clears the fixed navbar; fills the viewport on desktop */
-.resource-hero {
-    background: var(--color-primary);
-    color: #fff;
-    padding: 9rem 0 3.5rem;
-}
-/* Full-height background image blended out of the navy. The gradient sits
-   ON TOP of the image (listed first) — solid navy on the left for text
-   contrast, fading to reveal the photo on the right. Per-page image comes
-   in via the --hero-image custom property set inline. */
-@media (min-width: 769px) {
-    .resource-hero.has-hero-image {
-        background-image:
-            linear-gradient(100deg,
-                var(--color-primary) 0%,
-                var(--color-primary) 38%,
-                rgba(1, 8, 22, 0.75) 55%,
-                rgba(1, 8, 22, 0.25) 78%,
-                rgba(1, 8, 22, 0.1) 100%),
-            var(--hero-image);
-        background-size: cover;
-        background-position: center right;
-        background-repeat: no-repeat;
-    }
-}
-@media (min-width: 993px) {
-    .resource-hero {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        /* Was 7rem — genuinely less than the fixed navbar's own height
-           (1.5rem padding top+bottom + 4.9rem logo ≈ 7.9rem), so the eyebrow
-           text sat with no clearance under the navbar at exactly this
-           breakpoint. This affects every page through ResourceHero, not
-           just the homepage — flagged from the bridging hero, but the fix
-           is shared. */
-        padding: 9.5rem 0 4rem;
-    }
-    .resource-hero .container {
-        width: 100%;
-    }
-}
-.resource-hero-grid {
-    display: block;
-}
-/* Constrain the text so the blended image has room to show on the right */
-.resource-hero-text {
-    max-width: 620px;
-}
-/* Optional — only the homepage passes one today. Sits above the h1. */
-.resource-hero-eyebrow {
-    font-family: var(--font-heading);
-    font-size: 0.875rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-secondary);
-    margin: 0 0 1rem;
-}
-.resource-hero h1 {
-    font-size: 2.3rem;
-    line-height: 1.15;
-    margin: 0 0 1.5rem;
-    color: #fff;
-}
-/* Longer, conversational titles (news/trigger-event content especially)
-   would otherwise wrap 4-5 lines at the standard size and dominate the
-   hero — see ResourceHero.jsx's isLongTitle. */
-.resource-hero h1.is-long-title {
-    font-size: 1.9rem;
-}
-@media (min-width: 993px) {
-    .resource-hero h1 {
-        font-size: 3.4rem;
-        line-height: 1.1;
-    }
-    .resource-hero h1.is-long-title {
-        font-size: 2.6rem;
-    }
-}
-.resource-hero .text-highlight {
-    color: var(--color-secondary-light);
-}
-.resource-hero-lead {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.82);
-    max-width: 58ch;
-    margin: 0 0 2rem;
-}
-.resource-hero-trust {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    padding: 0;
-    margin: 0;
-}
-.resource-hero-trust li {
-    font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.9);
-    padding-left: 1.4rem;
-    position: relative;
-}
-.resource-hero-trust li::before {
-    content: "✔";
-    position: absolute;
-    left: 0;
-    color: var(--color-secondary);
-}
-/* Optional, rendered via ResourceHero's afterTrust prop — only the homepage
-   uses this today, for its "also arranging..." line. */
-.resource-hero-secondary {
-    margin-top: 1.5rem;
-    margin-bottom: 0;
-    font-size: 0.9375rem;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.72);
-    max-width: 42rem;
-}
-.resource-hero-secondary a {
-    color: var(--color-secondary);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-.resource-hero-secondary a:hover,
-.resource-hero-secondary a:focus-visible {
-    color: var(--color-secondary-light);
-}
-.resource-hero-actions {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 2rem;
-}
-.resource-btn-phone {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-}
-/* Single centered readable rail — generous width, no card chrome */
-.resource-column {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 2.75rem 2rem 3.5rem;
-}
-.resource-main-card {
-    background: transparent;
-}
-/* The global .blog-post-content padding belongs to the legal pages' card
-   layout — on the resource rail the text aligns flush with the column */
-.resource-main-card .blog-post-content {
-    padding: 0;
-}
-/* Deliberately quiet: useful context for the reader, not a headline. */
-.resource-date {
-    margin: 0 0 1.25rem;
-    font-size: 0.85rem;
-    color: #6b7280;
-}
-.resource-skeleton {
-    min-height: 22rem;
-}
-.resource-video {
-    margin-top: 1.5rem;
-}
+.af { background: var(--pale); border-radius: 8px; padding: clamp(24px, 4vw, 44px); margin: 52px 0; border-top: 5px solid var(--brick); font-size: 17px; line-height: 1.6; scroll-margin-top: 100px; }
+.af h2 { font-size: clamp(27px, 2.8vw, 36px); margin: 0 0 6px; } .af .qf { margin-top: 26px; }
+.who { display: flex; gap: 22px; align-items: flex-start; border-top: 1px solid var(--line); margin-top: 52px; padding-top: 32px; font-size: 16.5px; line-height: 1.55; } .who img { width: 104px; height: 104px; border-radius: 8px; object-fit: cover; flex: none; } .who .bio { margin-top: 10px; } .who .link { display: inline-block; padding: 8px 18px 8px 0; }
 
-/* "On this page" jump-box at the top of the article */
-.resource-toc {
-    background: #f7f5ef;
-    border: 1px solid #e6ddc4;
-    border-radius: 10px;
-    padding: 1.1rem 1.4rem;
-    margin-bottom: 1.75rem;
-}
-.resource-toc-title {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #8a8378;
-    margin: 0 0 0.6rem;
-    font-weight: 700;
-}
-.resource-toc ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.25rem 1.5rem;
-}
-.resource-toc li a {
-    display: block;
-    padding: 0.22rem 0;
-    font-size: 0.93rem;
-    color: #55555f;
-    text-decoration: none;
-    line-height: 1.4;
-}
-.resource-toc li a::before {
-    content: "↓ ";
-    color: var(--color-secondary);
-    font-weight: 700;
-}
-.resource-toc li a:hover {
-    color: var(--color-primary);
-    text-decoration: underline;
-}
+.more { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); margin-top: 36px; } .more img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 8px; margin-bottom: 16px; } .more a:hover h3 { color: var(--brick); }
+.link-cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 36px clamp(32px, 5vw, 80px); margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--line); }
+.link-cols h3 { font-size: 18px; margin: 0 0 10px; }
+.link-cols ul { list-style: none; margin: 0; padding: 0; }
+.link-cols a { display: block; padding: 7px 0; font-size: 16px; line-height: 1.45; color: var(--text); text-decoration: none; }
+.link-cols a:hover, .link-cols a:focus-visible { color: var(--brick); text-decoration: underline; text-underline-offset: 4px; }
+.link-cols .all { color: var(--brick); font-weight: 600; }
+.link-cols--two { grid-template-columns: 1fr 1fr; } .link-cols--two ul { columns: 2; column-gap: 32px; } .link-cols--two li { break-inside: avoid; }
+.loc { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); align-items: center; } .loc a { color: var(--brick); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; padding: 8px 0; } .loc + .loc { margin-top: 14px; }
 
-/* Author */
-.resource-author {
-    display: flex;
-    gap: 1.25rem;
-    align-items: flex-start;
-    background: #fff;
-    border: 1px solid #ece9df;
-    border-radius: 14px;
-    padding: 1.75rem 2rem;
-    margin-top: 1.75rem;
-}
-.resource-author-photo {
-    width: 76px;
-    height: 76px;
-    border-radius: 50%;
-    object-fit: cover;
-    flex-shrink: 0;
-}
-.resource-author-info h3 {
-    margin: 0 0 0.15rem;
-    color: var(--color-primary);
-}
-.resource-author-title {
-    color: var(--color-secondary);
-    font-weight: 600;
-    margin: 0 0 0.5rem;
-    font-size: 0.9rem;
-}
-.resource-author-bio {
-    color: #55555f;
-    line-height: 1.6;
-    margin: 0 0 0.75rem;
-    font-size: 0.95rem;
-}
-.resource-author-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 1.25rem;
-    font-size: 0.9rem;
-}
+/* Numbered steps inside a page's text. */
+.run { margin: 4px 0 24px; } .run > div { display: grid; grid-template-columns: 132px 1fr; gap: 18px; padding: 16px 0; border-top: 1px solid var(--line); } .run > div:last-child { border-bottom: 1px solid var(--line); } .run b { font-family: var(--font-heading); color: var(--ink); }
 
-/* Funding cards — "You may also need". Panel treatment (see below) so it
-   reads as its own block against the plain guides list that follows it. */
-.resource-funding-cards {
-    margin-top: 1.75rem;
-    background: #f7f5ef;
-    border: 1px solid #e6ddc4;
-    border-radius: 12px;
-    padding: 1.75rem 2rem;
-}
-.resource-funding-cards h2 {
-    color: var(--color-primary);
-    margin: 0 0 1rem;
-    font-size: 1.75rem;
-}
-.funding-cards-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-}
-.funding-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    background: #fffdf8;
-    border: 1px solid #ece9df;
-    border-radius: 12px;
-    padding: 1.1rem 1.25rem;
-    text-decoration: none;
-    transition: border-color 0.15s, transform 0.15s;
-}
-.funding-card:hover {
-    border-color: var(--color-secondary);
-    transform: translateY(-2px);
-}
-.funding-card-title {
-    font-weight: 700;
-    color: var(--color-primary);
-}
-.funding-card-blurb {
-    font-size: 0.88rem;
-    color: #6b6b73;
-}
+/* Service pages: the stored text uses h3 for its main headings. */
+.service-text h3 { font-size: clamp(27px, 2.6vw, 35px); line-height: 1.15; margin: 52px 0 16px; scroll-margin-top: 100px; }
+.service-text .disclaimer { font-size: 15px; line-height: 1.55; }
 
-/* More guides — comprehensive same-service guide listing */
-.resource-guides {
-    margin-top: 1.75rem;
-}
-.resource-guides h2 {
-    color: var(--color-primary);
-    margin: 0 0 1rem;
-    font-size: 1.75rem;
-}
-.resource-guides-grid {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0 2.5rem;
-}
-.resource-guides-grid li {
-    border-bottom: 1px solid #ece9df;
-}
-.resource-guides-grid a {
-    display: block;
-    padding: 0.8rem 0 0.8rem 1.6rem;
-    position: relative;
-    color: var(--color-primary);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.98rem;
-    line-height: 1.4;
-}
-/* Hanging indent — wrapped lines align with the text, not under the arrow */
-.resource-guides-grid a::before {
-    content: "→";
-    position: absolute;
-    left: 0;
-    color: var(--color-secondary);
-}
-.resource-guides-grid a:hover {
-    color: #b8860b;
-}
+/* The two main services on /funding-solutions. */
+.svc { display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(24px, 4vw, 64px); }
+.svc li { border-top: 5px solid var(--brick); background: var(--pale); border-radius: 0 0 8px 8px; padding: clamp(24px, 3vw, 44px); display: flex; flex-direction: column; align-items: flex-start; }
+.svc h2 { font-size: clamp(27px, 2.8vw, 38px); } .svc p { margin: 12px 0 26px; } .svc .b { margin-top: auto; }
+@media (max-width: 760px) { .svc { grid-template-columns: 1fr; } }
 
-/* Popular locations — panel, mirroring "You may also need" above, with the
-   plain guides list between them so the page reads panel / plain / panel
-   rather than one long stripe. */
-.resource-locations {
-    margin-top: 1.75rem;
-    background: #f7f5ef;
-    border: 1px solid #e6ddc4;
-    border-radius: 12px;
-    padding: 1.75rem 2rem;
-}
-.resource-locations h2 {
-    color: var(--color-primary);
-    margin: 0 0 1rem;
-    font-size: 1.75rem;
-}
-.resource-locations-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-}
-.resource-location-pill {
-    background: #fffdf8;
-    border: 1px solid #ece9df;
-    border-radius: 999px;
-    padding: 0.5rem 1.1rem;
-    font-size: 0.92rem;
-    color: var(--color-primary);
-    text-decoration: none;
-    font-weight: 600;
-    transition: border-color 0.15s;
-}
-.resource-location-pill:hover {
-    border-color: var(--color-secondary);
-}
+/* Plain-text pages with no side menu. */
+.art.single { grid-template-columns: minmax(0, 740px); }
 
-/* FAQ accordion */
-.resource-faqs {
-    margin-top: 1.75rem;
-}
-.resource-faqs h2 {
-    color: var(--color-primary);
-    margin: 0 0 1rem;
-    font-size: 1.75rem;
-}
-.faq-item {
-    background: #fff;
-    border: 1px solid #ece9df;
-    border-radius: 10px;
-    margin-bottom: 0.6rem;
-    overflow: hidden;
-}
-.faq-question {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem 1.25rem;
-    background: none;
-    border: none;
-    cursor: pointer;
-    text-align: left;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--color-primary);
-    font-family: inherit;
-}
-.faq-icon {
-    color: var(--color-secondary);
-    font-size: 1.4rem;
-    line-height: 1;
-    flex-shrink: 0;
-}
-.faq-answer {
-    padding: 0 1.25rem 1.1rem;
-}
-.faq-answer p {
-    margin: 0;
-    color: #55555f;
-    line-height: 1.6;
-}
+/* Figures on the service pages (markup lives in data/services.jsx). */
+.service-spec-block { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; border-block: 1px solid var(--line); padding: 24px 0; margin: 30px 0 12px; } .service-spec-item { display: flex; flex-direction: column; gap: 4px; } .service-spec-value { font: 700 23px/1.2 var(--font-heading); color: var(--ink); } .service-spec-label { font-size: 15px; } .prose p.service-spec-note { font-size: 15px; line-height: 1.55; }
 
-/* Final CTA band — light grey so it separates from the navy footer below */
-.resource-final-cta {
-    background: #e8eaee;
-    color: var(--color-primary);
-    padding: 3.5rem 0;
-    text-align: center;
-    border-top: 1px solid #dcdfe4;
+@media (max-width: 1000px) {
+  .art { grid-template-columns: minmax(0, 740px); justify-content: center; } .toc { display: none; }
+  .mt { display: block; margin: 0 0 30px; } .mt li a { display: block; padding: 11px 0; } .mt ul { padding-bottom: 14px; }
+  .link-cols { grid-template-columns: 1fr 1fr; } .link-cols:not(.link-cols--two) > :first-child { grid-column: 1 / -1; } .more { grid-template-columns: 1fr 1fr; } .more a:nth-child(3) { display: none; }
 }
-.resource-final-cta h2 {
-    color: var(--color-primary);
-    margin: 0 0 0.75rem;
-    font-size: 1.9rem;
-}
-.resource-final-cta p {
-    max-width: 55ch;
-    margin: 0 auto 1.75rem;
-    color: #4a4a52;
-    line-height: 1.6;
-}
-.resource-final-cta-actions {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1.25rem;
-    flex-wrap: wrap;
-}
-/* Gold washes out on light grey — use the navy button so the CTA stays
-   prominent; keep it high-contrast rather than brand-consistent here */
-.resource-final-cta-actions .btn-primary {
-    background: var(--color-primary);
-    color: #fff;
-}
-.resource-final-cta-actions .btn-primary:hover {
-    background: #12203c;
-}
-.resource-final-cta-actions span {
-    color: #4a4a52;
-}
-.resource-final-cta-actions a:not(.btn) {
-    color: #b8860b;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-/* Floating CTA — the ONLY floating element on the page */
-.resource-float-cta {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 50;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 56px;
-    height: 56px;
-    background: var(--color-secondary);
-    color: var(--color-primary);
-    font-family: inherit;
-    padding: 0;
-    border-radius: 50%;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-    transition: transform 0.15s ease, background 0.15s ease;
-}
-.resource-float-cta:hover {
-    background: var(--color-secondary-light);
-    transform: scale(1.06);
-}
-
-/* ── Responsive ── */
-/* Below 769px the hero is solid navy (no background image) so the text
-   stays fully legible without an overlay fighting the photo */
 @media (max-width: 640px) {
-    .resource-hero {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        padding: 9.5rem 0 3rem;
-    }
-    /* Mobile previously dropped the hero image entirely (the desktop
-       left-to-right blend at min-width:769px doesn't apply below it) and
-       showed flat navy top to bottom. Same idea, rotated: image peeks
-       through at the very top, fading to solid navy by roughly where the
-       h1 ends, so the body copy/buttons/bullets below still sit on full
-       navy for contrast. */
-    .resource-hero.has-hero-image {
-        background-image:
-            linear-gradient(180deg,
-                rgba(1, 8, 22, 0.35) 0%,
-                rgba(1, 8, 22, 0.8) 30%,
-                var(--color-primary) 50%,
-                var(--color-primary) 100%),
-            /* 800px variant on phones: the full hero is ~146KB against ~51KB,
-               and it was the LCP element at 5.5s on Slow 4G. Falls back to the
-               full image if a page sets no mobile variant. */
-            var(--hero-image-mobile, var(--hero-image));
-        background-size: cover;
-        background-position: top center;
-        background-repeat: no-repeat;
-    }
-    .resource-hero h1 {
-        font-size: 2.3rem;
-    }
-    .resource-hero h1.is-long-title {
-        font-size: 1.9rem;
-    }
-    .resource-hero-text {
-        max-width: none;
-    }
-    .resource-hero-trust {
-        flex-direction: column;
-        gap: 0.75rem;
-    }
-    .resource-column {
-        padding: 2rem 1.25rem 2.5rem;
-    }
-    .resource-toc ul {
-        grid-template-columns: 1fr;
-    }
-    .funding-cards-grid {
-        grid-template-columns: 1fr;
-    }
-    .resource-guides-grid {
-        grid-template-columns: 1fr;
-    }
-    /* The panel's own horizontal padding compounds with the rail's reduced
-       side padding above — ease it back so the cards inside don't feel
-       squeezed against the panel edge. */
-    .resource-funding-cards,
-    .resource-locations {
-        padding: 1.4rem 1.25rem;
-    }
+  .txt { font-size: 17px; } .more, .link-cols { grid-template-columns: 1fr; } .more a:nth-child(3) { display: block; }
+  .af { margin-inline: -6px; } .who img { width: 76px; height: 76px; } .run > div { grid-template-columns: 1fr; gap: 2px; }
+  .service-spec-block { grid-template-columns: 1fr 1fr; }
 }

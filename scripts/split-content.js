@@ -18,7 +18,17 @@ const SPLITS = [
     source: path.join(rootDir, 'src', 'data', 'blogPosts.json'),
     index: path.join(rootDir, 'src', 'data', 'blogIndex.json'),
     contentDir: path.join(rootDir, 'public', 'content', 'insights'),
-    heavyFields: ['content', 'schema'],
+    heavyFields: [
+      'content', 'schema',
+      // Every visitor downloads the index, so it only holds what lists and page tops
+      // use. The article page gets the rest from its own content file.
+      'relatedBlogUrls', 'relatedLocationUrls', 'keywords', 'secondaryKeywords', 'primaryKeyword',
+      'contentHtml', 'faqSchema', 'authorEmail', 'category', 'url', 'noRegenerate',
+      'fbPosted', 'igPosted', 'liPosted', 'pinterestPosted', 'reelPosted',
+    ],
+    // The description is what pages show; the excerpt only stands in when there isn't one.
+    slim: (light) => { if (light.metaDescription) delete light.excerpt; },
+    publishedOnly: true,
   },
   {
     source: path.join(rootDir, 'src', 'data', 'locationPages.json'),
@@ -89,15 +99,16 @@ function normaliseFaqSchema(item) {
   return { ...item, [key]: { ...schema, '@type': 'FAQPage', mainEntity } };
 }
 
-for (const { source, index, contentDir, heavyFields } of SPLITS) {
+for (const { source, index, contentDir, heavyFields, slim, publishedOnly } of SPLITS) {
   const items = JSON.parse(fs.readFileSync(source, 'utf8'));
 
   fs.rmSync(contentDir, { recursive: true, force: true });
   fs.mkdirSync(contentDir, { recursive: true });
 
-  const indexItems = items.map((item) => {
+  const indexItems = items.filter((item) => !publishedOnly || item?.status === 'published').map((item) => {
     const light = { ...item };
     for (const field of heavyFields) delete light[field];
+    slim?.(light);
     return light;
   });
 

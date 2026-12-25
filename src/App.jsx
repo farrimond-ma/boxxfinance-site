@@ -1,8 +1,9 @@
 import React, { useEffect } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Navigate, Routes, Route } from 'react-router-dom';
 import Layout from './Layout';
 import Home from './pages/Home';
 import ServicePage from './pages/ServicePage';
+import LoanTypePage from './pages/LoanTypePage';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
 import MultiStepForm from './pages/MultiStepForm';
@@ -45,6 +46,11 @@ function App() {
   useEffect(() => {
     if (!sessionStorage.getItem('boxx_landing_page')) {
       sessionStorage.setItem('boxx_landing_page', window.location.href.slice(0, 500));
+      // Where they were before our site (Google, ChatGPT, Facebook...), sent with every enquiry as 'referrer' so the CRM can show
+      // "Came from" on the case. 'direct' when the browser gives none (typed in, a bookmark, or hidden), or it's one of our own pages.
+      let ref = document.referrer || '';
+      try { if (ref && new URL(ref).hostname === window.location.hostname) ref = ''; } catch { ref = ''; }
+      sessionStorage.setItem('boxx_referrer', (ref || 'direct').slice(0, 300));
     }
   }, []);
 
@@ -56,6 +62,8 @@ function App() {
           <Route index element={<Home />} />
           <Route path="funding-solutions" element={<FundingSolutions />} />
           <Route path="funding-solutions/:slug" element={<ServicePage />} />
+          <Route path="bridging-loans" element={<Navigate to="/funding-solutions/bridging-loans" replace />} />
+          <Route path="bridging-loans/:slug" element={<LoanTypePage />} />
           <Route path="insights" element={<Blog />} />
           <Route path="insights/:slug" element={<BlogPost />} />
           <Route path="chat-about-funding" element={<MultiStepForm />} />

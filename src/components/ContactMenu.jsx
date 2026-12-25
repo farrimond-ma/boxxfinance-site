@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useChatWidget } from './chat/ChatWidgetContext';
+import { PHONE, PHONE_HREF } from '../lib/contact';
 import './ContactMenu.css';
 
 /**
@@ -15,7 +16,6 @@ import './ContactMenu.css';
  * the only one.
  */
 
-const PHONE_TEL = 'tel:01236702070';
 
 // The panel opens itself once per browser session after a minute on site.
 // This used to be the chat widget opening unprompted, which committed the
@@ -88,8 +88,8 @@ const ContactMenu = () => {
         <>
             {open && (
                 <div className="contact-menu-panel" ref={panelRef} role="dialog" aria-label="Get in touch">
-                    <h3>Get in Touch</h3>
-                    <p>Speak to our team about your funding requirements.</p>
+                    <h3>Get in touch</h3>
+                    <p>Pick whichever suits you.</p>
 
                     <ul>
                         <li>
@@ -99,9 +99,9 @@ const ContactMenu = () => {
                             </a>
                         </li>
                         <li>
-                            <a href={PHONE_TEL} onClick={() => setOpen(false)}>
+                            <a href={PHONE_HREF} onClick={() => setOpen(false)}>
                                 <Icon d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                                Ring for advice
+                                Ring {PHONE}
                             </a>
                         </li>
                         <li>
@@ -109,7 +109,7 @@ const ContactMenu = () => {
                                 <Icon>
                                     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                                 </Icon>
-                                Live Chat
+                                Live chat
                             </button>
                         </li>
                         <li>
@@ -120,7 +120,7 @@ const ContactMenu = () => {
                                     <line x1="8" y1="2" x2="8" y2="6" />
                                     <line x1="3" y1="10" x2="21" y2="10" />
                                 </Icon>
-                                Book an Appointment
+                                Book an appointment
                             </Link>
                         </li>
                         <li>
@@ -129,7 +129,7 @@ const ContactMenu = () => {
                                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                                     <polyline points="22,6 12,13 2,6" />
                                 </Icon>
-                                Send Enquiry
+                                Send an enquiry
                             </Link>
                         </li>
                     </ul>

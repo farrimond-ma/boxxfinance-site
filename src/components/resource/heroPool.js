@@ -68,3 +68,7 @@ export const heroForPost = (post) => {
 };
 
 export default HERO_POOL;
+
+// Phone-sized copies exist for the shared pool only, not for each article's own photo.
+export const mobileHero = (url) =>
+    /^\/images\/hero\/[^?]+\.webp$/i.test(url || '') ? url.replace(/\.webp$/i, '-800.webp') : url;

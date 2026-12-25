@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 
 <head>
   <meta charset="UTF-8" />
@@ -10,19 +10,19 @@
   <meta name="robots" content="max-image-preview:large" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Only the two families the site actually uses: Outfit (headings) and Inter
-       (body), per --font-heading / --font-body in src/index.css. Baloo 2 and
-       Fredoka were requested here and referenced nowhere.
+  <!-- Only the two families the site uses: Red Hat Display (headings) and Red Hat Text
+       (body), per --font-heading / --font-body in src/index.css. 
+
        Loaded non-blocking (preload + onload swap): a normal stylesheet link
        here blocks the first paint on the network round trip to Google, which
        PSI measured at ~1.5s on mobile. display=swap means text still paints
        immediately in the fallback face. -->
   <link rel="preload" as="style"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap"
     onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
     <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap">
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
   </noscript>
   <!-- Per-page <title> is rendered by each route's SEO component (React 19 hoists it here) -->
 

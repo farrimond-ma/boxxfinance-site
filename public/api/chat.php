@@ -316,6 +316,7 @@ function submitLeadToCrm($lead, $pageContext, $transcript, $config) {
         'chat_transcript' => trim($transcriptText),
         'page_url' => $pageContext['url'] ?? '',
         'landing_page' => $pageContext['landingPage'] ?? '',
+        'referrer' => substr((string)($pageContext['referrer'] ?? ''), 0, 300),
     ];
 
     $ch = curl_init($config['CRM_CHATBOT_URL']);

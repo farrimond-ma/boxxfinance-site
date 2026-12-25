@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
+import { PHONE, PHONE_HREF } from '../lib/contact';
 import './AdLandingBridgingLoans.css';
 
 /**
@@ -25,14 +26,14 @@ import './AdLandingBridgingLoans.css';
 const AdLandingBridgingUnregulated = () => (
     <div className="adlp">
         <SEO
-            title="Bridging Finance for Property Investors | Boxx Finance"
-            description="Fast bridging finance from a panel of lenders for auction purchases, refurbishment and commercial property. Speak to a specialist or book an appointment."
+            title="Bridging Loans for Property Investors"
+            description="Fast bridging loans from a panel of lenders for auction purchases, refurbishment and commercial property. Speak to a specialist or book an appointment."
             noIndex={true}
         />
 
         <header className="adlp-header">
             <Link to="/" className="adlp-logo">
-                <img src="/logo_gold.png" alt="Boxx Finance" />
+                <img src="/images/site/logo_black.webp" alt="Boxx Finance" />
             </Link>
         </header>
 
@@ -42,14 +43,14 @@ const AdLandingBridgingUnregulated = () => (
         }}>
             <div className="adlp-hero-inner adlp-hero-single">
                 <div className="adlp-hero-copy">
-                    <h1>Bridging Finance for <span className="text-highlight">Property Investors & Developers</span></h1>
+                    <h1>Bridging Loans for <span className="text-highlight">Property Investors & Developers</span></h1>
                     <p className="adlp-hero-lead">
-                        Fast bridging finance from a panel of lenders for auction purchases, refurbishment projects
+                        Fast bridging loans from a panel of lenders for auction purchases, refurbishment projects
                         and commercial or portfolio refinancing. We structure every facility around your exit
                         strategy — not just the headline rate.
                     </p>
                     <div className="adlp-final-cta-actions adlp-hero-ctas">
-                        <a href="tel:01236702070" className="btn btn-primary">Call 01236 702070</a>
+                        <a href={PHONE_HREF} className="btn btn-primary">Call {PHONE}</a>
                         <Link to="/book-an-appointment" className="btn btn-outline">Book an Appointment</Link>
                     </div>
                 </div>
@@ -63,10 +64,6 @@ const AdLandingBridgingUnregulated = () => (
                 and terms. Commercial finance is not regulated by the Financial Conduct Authority. Typically we will receive
                 commission from lenders for arranging finance. The amount of commission may vary depending on the
                 lender and product.
-            </p>
-            <p>
-                For regulated business we act as appointed representatives of Cornerstone Finance Group Ltd.
-                Cornerstone Finance Group Ltd is authorised and regulated by The Financial Conduct Authority No.767202.
             </p>
             <p>&copy; {new Date().getFullYear()} Boxx Finance. <Link to="/privacy-policy">Privacy Policy</Link></p>
         </footer>

@@ -7,17 +7,12 @@ import React from 'react';
 // (react-helmet-async v2 silently rendered nothing under React 19.)
 
 const SITE_URL = 'https://boxxfinance.co.uk';
-// 2026-08-27: was header_bg.png — a stock photo of three people talking, long
-// retired from the visible design but still served as the og:image on every
-// page that does not pass its own. Google was using it as the thumbnail in AI
-// Overviews. hero-desktop.webp is the current branded hero: 1718x916 (1.88:1,
-// close to the 1.91:1 social-card ideal) and it carries the Boxx wordmark,
-// which also helps Google associate the image with the right entity.
-const DEFAULT_OG_IMAGE = `${SITE_URL}/hero-desktop.webp`;
+// The picture shown when a page is shared, unless the page passes its own.
+const DEFAULT_OG_IMAGE = `${SITE_URL}/social-card.jpg`;
 
 const SEO = ({
     title,
-    description = "Boxx Finance arranges tailored business funding across the UK. Commercial mortgages, bridging finance, asset finance, invoice finance and more — structured for growth.",
+    description = "Boxx Finance arranges bridging loans for landlords, homeowners and investors across the UK, from a panel of 50+ lenders.",
     keywords,
     name,
     type,

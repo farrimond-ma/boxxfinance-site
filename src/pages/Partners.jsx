@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
-import '../components/resource/ResourcePage.css';
+import { ResourceHero } from '../components/resource/ResourceHero';
+import { GOOGLE_SCRIPT_URL } from '../lib/enquiry';
 import './Partners.css';
 
 /**
@@ -20,7 +21,6 @@ import './Partners.css';
 
 // Same Apps Script endpoint the enquiry form posts to; partner sign-ups land in
 // the same sheet, tagged so they're easy to filter.
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwF7_EU1ekXaviBoRU_Xay1P4uzAhIm7t_Ded9j73jh9B_fpObwNdspWtSji8YLrpHFag/exec';
 
 const SPONSORED_SNIPPET =
 `<p>Need a bridging loan? Our specialist partner
@@ -74,40 +74,15 @@ const Partners = () => {
                 keywords="bridging loan introducer, refer bridging enquiries, mortgage broker partner program, bridging loan referral"
             />
 
-            {/* Pinned to a bright terraced-street image — the random pickHero
-                landed on a dark renovation interior that read poorly under the
-                hero scrim on this professional, broker-facing page. */}
-            <div
-                className="resource-hero has-hero-image"
-                style={{
-                    '--hero-image': 'url("/images/hero/bridging-5.webp")',
-                    '--hero-image-mobile': 'url("/images/hero/bridging-5-800.webp")',
-                }}
-            >
-                <div className="container resource-hero-grid">
-                    <div className="resource-hero-text">
-                        <h1>
-                            Refer It. <span className="text-highlight">We'll Place It.</span>
-                        </h1>
-                        <p className="resource-hero-lead">
-                            An introducer program for mortgage brokers who get bridging loan enquiries
-                            they don't handle. Pass them to a specialist, keep your client relationship,
-                            and earn on every case we complete.
-                        </p>
-                        <div className="resource-hero-actions">
-                            <a href="#partner-signup" className="btn btn-primary">Become a partner</a>
-                            <a href="tel:01236702070" className="btn btn-outline resource-btn-phone">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                                </svg>
-                                Talk to us first
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <ResourceHero
+                title="Refer it. We’ll place it."
+                description="For mortgage brokers who get bridging loan enquiries they don’t handle. Pass them to us, keep your client, and earn on every case that completes."
+                heroImage="/images/hero/bridging-5.webp"
+                primaryCtaTo="#partner-signup"
+                ctaLabel="Become a partner"
+            />
 
-            <div className="container partners-body">
+            <div className="in partners-body">
                 <section className="partners-intro">
                     <h2>If bridging loans aren't your thing, let us help</h2>
                     <p>
@@ -122,17 +97,14 @@ const Partners = () => {
                     <h2>How it works</h2>
                     <ol className="partners-step-grid">
                         <li>
-                            <span className="partners-step-n">01</span>
                             <h3>Sign up</h3>
                             <p>Register below. We'll send an introducer agreement and your unique referral code.</p>
                         </li>
                         <li>
-                            <span className="partners-step-n">02</span>
                             <h3>Refer the case</h3>
                             <p>Send us the enquiry — a form, a link with your code, or a quick call. Your client relationship stays yours.</p>
                         </li>
                         <li>
-                            <span className="partners-step-n">03</span>
                             <h3>Get paid</h3>
                             <p>When the case completes, you receive a share of the fee. Transparent, tracked to your code.</p>
                         </li>

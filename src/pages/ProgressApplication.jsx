@@ -10,7 +10,7 @@ const ProgressApplication = () => (
            puts people off answering. The URL stays /progress-your-application because
            client chase links already in the wild point at it, and the page is noindex so
            there is no SEO cost to the mismatch. */
-        heroTitle={<>A Few More <span className="text-highlight">Details</span></>}
+        heroTitle={"A few more details"}
         heroSubtitle="Tell us a bit more about the property and the plan, and we can get you accurate terms."
         seoTitle="Your Bridging Loan Details"
         seoDescription="Share a few more details about your property and plans so your Boxx Finance adviser can get you accurate bridging loan terms."

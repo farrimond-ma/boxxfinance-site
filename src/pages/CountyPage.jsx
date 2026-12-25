@@ -3,13 +3,15 @@ import { useParams, Link } from 'react-router-dom';
 import countyPages from '../data/countyIndex.json';
 import SEO from '../components/SEO';
 import ResourcePage from '../components/resource/ResourcePage';
+import ResourceHero from '../components/resource/ResourceHero';
+import { PHONE_SCHEMA } from '../lib/contact';
 import { pickHero } from '../components/resource/heroPool';
 
 const AUTHOR = {
     name: 'Mark Higgins',
     title: 'Managing Partner, Commercial Finance',
     image: '/images/mark-higgins.webp',
-    bio: 'Mark leads client relationships and complex case structuring across commercial mortgages, bridging and development finance, helping UK businesses secure the right funding at the right terms.',
+    bio: 'Mark leads client relationships and complex case structuring across bridging loans and development finance, helping UK businesses secure the right funding at the right terms.',
     email: 'mark@boxxfinance.co.uk',
     linkedIn: 'https://www.linkedin.com/in/mark-higgins-05ab363b2/',
 };
@@ -47,19 +49,9 @@ const CountyPage = () => {
 
     if (!page) {
         return (
-            <div className="blog-post-page" data-page-type="county-not-found">
-                <SEO title="Page Not Found" description="The requested county page could not be found." />
-                <div className="service-hero">
-                    <div className="container">
-                        <h1>Page <span className="text-highlight">Not Found</span></h1>
-                        <p>The county page you requested could not be found.</p>
-                    </div>
-                </div>
-                <div className="container" style={{ paddingTop: '3rem', paddingBottom: '4rem' }}>
-                    <div className="blog-main-card" style={{ padding: '2rem' }}>
-                        <p><Link to="/locations" className="read-more">← Back to Locations</Link></p>
-                    </div>
-                </div>
+            <div data-page-type="county-not-found">
+                <SEO title="Page Not Found" description="The requested county page could not be found." noIndex={true} />
+                <ResourceHero plain title="Page Not Found" description="We couldn’t find that county page." primaryCtaTo="/locations" ctaLabel="See all locations" />
             </div>
         );
     }
@@ -71,7 +63,7 @@ const CountyPage = () => {
         '@type': 'FinancialService',
         name: `Bridging Loans ${page.county} — Boxx Finance`,
         url: `https://boxxfinance.co.uk/locations/county/${page.slug}`,
-        telephone: '+44-1236-702070',
+        telephone: PHONE_SCHEMA,
         areaServed: { '@type': 'AdministrativeArea', name: page.county, containedInPlace: { '@type': 'Country', name: 'United Kingdom' } },
         provider: {
             '@type': 'Organization',
@@ -97,6 +89,9 @@ const CountyPage = () => {
                 canonical={`/locations/county/${page.slug}`}
             />
             <ResourcePage
+                crumb={<><Link to="/locations">Locations</Link> &nbsp;/&nbsp; {page.county}</>}
+                locationSlug={page.slug}
+                formPage={`County: /locations/county/${page.slug}`}
                 title={displayTitle}
                 heroDescription={heroDescription}
                 heroImage={pickHero(page.slug)}

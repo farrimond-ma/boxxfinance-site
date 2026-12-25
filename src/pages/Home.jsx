@@ -1,14 +1,29 @@
 import React from 'react';
-import Hero from '../components/Hero';
-import HeroStats from '../components/HeroStats';
-import Services from '../components/Services';
-import BridgingCalculator from '../components/BridgingCalculator';
-import About from '../components/About';
-import CaseStudies from '../components/CaseStudies';
-import Contact from '../components/Contact';
-import HomeFaq from '../components/HomeFaq';
+import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
-import { homeFaqSchema } from '../data/homeFaqs';
+import LoanTypePicker from '../components/LoanTypePicker';
+import BridgingCalculator from '../components/BridgingCalculator';
+import QuoteSection from '../components/QuoteSection';
+import Faqs from '../components/resource/Faqs';
+import { HOME_FAQS, homeFaqSchema } from '../data/homeFaqs';
+import { DEALS } from '../data/deals';
+import { TEAM } from '../data/team';
+import { PHONE_SCHEMA } from '../lib/contact';
+
+// Sources for these figures: 0.45% Octopus Real Estate regulated bridging, £30m
+// West One Loans (lender pages); £50,000 is our own practical minimum and
+// matches the quote form, which sends anything smaller elsewhere.
+const FIGURES = [
+    ['From 0.45%', 'a month on qualifying bridging'],
+    ['£50,000 to £30m', 'across our lender panel'],
+    ['3 to 24 months', 'typical bridging terms'],
+];
+
+const STEPS = [
+    ['Tell us what you need', 'Ring us or fill in the form. A rough idea of the property, amount and deadline is enough.'],
+    ['We search our lenders', 'We look for lenders that suit your property, your timescale and how you’ll repay.'],
+    ['You choose, we arrange it', 'If you’re happy with the terms, we handle the application with the lender for you.'],
+];
 
 const Home = () => {
     return (
@@ -32,7 +47,7 @@ const Home = () => {
                         "logo": "https://boxxfinance.co.uk/logo.png",
                         "contactPoint": {
                             "@type": "ContactPoint",
-                            "telephone": "+44-1236-702070",
+                            "telephone": PHONE_SCHEMA,
                             "contactType": "customer service",
                             "areaServed": "GB",
                             "availableLanguage": "English"
@@ -78,18 +93,82 @@ const Home = () => {
                     homeFaqSchema
                 ]}
             />
-            <Hero />
-            <HeroStats />
-            <Services />
-            {/* Directly after Services: the hero states what Boxx does, Services
-                shows the range, and the calculator is the first thing that lets a
-                visitor do something with their own numbers — before the softer
-                About/case-study content. */}
+
+            <section className="hero" style={{ '--hero-image': 'url("/images/hero/home-dusk.webp")', '--hero-image-mobile': 'url("/images/hero/home-dusk-800.webp")' }}>
+                <div className="copy">
+                    <h1>Bridging loans for landlords and homeowners</h1>
+                    <p>Tell us about the property and when you need the money. We’ll search our panel of 50+ lenders for a loan that fits.</p>
+                    <div className="act">
+                        <a className="b w" href="#quote">Get my free quote</a>
+                        <a className="b o" href="#calculator">Work out the cost</a>
+                    </div>
+                </div>
+            </section>
+
+            <section className="figwrap" aria-label="Bridging loans at a glance">
+                <div className="in figs">
+                    {FIGURES.map(([figure, label]) => <dl key={figure}><dt>{figure}</dt><dd>{label}</dd></dl>)}
+                    <small>Indicative only. The rate and terms you are offered depend on the property, the loan to value, your circumstances and the lender, and are subject to status.</small>
+                </div>
+            </section>
+
+            <section className="sec"><div className="in"><LoanTypePicker /></div></section>
+
+            <section className="sec flush">
+                <div className="in">
+                    <h2>How it works</h2>
+                    <ol className="steps">
+                        {STEPS.map(([h, p]) => <li key={h}><h3>{h}</h3><p>{p}</p></li>)}
+                    </ol>
+                </div>
+            </section>
+
             <BridgingCalculator />
-            <About />
-            <CaseStudies />
-            <HomeFaq />
-            <Contact />
+
+            <section className="sec" id="case-studies">
+                <div className="in">
+                    <h2>Recent loans we’ve arranged</h2>
+                    <ul className="deals">
+                        {DEALS.map(([amount, title, text, days]) => (
+                            <li key={title}>
+                                <b>{amount}</b>
+                                <div><h3>{title}</h3><p>{text}</p></div>
+                                <div><strong>{days}</strong><span>to complete</span></div>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </section>
+
+            <section className="sec flush" id="about">
+                <div className="in team">
+                    <div className="intro">
+                        <h2>Speak to our team</h2>
+                        <p>We’re based in Coatbridge and arrange loans across the UK.</p>
+                        <Link className="link" to="/about-us">More about us</Link>
+                        <div className="nacfb"><img src="/images/nacfb-member.webp" alt="NACFB" width="420" height="101" />Independent broker, member 39886</div>
+                    </div>
+                    {TEAM.filter((p) => p.home).map((p) => (
+                        <div key={p.name}>
+                            <img className="p" src={p.image} alt={p.name} loading="lazy" />
+                            <h3>{p.name}</h3>
+                            <p>{p.title}</p>
+                            <a className="link" href={`mailto:${p.email}`}>Email {p.name}</a>
+                            {p.linkedIn && <a className="link" href={p.linkedIn} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on LinkedIn`}>LinkedIn</a>}
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <section className="sec flush" id="faq">
+                <div className="in faq">
+                    <h2>Common questions</h2>
+                    <div><Faqs items={HOME_FAQS.map(({ q, a }) => [q, a])} /></div>
+                </div>
+            </section>
+
+            <span id="contact" />
+            <QuoteSection page="Homepage" />
         </>
     );
 };

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import SEO from '../components/SEO';
+import { PHONE, PHONE_HREF } from '../lib/contact';
 import './MultiStepForm.css';
 
 // Same CRM shared secret every other public form on the site uses.
@@ -82,6 +83,8 @@ const BookAppointment = () => {
             // ignores it when updating an existing one via the token above.
             const landingPage = sessionStorage.getItem('boxx_landing_page');
             if (landingPage) params.append('landing_page', landingPage);
+            const referrer = sessionStorage.getItem('boxx_referrer');
+            if (referrer) params.append('referrer', referrer);
             const res = await fetch(CRM_BOOK_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -101,14 +104,14 @@ const BookAppointment = () => {
         <div className="multi-step-page">
             <SEO
                 title="Book an Appointment"
-                description="Book a call with a Boxx Finance advisor at a time that suits you."
-                image="/og-boxx.png"
+                description="Book a call with the team at Boxx Finance at a time that suits you."
+                image="/social-card.jpg"
                 noIndex={true}
             />
 
             <div className="service-hero">
-                <h1>Book an <span className="text-highlight">Appointment</span></h1>
-                <p className="progress-hero-subtitle">Pick a time that suits you — one of our advisors will call you then.</p>
+                <h1>Book an appointment</h1>
+                <p className="progress-hero-subtitle">Pick a time that suits you and we’ll ring you then.</p>
             </div>
 
             <div className="service-layout single-column">
@@ -125,13 +128,13 @@ const BookAppointment = () => {
                     ) : slotsStatus === 'loading' ? (
                         <p>Loading available times…</p>
                     ) : slotsStatus === 'error' ? (
-                        <p style={{ color: '#a3271f' }}>Couldn't load available times — please call <a href="tel:01236702070">01236 702070</a> instead.</p>
+                        <p style={{ color: '#a3271f' }}>We couldn’t load the available times. Please ring us on <a href={PHONE_HREF}>{PHONE}</a>.</p>
                     ) : !days.length ? (
-                        <p>No appointment times are available right now — please call <a href="tel:01236702070">01236 702070</a> instead.</p>
+                        <p>No appointment times are available right now. Please ring us on <a href={PHONE_HREF}>{PHONE}</a>.</p>
                     ) : !selectedSlot ? (
                         <>
                             <h3 style={{ marginTop: 0 }}>Choose a day</h3>
-                            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
+                            <div className="pick">
                                 {days.map((d) => {
                                     const active = d.date === selectedDate;
                                     return (
@@ -139,12 +142,8 @@ const BookAppointment = () => {
                                             key={d.date}
                                             type="button"
                                             onClick={() => setSelectedDate(d.date)}
-                                            style={{
-                                                padding: '0.6rem 1rem', borderRadius: '8px', cursor: 'pointer', fontWeight: 600,
-                                                border: active ? '2px solid #d4af37' : '2px solid #cdd6df',
-                                                background: active ? '#d4af37' : '#fff',
-                                                color: active ? '#0b1526' : '#0b1526',
-                                            }}
+                                            aria-pressed={active}
+                                            className={active ? 'on' : undefined}
                                         >
                                             {DAY_LABEL.format(new Date(d.date + 'T00:00:00'))}
                                         </button>
@@ -152,13 +151,12 @@ const BookAppointment = () => {
                                 })}
                             </div>
                             <h3>Choose a time</h3>
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(90px, 1fr))', gap: '0.5rem' }}>
+                            <div className="pick">
                                 {activeDaySlots.map((s) => (
                                     <button
                                         key={s.start}
                                         type="button"
                                         onClick={() => setSelectedSlot(s)}
-                                        style={{ padding: '0.6rem 0.5rem', borderRadius: '8px', cursor: 'pointer', fontWeight: 600, border: '2px solid #cdd6df', background: '#fff', color: '#0b1526' }}
                                     >
                                         {s.time}
                                     </button>
@@ -188,7 +186,7 @@ const BookAppointment = () => {
                             </button>
                             {status === 'error' && (
                                 <p style={{ color: '#a3271f', marginTop: '0.75rem' }}>
-                                    {errorMsg || 'Something went wrong.'} — try another time, or call <a href="tel:01236702070">01236 702070</a>.
+                                    {errorMsg || 'Something went wrong.'} — try another time, or call <a href={PHONE_HREF}>{PHONE}</a>.
                                 </p>
                             )}
                         </form>

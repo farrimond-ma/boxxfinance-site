@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { isLinked } from '../lib/focus';
 import SEO from '../components/SEO';
-import { FinalCtaBand } from '../components/resource/ResourceHero';
-import { pickHero } from '../components/resource/heroPool';
+import { ResourceHero, FinalCtaBand } from '../components/resource/ResourceHero';
 // Index files, not the full data: this page only needs slug/location/service/
 // status. Importing locationPages.json + countyPages.json pulled ~4MB of page
 // HTML into the client bundle (369 article bodies in the built JS) for every
@@ -59,7 +59,7 @@ const buildGroups = () => {
     const groups = new Map();
     for (const page of locationPages) {
         if (page.status && page.status !== 'published') continue;
-        if (!page.slug || !page.location) continue;
+        if (!page.slug || !page.location || !isLinked(page)) continue;
         const service = normaliseService(page.service);
         if (!groups.has(service)) groups.set(service, []);
         groups.get(service).push({ slug: page.slug, location: page.location });
@@ -111,59 +111,26 @@ const Locations = () => {
     return (
         <>
             <SEO
-                title="UK Locations | Bridging Loans & Commercial Finance Across the UK"
-                description={`Bridging loans and commercial finance arranged across ${total} UK towns and cities. Find your local Boxx Finance coverage, from bridging loans to commercial mortgages.`}
-                keywords="bridging loans UK locations, commercial finance near me, UK bridging loan broker, local business funding"
+                title="UK Locations | Bridging Loans Across the UK"
+                description={`Bridging loans and development finance arranged across ${total} UK towns and cities. Find your county or town and see how it works there.`}
+                keywords="bridging loans UK locations, bridging loans near me, UK bridging loan broker"
             />
 
-            {/* Same navy→property-image hero used across the site */}
-            <div
-                className="resource-hero has-hero-image"
-                style={{
-                    '--hero-image': `url("${pickHero('locations-hub')}")`,
-                    '--hero-image-mobile': `url("${pickHero('locations-hub').replace(/\.webp$/i, '-800.webp')}")`,
-                }}
-            >
-                <div className="container resource-hero-grid">
-                    <div className="resource-hero-text">
-                        <h1>
-                            Our UK <span className="text-highlight">Locations</span>
-                        </h1>
-                        <p className="resource-hero-lead">
-                            We arrange bridging loans and commercial funding for clients across the UK —
-                            {' '}{total} towns and cities and counting. Every case is handled by the same
-                            team, wherever you are.
-                        </p>
-                        <div className="resource-hero-actions">
-                            <Link to="/chat-about-funding/bridging-loans" className="btn btn-primary">
-                                Discuss your funding
-                            </Link>
-                            <a href="tel:01236702070" className="btn btn-outline resource-btn-phone">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                                </svg>
-                                Talk to an expert
-                            </a>
-                        </div>
-                        <ul className="resource-hero-trust" aria-label="Why choose Boxx">
-                            <li>Independent broker</li>
-                            <li>Panel of lenders</li>
-                            <li>UK-wide coverage</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+            <ResourceHero
+                title="Where we arrange loans"
+                description={`We arrange bridging loans all over the UK. Find your town below, from ${total} we’ve written about. The same team handles every case.`}
+                heroImage="/images/hero/home-older-terraces.webp"
+                primaryCtaTo="/chat-about-funding/bridging-loans"
+            />
 
-            <div className="container locations-body">
+            <div className="in locations-body">
                 {/* Bridging first — the strategic focus gets its own framing */}
                 <section className="locations-section" aria-labelledby="loc-bridging">
                     <h2 id="loc-bridging">
                         {bridging[0]} <span className="locations-count">{bridging[1].length} locations</span>
                     </h2>
                     <p className="locations-section-lead">
-                        Short-term property funding for auction purchases, chain breaks, refurbishments
-                        and probate — arranged for homeowners, landlords, investors and developers across
-                        the UK, grouped below by county:
+                        Pick your county or town to see how bridging loans work there and what lenders look for.
                     </p>
 
                     {bridgingByNation.map(({ nation, counties }) => (
@@ -204,14 +171,14 @@ const Locations = () => {
                     )}
                 </section>
 
-                {/* Mid-page CTA between bridging and the other services */}
+                {/* Mid-page CTA between bridging and development */}
                 <div className="locations-midcta">
                     <div>
                         <h3>Need a bridging loan where you are?</h3>
-                        <p>Tell us about the property and your timescale — terms in principle can be same-day.</p>
+                        <p>Tell us about the property and when you need the money.</p>
                     </div>
-                    <Link to="/chat-about-funding/bridging-loans" className="btn btn-primary">
-                        Get started
+                    <Link to="/chat-about-funding/bridging-loans" className="b">
+                        Get my free quote
                     </Link>
                 </div>
 
@@ -231,8 +198,8 @@ const Locations = () => {
                 ))}
 
                 <p className="locations-anywhere">
-                    Don't see your town? We cover the whole of the UK —{' '}
-                    <Link to="/chat-about-funding">tell us what you need</Link> and we'll take it from there.
+                    Can’t see your town? We cover the whole of the UK, so{' '}
+                    <Link className="link" to="/chat-about-funding">tell us what you need</Link>.
                 </p>
             </div>
 

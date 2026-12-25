@@ -1,20 +1,11 @@
-/* /partners — introducer program page. Hero from ResourcePage.css; body below. */
-
-.partners-body {
-    max-width: 900px;
-    margin: 0 auto;
-    /* Explicit rem, not the spacing var — the .container class this element also
-       carries was zeroing the shorthand, leaving the first header flush against
-       the hero. Generous top gap gives it room to breathe. */
-    padding: 3.5rem 1rem 4rem !important;
-}
-
-.partners-body section {
+/* /partners */
+.partners-body { padding-block: clamp(48px, 6vw, 84px); }
+.partners-body section { max-width: 900px;
     margin-bottom: var(--spacing-lg);
 }
 
 .partners-body h2 {
-    font-size: 1.5rem;
+    font-size: clamp(27px, 2.6vw, 35px);
     color: var(--color-primary);
     margin: 0 0 var(--spacing-sm);
 }
@@ -37,8 +28,8 @@
 
 .partners-step-grid li {
     background: var(--color-white);
-    border: 1px solid rgba(1, 8, 22, 0.1);
-    border-radius: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
     padding: 1.5rem;
 }
 
@@ -101,9 +92,9 @@
     background: var(--color-primary);
     color: #e7ecf3;
     padding: 1rem 1.25rem;
-    border-radius: 10px;
+    border-radius: 8px;
     overflow-x: auto;
-    font-size: 0.85rem;
+    font-size: 0.9375rem;
     line-height: 1.5;
     margin: 1rem 0;
 }
@@ -114,7 +105,7 @@
 }
 
 .partners-snippet code:not(.partners-code code) {
-    background: rgba(1, 8, 22, 0.06);
+    background: var(--pale);
     padding: 1px 5px;
     border-radius: 4px;
     font-size: 0.9em;
@@ -123,7 +114,7 @@
 /* Sign-up form */
 .partners-signup {
     background: var(--color-bg-light);
-    border-radius: 12px;
+    border-radius: 8px;
     padding: 1.75rem;
 }
 
@@ -144,7 +135,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
-    font-size: 0.9rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     color: var(--color-primary);
 }
@@ -154,7 +145,7 @@
     font: inherit;
     font-weight: 400;
     padding: 12px 14px;
-    border: 1px solid rgba(1, 8, 22, 0.18);
+    border: 1px solid var(--edge-line);
     border-radius: 8px;
     background: var(--color-white);
 }
@@ -180,11 +171,11 @@
 .partners-thanks p { margin: 0 0 0.5rem; color: var(--color-text-dark); }
 .partners-thanks p:last-child { margin: 0; }
 
-.partners-error { color: #a3271f; font-size: 0.9rem; margin: 0; }
+.partners-error { color: #a3271f; font-size: 0.9375rem; margin: 0; }
 
 .partners-smallprint {
-    font-size: 0.85rem;
-    color: #6a7482;
+    font-size: 0.9375rem;
+    color: var(--text);
     line-height: 1.6;
     margin: 0.5rem 0 0;
 }

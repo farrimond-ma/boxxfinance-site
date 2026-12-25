@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
+import { PHONE, PHONE_HREF } from '../lib/contact';
 import './AdLandingBridgingLoans.css';
 
 /**
@@ -119,14 +120,14 @@ const MetaBridgingLoans = () => {
     return (
         <div className="adlp">
             <SEO
-                title="Bridging Loans | Get Your Quote | Boxx Finance"
-                description="Fast bridging finance from a panel of lenders. Send your details and choose a quick call or a short questionnaire in your own time."
+                title="Bridging Loans | Get Your Quote"
+                description="Fast bridging loans from a panel of lenders. Send your details and choose a quick call or a short questionnaire in your own time."
                 noIndex={true}
             />
 
             <header className="adlp-header">
                 <Link to="/" className="adlp-logo">
-                    <img src="/logo_gold.png" alt="Boxx Finance" />
+                    <img src="/images/site/logo_black.webp" alt="Boxx Finance" />
                 </Link>
             </header>
 
@@ -167,7 +168,7 @@ const MetaBridgingLoans = () => {
                                         <p>We've texted and emailed you a secure link to your questionnaire. It takes about 5 minutes and saves as you go.</p>
                                     </>
                                 )}
-                                <p>Need to speak to someone now? <a href="tel:01236702070">01236 702070</a></p>
+                                <p>Need to speak to someone now? <a href={PHONE_HREF}>{PHONE}</a></p>
                             </div>
                         ) : (
                             <form onSubmit={onSubmit}>
@@ -209,7 +210,7 @@ const MetaBridgingLoans = () => {
                                 <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
                                     {status === 'sending' ? 'Sending…' : 'Get my quote'}
                                 </button>
-                                {status === 'error' && <p className="adlp-error">Something went wrong — call <a href="tel:01236702070">01236 702070</a> instead.</p>}
+                                {status === 'error' && <p className="adlp-error">Something went wrong — call <a href={PHONE_HREF}>{PHONE}</a> instead.</p>}
                             </form>
                         )}
                     </div>
@@ -259,7 +260,7 @@ const MetaBridgingLoans = () => {
                 <p>Send your details, or call the team directly.</p>
                 <div className="adlp-final-cta-actions">
                     <a href="#quote-form" className="btn btn-primary">Get my quote</a>
-                    <a href="tel:01236702070" className="btn btn-outline">01236 702070</a>
+                    <a href={PHONE_HREF} className="btn btn-outline">{PHONE}</a>
                 </div>
             </section>
 
@@ -270,10 +271,6 @@ const MetaBridgingLoans = () => {
                     and terms. Commercial finance is not regulated by the Financial Conduct Authority. Typically we will receive
                     commission from lenders for arranging finance. The amount of commission may vary depending on the
                     lender and product.
-                </p>
-                <p>
-                    For regulated business we act as appointed representatives of Cornerstone Finance Group Ltd.
-                    Cornerstone Finance Group Ltd is authorised and regulated by The Financial Conduct Authority No.767202.
                 </p>
                 <p>&copy; {new Date().getFullYear()} Boxx Finance. <Link to="/privacy-policy">Privacy Policy</Link></p>
             </footer>

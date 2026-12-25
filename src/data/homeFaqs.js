@@ -1,3 +1,5 @@
+import { faqSchemaFrom } from '../lib/faqSchema';
+
 /**
  * Home page FAQs — rendered on the page AND emitted as FAQPage schema.
  *
@@ -36,22 +38,10 @@ export const HOME_FAQS = [
         a: 'A closed bridge has a fixed repayment date, typically because a sale has already exchanged. An open bridge has no fixed date, only an intended exit. Closed bridges are usually priced more keenly because the lender can see exactly when they will be repaid.',
     },
     {
-        q: 'Do you arrange finance other than bridging loans?',
-        a: 'Yes. Alongside bridging loans we arrange asset finance, asset refinance, business loans, commercial mortgages, development finance, invoice finance, merchant cash advances, structured finance, and tax and VAT funding for UK businesses.',
-    },
-    {
         q: 'Are you a lender or a broker?',
-        a: 'We are a commercial finance broker. We do not lend our own money — we assess your requirement and place it with lenders whose criteria and pricing fit the case, which means the structure is chosen around your circumstances rather than around a single lender\'s product range.',
+        a: 'We’re a broker. We don’t lend our own money. We look at what you need and find lenders whose terms fit, so you aren’t limited to one lender’s products.',
     },
 ];
 
 /** FAQPage structured data built from the same source as the visible list. */
-export const homeFaqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: HOME_FAQS.map(({ q, a }) => ({
-        '@type': 'Question',
-        name: q,
-        acceptedAnswer: { '@type': 'Answer', text: a },
-    })),
-};
+export const homeFaqSchema = faqSchemaFrom(HOME_FAQS.map(({ q, a }) => [q, a]));

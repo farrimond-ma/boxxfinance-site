@@ -11,7 +11,7 @@
     width: 380px;
     max-width: calc(100vw - 40px);
     background: var(--color-white);
-    border-radius: 16px;
+    border-radius: 8px;
     box-shadow: 0 20px 60px rgba(1, 8, 22, 0.35), 0 2px 8px rgba(1, 8, 22, 0.15);
     display: flex;
     flex-direction: column;
@@ -84,7 +84,7 @@
     height: 32px;
     border-radius: 50%;
     background: var(--color-secondary);
-    color: var(--color-primary);
+    color: #fff;
     transition: transform 0.15s ease;
 }
 
@@ -168,7 +168,7 @@
 
 .chat-quick-start:hover {
     border-color: var(--color-secondary);
-    background: #fffdf5;
+    background: var(--pale);
 }
 
 .chat-typing {
@@ -250,7 +250,7 @@
     height: 38px;
     border-radius: 50%;
     background: var(--color-secondary);
-    color: var(--color-primary);
+    color: #fff;
     border: none;
     display: flex;
     align-items: center;

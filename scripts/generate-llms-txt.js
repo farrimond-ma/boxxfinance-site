@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { LOAN_TYPES } from '../src/data/loanTypes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -100,7 +101,7 @@ function build() {
     L.push('Bridging loans are our primary specialism. They are used by homeowners (chain breaks, auction purchases, buying before selling) as well as by landlords, investors and developers (refurbishment, conversion, development exit, capital raising) — not only by businesses.');
     L.push('');
     L.push('- Website: ' + BASE_URL);
-    L.push('- Phone: 01236 702070');
+    L.push('- Phone: 0333 006 8311');
     L.push('- Email: hello@boxxfinance.co.uk');
     L.push('- Enquiries: ' + BASE_URL + '/chat-about-funding');
     L.push('');
@@ -111,6 +112,11 @@ function build() {
         const d = oneLine(s.desc);
         L.push(`- [${s.title}](${BASE_URL}/funding-solutions/${s.slug})${d ? ': ' + d : ''}`);
     }
+    L.push('');
+
+    L.push('## Bridging loans by purpose');
+    L.push('');
+    for (const t of LOAN_TYPES) L.push(`- [${t.title}](${BASE_URL}/bridging-loans/${t.slug}): ${t.metaDescription}`);
     L.push('');
 
     if (smeLine) {

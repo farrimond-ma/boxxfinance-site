@@ -1,49 +1,49 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 
-// Compact "On this page" jump-box rendered at the top of the article
-// (ABC Finance / NerdWallet pattern) — not a sticky rail. Links are
-// auto-built from the article's <h2>s after the async body mounts.
-const slugId = (text) =>
-    'section-' + text.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const Links = ({ items, active, onPick }) => (
+    <ul>
+        {items.map((i) => (
+            <li key={i.id}><a href={`#${i.id}`} className={i.id === active ? 'on' : undefined} onClick={onPick}>{i.text}</a></li>
+        ))}
+    </ul>
+);
 
-const TableOfContents = ({ containerId, ready }) => {
-    const [items, setItems] = useState([]);
-
+// Beside the text on a wide screen, with the current section marked.
+export const TocSide = ({ items, ctaTo = '#quote' }) => {
+    const [active, setActive] = useState('');
     useEffect(() => {
-        if (!ready) return;
-        const container = document.getElementById(containerId);
-        if (!container) return;
-        const headings = [...container.querySelectorAll('h2')];
-        setItems(headings.map((h) => {
-            const id = h.id || slugId(h.textContent || '');
-            h.id = id;
-            return { id, text: h.textContent || '' };
-        }));
-    }, [containerId, ready]);
-
-    const handleClick = (e, id) => {
-        e.preventDefault();
-        const el = document.getElementById(id);
-        if (el) {
-            window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
-            history.replaceState(null, '', `#${id}`);
-        }
-    };
-
-    if (items.length < 3) return null;
-
+        const mark = () => {
+            let current = '';
+            items.forEach((i) => {
+                const el = document.getElementById(i.id);
+                if (el && el.getBoundingClientRect().top < 170) current = i.id;
+            });
+            setActive(current);
+        };
+        mark();
+        window.addEventListener('scroll', mark, { passive: true });
+        return () => window.removeEventListener('scroll', mark);
+    }, [items]);
     return (
-        <nav className="resource-toc" aria-label="On this page">
-            <p className="resource-toc-title">On this page</p>
-            <ul>
-                {items.map((i) => (
-                    <li key={i.id}>
-                        <a href={`#${i.id}`} onClick={(e) => handleClick(e, i.id)}>{i.text}</a>
-                    </li>
-                ))}
-            </ul>
-        </nav>
+        <aside className="toc" aria-label="On this page">
+            <h2>On this page</h2>
+            <Links items={items} active={active} />
+            {ctaTo.startsWith('#')
+                ? <a className="b" href={ctaTo}>Get my free quote</a>
+                : <Link className="b" to={ctaTo}>Get my free quote</Link>}
+        </aside>
     );
 };
 
-export default TableOfContents;
+// Folded away above the text on phones and tablets.
+export const TocFold = ({ items }) => {
+    const [open, setOpen] = useState(false);
+    if (items.length < 3) return null;
+    return (
+        <details className="acc mt" open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
+            <summary>On this page</summary>
+            <Links items={items} onPick={() => setOpen(false)} />
+        </details>
+    );
+};

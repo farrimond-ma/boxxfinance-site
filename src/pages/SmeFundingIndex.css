@@ -2,46 +2,10 @@
     background: #fff;
 }
 
-.sme-hero {
-    background: linear-gradient(100deg, #0a192f 0%, #0a192f 55%, #0f2747 100%);
-    color: #fff;
-    /* Top padding must clear the position:fixed navbar, which renders ~110px
-       tall in its scrolled state (base 4.9rem plus the "Get a Quote" button).
-       The previous 90px left the H1 sitting 20px UNDER the header. 9rem matches
-       the site-wide resource-hero convention and clears it with breathing room. */
-    padding: 9rem 0 60px;
-}
-
-.sme-hero h1 {
-    color: #fff;
-    margin: 0 0 1rem;
-}
-
-.sme-sub {
-    max-width: 780px;
-    font-size: 1.15rem;
-    line-height: 1.7;
-    color: rgba(255, 255, 255, 0.88);
-    margin: 0 0 1.25rem;
-}
-
-.sme-asof {
-    max-width: 780px;
-    font-size: 0.92rem;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.7);
-    border-left: 3px solid var(--color-secondary, #c9a227);
-    padding-left: 14px;
-    margin: 0;
-}
-
-.sme-asof strong {
-    color: var(--color-secondary, #c9a227);
-}
+.sme-asof { max-width: 62ch; margin-top: 16px; font-size: 16px; }
 
 .sme-body {
-    max-width: 960px;
-    padding: 48px 20px 72px;
+    padding-block: clamp(48px, 6vw, 84px);
 }
 
 .sme-section {
@@ -51,12 +15,18 @@
 .sme-section h2 {
     font-size: 1.6rem;
     margin: 0 0 1rem;
-    color: #0a192f;
+    color: var(--ink);
+}
+
+.sme-section > * { max-width: 960px; }
+
+.sme-section p + p {
+    margin-top: 14px;
 }
 
 .sme-section p {
     line-height: 1.75;
-    color: #333;
+    color: var(--text);
 }
 
 /* ── Stat cards ─────────────────────────────────────────────── */
@@ -67,49 +37,47 @@
 }
 
 .sme-stat {
-    border: 1px solid #e4e8ee;
-    border-radius: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
     padding: 22px;
     display: flex;
     flex-direction: column;
     gap: 6px;
-    background: #fbfcfd;
+    background: #fff;
 }
 
 .sme-stat.headline {
-    border-color: var(--color-secondary, #c9a227);
-    background: #fffdf5;
+    border-color: var(--brick);
+    background: var(--pale);
 }
 
 .sme-stat-label {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #667;
+    font-size: 0.9rem;
+    color: var(--text);
     font-weight: 500;
 }
 
 .sme-stat-value {
     font-size: 2.4rem;
     font-weight: 600;
-    color: #0a192f;
+    color: var(--ink);
     line-height: 1.1;
 }
 
 .sme-stat-src {
-    font-size: 0.75rem;
-    color: #8a93a0;
+    font-size: 0.9rem;
+    color: var(--text);
     margin-top: 4px;
 }
 
 .sme-change {
-    font-size: 0.82rem;
+    font-size: 0.9rem;
     font-weight: 500;
 }
 
 .sme-change.up { color: #b3261e; }
 .sme-change.down { color: #1c7a4a; }
-.sme-change.flat { color: #8a93a0; }
+.sme-change.flat { color: var(--text); }
 
 /* ── Chart ──────────────────────────────────────────────────── */
 .sme-chart {
@@ -117,35 +85,35 @@
 }
 
 .sme-chart svg {
-    border: 1px solid #e4e8ee;
-    border-radius: 12px;
-    background: #fbfcfd;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
 }
 
 .sme-line {
-    stroke: var(--color-secondary, #c9a227);
+    stroke: var(--brick);
     stroke-width: 2.5;
     stroke-linejoin: round;
     stroke-linecap: round;
 }
 
 .sme-dot {
-    fill: var(--color-secondary, #c9a227);
+    fill: var(--brick);
 }
 
 .sme-axis {
-    stroke: #dfe4ea;
+    stroke: var(--line);
     stroke-width: 1;
 }
 
 .sme-tick {
     font-size: 11px;
-    fill: #8a93a0;
+    fill: var(--text);
 }
 
 .sme-chart figcaption {
-    font-size: 0.82rem;
-    color: #667;
+    font-size: 0.9rem;
+    color: var(--text);
     margin-top: 10px;
     line-height: 1.55;
 }
@@ -166,21 +134,19 @@
 .sme-table td {
     text-align: left;
     padding: 14px 12px;
-    border-bottom: 1px solid #e9edf2;
+    border-bottom: 1px solid var(--line);
     vertical-align: top;
 }
 
 .sme-table th {
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #667;
+    font-size: 0.9rem;
+    color: var(--text);
     font-weight: 600;
-    border-bottom: 2px solid #dfe4ea;
+    border-bottom: 2px solid var(--line);
 }
 
 .sme-table tr.is-headline td {
-    background: #fffdf5;
+    background: var(--pale);
     font-weight: 500;
 }
 
@@ -189,17 +155,17 @@
 }
 
 .sme-table code {
-    font-size: 0.82rem;
+    font-size: 0.9rem;
     background: #f1f4f8;
     padding: 2px 6px;
     border-radius: 4px;
-    color: #445;
+    color: var(--text);
 }
 
 .sme-note {
     display: block;
-    font-size: 0.82rem;
-    color: #7a828e;
+    font-size: 0.9rem;
+    color: var(--text);
     font-weight: 400;
     margin-top: 4px;
     line-height: 1.5;
@@ -207,9 +173,9 @@
 
 /* ── Methodology ────────────────────────────────────────────── */
 .sme-methodology {
-    background: #f7f9fb;
-    border: 1px solid #e4e8ee;
-    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
     padding: 28px;
 }
 
@@ -218,7 +184,7 @@
 }
 
 .sme-series-list code {
-    font-size: 0.82rem;
+    font-size: 0.9rem;
     background: #eef2f7;
     padding: 2px 6px;
     border-radius: 4px;
@@ -226,11 +192,10 @@
 
 .sme-licence,
 .sme-disclaimer {
-    font-size: 0.82rem !important;
-    color: #7a828e !important;
+    font-size: 0.9rem !important;
+    color: var(--text) !important;
 }
 
 @media (max-width: 640px) {
-    .sme-hero { padding: 8rem 0 44px; } /* clear the fixed navbar on mobile — 7rem left only 2px, 8rem gives real headroom */
     .sme-stat-value { font-size: 2rem; }
 }

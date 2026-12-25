@@ -16,7 +16,7 @@
     border: none;
     border-radius: 50%;
     background: var(--color-secondary);
-    color: var(--color-primary);
+    color: #fff;
     cursor: pointer;
     box-shadow: 0 8px 24px rgba(1, 8, 22, 0.28);
     transition: background 0.15s ease, transform 0.15s ease;
@@ -29,7 +29,7 @@
 
 .contact-menu-fab.is-open {
     /* Muted while open — the panel is the focus, this is now just a close control */
-    background: #c9a227;
+    background: var(--ink);
 }
 
 .contact-menu-panel {
@@ -40,7 +40,7 @@
     width: 300px;
     max-width: calc(100vw - 40px);
     background: var(--color-white);
-    border-radius: 14px;
+    border-radius: 8px;
     padding: 1.5rem 1.5rem 1.25rem;
     box-shadow: 0 18px 48px rgba(1, 8, 22, 0.22);
     animation: contact-menu-in 0.18s ease-out;
@@ -89,7 +89,7 @@
     font-family: inherit;
     font-size: 1rem;
     font-weight: 600;
-    color: var(--color-secondary);
+    color: var(--ink);
     text-align: left;
     text-decoration: none;
     cursor: pointer;
@@ -98,8 +98,8 @@
 
 .contact-menu-panel a:hover,
 .contact-menu-panel button:hover {
-    background: #faf6ea;
-    color: #b8912a;
+    background: var(--pale);
+    color: var(--brick);
 }
 
 .contact-menu-panel svg {

@@ -1,0 +1,329 @@
+// The six "what do you need the money for?" pages at /bridging-loans/<slug>.
+//
+// These are service pages: what we arrange, what we need from you, how it runs
+// and when it is the wrong loan. The guides in /insights answer the wider
+// questions, and each page links to the ones on its own subject. Keep that
+// split, or the pages start competing with our own articles in search.
+//
+// No quoted rates, deals or timescales beyond what the bridging loans page
+// already states. scripts/generate-sitemap.js and generate-llms-txt.js import
+// this file, so it must stay plain JavaScript with no imports or JSX.
+
+export const LOAN_TYPES = [
+    {
+        slug: 'auction',
+        name: 'Buying at auction',
+        purpose: 'Buying at auction',
+        line: 'Get the money in place before your completion date.',
+        image: '/images/site/use-19.webp',
+        position: '60%',
+        hero: '/images/hero/bridging-19.webp',
+        title: 'Bridging loans for buying at auction',
+        metaTitle: 'Auction Bridging Loans: Get Terms Before You Bid',
+        metaDescription: 'Bidding on a property? Send us the lot and we’ll tell you what a lender is likely to offer before auction day, then get the loan completed before your deadline.',
+        lead: 'Send us the lot you’re looking at and we’ll tell you what you could borrow before you bid. If you’ve already won it, ring us today.',
+        sections: [
+            { h: 'Before you bid, or after you’ve won', p: [
+                'The best time to talk to us is before the auction. We can look at the lot, the guide price and your deposit, and tell you which lenders would consider it. You then bid knowing your limit.',
+                'If the hammer has already fallen, we can still help, but the clock is running. In a traditional auction you normally exchange contracts on the day, pay a 10% deposit and have 28 days to complete. Miss that date and you can lose the deposit and be charged for the seller’s losses.',
+                'Online auctions often work differently. Under the modern method you usually pay a reservation fee and get longer to complete, commonly 56 days. The legal pack says which rules apply to your lot.',
+            ] },
+            { h: 'What lenders will consider', p: [
+                'Auction lots are often there for a reason. Bridging lenders will look at properties a mortgage lender turns down, including:',
+            ], ul: [
+                'Houses and flats with no working kitchen or bathroom',
+                'Properties with sitting tenants',
+                'Short leases and mixed-use buildings',
+                'Repossessions and probate sales',
+                'Land and buildings with planning potential',
+            ], after: ['Some problems stop any lender, such as a title that can’t be registered or access that doesn’t legally exist. That’s why we ask for the legal pack early.'] },
+            { h: 'What we’ll ask you for', ul: [
+                'The lot number or a link to the listing',
+                'The legal pack, if you have it',
+                'Your maximum bid, or the price you paid',
+                'How much you’re putting in, and where it’s coming from',
+                'What you’ll do with the property, and how you’ll repay the loan',
+                'Photo ID and proof of address',
+            ] },
+            { h: 'How the 28 days get used', steps: [
+                ['Day one', 'We agree terms with a lender and you instruct a solicitor who knows auction purchases. Choose one before you bid if you can.'],
+                ['First week', 'The valuation is booked and the solicitor starts on the legal pack.'],
+                ['Middle weeks', 'The lender’s solicitor raises questions. Quick answers from you make the biggest difference here.'],
+                ['Final week', 'You sign, the lender sends the money and your solicitor completes.'],
+            ], after: ['In some cases a loan can complete in 7 to 14 days, subject to the valuation and legal work. We’d still never tell you to leave it that late.'] },
+            { h: 'When we’d tell you not to bid', p: [
+                'We’ll say so if the numbers don’t work: if the property would be hard to sell or refinance, if the works would use up your profit, or if you’d need a bigger loan than lenders will offer. It’s better to hear that before auction day.',
+            ] },
+        ],
+        faqs: [
+            ['Can I get a bridging loan agreed before the auction?', 'You can get indicative terms before you bid. The loan itself is only confirmed once the lender has valued the property and its solicitor is happy with the title, so read the legal pack and leave yourself some room.'],
+            ['Do I need the 10% deposit in cash?', 'Usually yes. The deposit is paid on the day of a traditional auction, before any loan completes, so you need that money available. If you own another property, tell us, as a lender may take that into account.'],
+            ['Can I borrow the full purchase price?', 'Not usually against the auction property alone. It can be possible if you offer another property as extra security. You would still need the money for the deposit, fees and tax.'],
+            ['How do I repay an auction bridging loan?', 'Most people either do the property up and sell it, or refinance onto a buy-to-let or residential mortgage once it meets the lender’s requirements.'],
+        ],
+        guides: ['auction-finance-28-days-uk', 'how-to-finance-auction-property-uk', 'bought-at-auction-and-my-mortgage-wont-complete-in-time'],
+    },
+    {
+        slug: 'refurbishment',
+        name: 'Refurbishment',
+        purpose: 'Refurbishment',
+        line: 'Buy and do up a property that can’t get a normal mortgage yet.',
+        image: '/images/site/use-7.webp',
+        position: '45%',
+        hero: '/images/hero/bridging-7.webp',
+        title: 'Bridging loans for refurbishment projects',
+        metaTitle: 'Refurbishment Bridging Loans for Landlords',
+        metaDescription: 'Borrow to buy a property that needs work, fund the refurbishment, then sell or remortgage. Tell us the purchase price, the works and your plan for a free quote.',
+        lead: 'Buy it, do it up, then sell or remortgage. We’ll find a lender for the purchase, the works or both.',
+        sections: [
+            { h: 'Who this is for', p: [
+                'Most of these loans go to landlords and investors buying a property that a mortgage lender won’t touch yet, because it has no working kitchen or bathroom, has damp or roof problems, or has stood empty.',
+                'The loan gets you in and pays towards the works. Once the property is lettable or saleable, you repay it by selling or by moving to a buy-to-let mortgage.',
+            ] },
+            { h: 'Light or heavy works', p: [
+                'Lenders sort refurbishments into two groups, and the group decides which lenders we go to.',
+            ], ul: [
+                '<strong>Light works</strong> don’t change the structure or need planning permission. New kitchens and bathrooms, rewiring, heating, plastering and decorating all count.',
+                '<strong>Heavy works</strong> do. Removing load-bearing walls, extensions, loft conversions and changing a house into an HMO usually fall here.',
+            ], after: ['If you’re adding units or changing what the building is used for, see our page on <a href="/bridging-loans/building-and-conversion">building and converting</a>.'] },
+            { h: 'How the money for the works is paid', p: [
+                'For lighter jobs, some lenders advance everything at the start. For bigger ones, the works money is normally held back and released in stages, after a surveyor confirms each stage is done.',
+                'That means you often pay the builder first and claim it back. You’ll need enough cash to carry the first stage, and we’ll work that out with you before you commit.',
+            ] },
+            { h: 'What we’ll ask you for', ul: [
+                'The property address and purchase price, or its value if you already own it',
+                'A list of the works with costs, ideally from your builder',
+                'What you expect the property to be worth afterwards, and why',
+                'Any planning or building control paperwork',
+                'Projects you’ve done before. A first project is fine, but tell us',
+                'Whether you’ll sell or keep it',
+            ] },
+            { h: 'Plan the way out first', p: [
+                'If you’re keeping the property, the mortgage that repays the loan has to work on the finished value and the rent. We check that before we look for the bridging loan, including whether your next lender wants you to have owned the property for a minimum time.',
+                'If you’re selling, allow for the works running over and the sale taking longer than you’d like. A loan term with some slack costs less than an extension at the end.',
+            ] },
+        ],
+        faqs: [
+            ['Can a bridging loan cover the cost of the works?', 'Yes, many lenders will fund some or all of the works as well as the purchase. How much depends on the value now, the value once finished and your experience.'],
+            ['Can I get a refurbishment loan as a first-time landlord?', 'Yes, though there are fewer lenders to choose from and they tend to prefer lighter works. A clear schedule of works and a reliable builder both help.'],
+            ['Can I borrow against a property I already own to do it up?', 'Yes. If there’s already a mortgage on it, the new loan can sometimes sit behind it as a second charge, or it can repay the mortgage and fund the works together.'],
+            ['What happens if the works overrun?', 'Tell us as soon as you know. It may be possible to extend the loan or move to another lender, but both cost money and neither is guaranteed. We build in extra time from the start for that reason.'],
+        ],
+        guides: ['bridging-loan-for-refurbishment', 'short-term-finance-for-unmortgageable-property-uk', 'short-term-finance-for-property-renovation-uk', 'bridging-loans-for-hmo-conversion'],
+    },
+    {
+        slug: 'broken-chain',
+        name: 'Broken chain',
+        purpose: 'Broken chain',
+        line: 'Buy your next home before your old one has sold.',
+        image: '/images/site/use-1.webp',
+        position: '50%',
+        hero: '/images/hero/bridging-18.webp',
+        title: 'Bridging loans for a broken property chain',
+        metaTitle: 'Chain Break Bridging Loans: Buy Before You Sell',
+        metaDescription: 'Buyer pulled out, or found your next home too soon? See how a bridging loan lets you complete now and repay when your old home sells. Talk it through for free.',
+        lead: 'Your buyer has pulled out, or the right house has come up too soon. A bridging loan lets you complete now and repay it when your old home sells.',
+        sections: [
+            { h: 'How it works', p: [
+                'The loan covers the gap between buying your next home and selling your current one. It’s usually secured on your current home, the new one, or both.',
+                'When your old home sells, the money from the sale repays the loan. If you need a mortgage on the new place as well, we’ll look at how the two fit together at the start.',
+            ] },
+            { h: 'Has your sale exchanged?', p: [
+                'This makes a real difference to what’s on offer.',
+            ], ul: [
+                '<strong>Yes, contracts are exchanged.</strong> The lender can see the date it will be repaid. This is called a closed bridge and is generally easier to arrange.',
+                '<strong>No, or there’s no buyer yet.</strong> This is an open bridge. Lenders will look hard at your asking price, how long it’s been on the market and what happens if it doesn’t sell.',
+            ] },
+            { h: 'What we’ll ask you for', ul: [
+                'What your current home is worth, and what you owe on it',
+                'The price of the home you’re buying, and your completion date',
+                'Where your sale has got to, with the agent’s details',
+                'What you’ll do if the sale takes longer than expected',
+                'Photo ID and proof of address',
+            ] },
+            { h: 'What to budget for', p: [
+                'Besides interest there’s an arrangement fee, a valuation and legal costs. Most people buying a home choose to have the interest added to the loan and pay it from the sale, so there’s no monthly payment while you own both.',
+                'You may also have to pay the higher rate of property tax for owning two homes, and claim the extra back once the old one sells within the time limit. Your solicitor can confirm what applies to you. You can put your own figures into our <a href="/bridging-loan-calculator">bridging loan calculator</a>.',
+            ] },
+            { h: 'Things to try first', p: [
+                'A bridging loan isn’t always the best answer. Before you commit, ask whether the seller would wait, whether your buyer’s problem can be fixed, or whether you could sell and rent for a few months. If one of those would do the job for less, we’ll tell you.',
+                'If you’ll be living in the property, the loan is normally regulated. Regulated bridging loans are handled by Mark Higgins t/a Boxx Mortgages (FCA reference number 834273). Your home may be repossessed if you don’t repay a loan secured on it.',
+            ] },
+        ],
+        faqs: [
+            ['Can I get a bridging loan if I still have a mortgage?', 'Yes. The lender looks at what’s left after your mortgage is taken off the value of your home. The more equity you have, the more options there are.'],
+            ['What if my old home doesn’t sell in time?', 'You’d need another way to repay, such as cutting the price, extending the loan or remortgaging. Lenders will ask about this before they agree, and so will we. If nothing works, the lender can take action against the property.'],
+            ['Do I have to make monthly payments?', 'Often not. Interest can usually be added to the loan and settled when your home sells. It costs more overall than paying monthly, but it avoids paying for two homes at once.'],
+            ['How fast can a chain break loan be arranged?', 'In some cases 7 to 14 days, subject to the valuation and legal work. Having a solicitor lined up and your mortgage statement to hand speeds things up.'],
+        ],
+        guides: ['bridging-finance-for-property-chains', 'bridging-loan-to-break-property-chain', 'closed-vs-open-bridging-loan'],
+    },
+    {
+        slug: 'probate',
+        name: 'Probate',
+        purpose: 'Probate',
+        line: 'Raise money before the estate has been settled.',
+        image: '/images/site/use-17.webp',
+        position: '50%',
+        hero: '/images/hero/bridging-17.webp',
+        title: 'Bridging loans during probate',
+        metaTitle: 'Probate Bridging Loans for Executors',
+        metaDescription: 'Inheritance tax due, repairs needed or a family member to buy out before the house sells? Find out what can be borrowed at each stage of probate, and by whom.',
+        lead: 'When the estate’s money is tied up in a house, a short-term loan can pay the tax bill, the repairs or a family member’s share.',
+        sections: [
+            { h: 'What people use it for', ul: [
+                'Paying inheritance tax that’s due before the house can be sold',
+                'Repairs and clearance, so the property sells for a fair price',
+                'Buying out a brother, sister or other beneficiary who wants their share now',
+                'Clearing the mortgage or debts of the person who died',
+                'Avoiding a rushed sale below what the house is worth',
+            ] },
+            { h: 'What’s possible at each stage', p: [
+                'Timing matters more here than with most loans, because someone must have the legal right to borrow against the property.',
+            ], ul: [
+                '<strong>Before the grant of probate.</strong> Few lenders will lend against the inherited property itself at this point. An executor or beneficiary may be able to borrow against a property they already own.',
+                '<strong>After the grant.</strong> The executors can deal with the property, so more lenders will consider it.',
+                '<strong>After it passes to you.</strong> Once the property is in your name, it’s treated much like any other property you own.',
+            ], after: ['In Scotland the equivalent of probate is called confirmation, and the paperwork is different. Tell us where the property is and we’ll work from there.'] },
+            { h: 'Inheritance tax and the six-month point', p: [
+                'Inheritance tax is generally due by the end of the sixth month after the death, and some of it normally has to be paid before probate is granted. After that, HMRC charges interest.',
+                'Borrowing isn’t the only way to deal with it. HMRC may accept payment straight from the bank accounts of the person who died, and tax on a property can often be paid in yearly instalments. Ask your solicitor about both first. If neither covers it, talk to us.',
+            ] },
+            { h: 'What we’ll ask you for', ul: [
+                'The property address, its rough value and any mortgage on it',
+                'Where the probate application has got to',
+                'A copy of the will and the grant, if you have them',
+                'Who the executors and beneficiaries are, and whether they all agree',
+                'How much is needed, and by when',
+                'The solicitor’s details, if one is acting',
+            ] },
+            { h: 'How the loan gets repaid', p: [
+                'Usually from the sale of the inherited property. If you’re keeping it to live in or let out, a mortgage can repay the loan instead, and we’d check that you’re likely to get one before you borrow.',
+                'Everyone with a say in the estate should know about the loan before it’s taken out. If there’s a dispute between beneficiaries, a lender will normally want that settled first.',
+            ] },
+        ],
+        faqs: [
+            ['Can I borrow before probate is granted?', 'It’s harder, but sometimes possible. Most lenders want the grant before they’ll lend against the inherited property. If you own another property with enough equity, that can often be used instead.'],
+            ['Who takes out the loan, the executor or the beneficiary?', 'It depends on whose property secures it and what stage probate has reached. Executors can usually borrow for the estate once the grant is issued. Take legal advice first, because executors can be personally responsible for how the estate is managed.'],
+            ['Can a bridging loan pay an inheritance tax bill?', 'Yes, that’s one of the more common uses. The loan pays HMRC and is then repaid from the sale of the property or by a mortgage on it.'],
+            ['Can I buy out my siblings with a bridging loan?', 'Yes. The loan pays them their share, then you repay it by moving to a mortgage or selling another property. The lender will want everyone’s agreement in writing.'],
+        ],
+        guides: ['how-to-pay-an-inheritance-tax-bill-before-the-house-has-sold', 'can-i-borrow-against-a-property-ive-inherited-but-not-yet-sold', 'bridging-loan-for-inheritance', 'bridging-loan-inheritance-property'],
+    },
+    {
+        slug: 'stop-repossession',
+        name: 'Stopping a repossession',
+        purpose: 'Stopping a repossession',
+        line: 'Buy time to sell or refinance. The sooner you ring, the better.',
+        image: '/images/site/use-5.webp',
+        position: '55%',
+        hero: '/images/hero/bridging-5.webp',
+        title: 'Bridging loans to stop a repossession',
+        metaTitle: 'Stop a Repossession: Bridging Loans for Landlords',
+        metaDescription: 'Had a letter, a court date or a receiver appointed? Find out whether a bridging loan could clear the arrears and give you time to sell or refinance. Ring today.',
+        lead: 'If your lender is taking action, a bridging loan can sometimes pay them off and give you time to sell or refinance on your own terms. Ring us as early as you can.',
+        sections: [
+            { h: 'Where are you now?', p: ['What can be done depends on how far things have gone.'], ul: [
+                '<strong>Arrears or letters.</strong> You have the most options here, and some of them don’t involve borrowing.',
+                '<strong>Court action has started.</strong> There’s still time, but we need the hearing date and the papers straight away.',
+                '<strong>A receiver has been appointed.</strong> This happens with buy-to-let and commercial property, and can happen without a court hearing. The full balance normally has to be repaid to end it.',
+                '<strong>A sale is already under way.</strong> It gets very hard once contracts have been exchanged. Ring us now if you’re close to that point.',
+            ] },
+            { h: 'What the loan does', p: [
+                'It repays the lender that’s taking action, along with the arrears and their costs. You then have a set period, usually several months, to sell the property at a proper price or refinance it.',
+                'It works when there’s enough equity in the property, or in another one you own, and a realistic way to repay at the end. Missed payments don’t rule you out, because the lender is mainly looking at the property and your plan.',
+            ] },
+            { h: 'When it’s the wrong answer', p: [
+                'A bridging loan normally costs more than the mortgage it replaces. If there isn’t a clear way to repay it, it can leave you worse off, and we’ll tell you if that’s how it looks.',
+                'Speak to your lender first and ask what arrangement they’d accept. Free, independent help is available from <a href="https://www.stepchange.org/" target="_blank" rel="noopener noreferrer">StepChange</a>, <a href="https://www.nationaldebtline.org/" target="_blank" rel="noopener noreferrer">National Debtline</a> and <a href="https://www.moneyhelper.org.uk/" target="_blank" rel="noopener noreferrer">MoneyHelper</a>. If you have a court date, get legal advice as well.',
+            ] },
+            { h: 'What we’ll ask you for', ul: [
+                'The latest letters from your lender, the court or the receiver',
+                'Any deadline or hearing date',
+                'The property address and what it’s worth',
+                'Everything owed on it, including second charges',
+                'Other property you own, with the values and balances',
+                'What you want to happen: sell, refinance or keep it',
+            ] },
+            { h: 'If it’s your own home', p: [
+                'Loans secured on a home you live in are normally regulated. These are handled by Mark Higgins t/a Boxx Mortgages (FCA reference number 834273). Your home may be repossessed if you don’t keep up repayments or repay the loan at the end of its term.',
+            ] },
+        ],
+        faqs: [
+            ['Can a bridging loan stop a repossession after a court order?', 'Sometimes, if there’s enough equity and enough time to complete before the eviction or sale. The loan has to repay what’s owed in full or satisfy the lender. Send us the order straight away and get legal advice alongside.'],
+            ['Can I get one with mortgage arrears and bad credit?', 'Often, yes. Lenders on our panel will look at arrears, defaults and county court judgments. What matters most is the equity in the property and how the loan will be repaid.'],
+            ['Can it remove an LPA receiver from my buy-to-let?', 'If the loan repays the lender that appointed the receiver in full, along with their costs, the appointment normally comes to an end. Speed matters, because the receiver can sell the property in the meantime.'],
+            ['Will you tell me if it won’t work?', 'Yes. If there isn’t enough equity or a realistic way to repay, we’ll say so on the first call so that you can spend the time you have on something else.'],
+        ],
+        guides: ['stopping-an-lpa-receiver-sale-on-a-buy-to-let', 'buy-to-let-mortgage-arrears-what-happens-and-how-far-it-goes', 'one-property-in-arrears-protecting-the-rest-of-the-portfolio', 'repossession-risk-by-region'],
+    },
+    {
+        slug: 'building-and-conversion',
+        name: 'Building or converting',
+        purpose: 'Building or converting',
+        line: 'Funding released in stages as the work gets done.',
+        image: '/images/site/use-10.webp',
+        position: '75%',
+        hero: '/images/hero/bridging-10.webp',
+        title: 'Bridging loans for building and conversion projects',
+        metaTitle: 'Bridging Loans for Property Conversions',
+        metaDescription: 'Turning a house into flats, converting a shop or adding a unit? We’ll work out whether a bridging loan or development finance suits the job, then find a lender.',
+        lead: 'Turning a house into flats, converting a shop or office, or building on a plot you own. We’ll find the right type of loan first, then the lender.',
+        sections: [
+            { h: 'Projects this suits', ul: [
+                'Splitting a house into flats, or converting one into an HMO',
+                'Turning a shop, office or upper floors into homes',
+                'Converting a barn or outbuilding',
+                'Buying a site or building while you wait for planning permission',
+                'Finishing a part-built project another lender has stepped back from',
+            ] },
+            { h: 'Bridging loan or development finance?', p: [
+                'We’ll look at both, because the wrong one can cost you a lot.',
+            ], ul: [
+                '<strong>A bridging loan</strong> tends to suit a shorter job on an existing building, or buying quickly before planning is agreed.',
+                '<strong><a href="/funding-solutions/development-finance">Development finance</a></strong> tends to suit ground-up building and larger schemes, where most of the money goes into construction.',
+            ], after: ['Some projects use one after the other: a bridging loan to buy the site, then development finance to build.'] },
+            { h: 'How staged funding works', p: [
+                'The first part of the loan goes towards the purchase, or is released against a building you already own. The rest is paid in stages as the work is completed.',
+                'Before each payment, a surveyor visits to check progress and what’s left to spend. You normally pay interest only on the money you’ve drawn so far. Keep enough cash aside to pay your builders between visits.',
+            ] },
+            { h: 'What we’ll ask you for', ul: [
+                'The address, and what you paid or are paying',
+                'Planning permission, or your plan to get it. Some conversions fall under permitted development',
+                'Drawings and a costed schedule of works',
+                'Who’s doing the building work, and their contract terms',
+                'What the finished units should sell or let for, with evidence',
+                'Projects you’ve completed before',
+            ] },
+            { h: 'Where these projects go wrong', p: [
+                'Costs rise, building control asks for changes, and sales take longer than planned. Lenders expect to see a contingency in your figures, and so do we.',
+                'Allow time at the end as well. If you’re keeping the building, each unit may need its own title or lease before a mortgage lender will refinance it.',
+            ] },
+        ],
+        faqs: [
+            ['Can I get a bridging loan without planning permission?', 'Yes, to buy a site or building while you apply. The lender will look at what the property is worth today, without planning, and at how you’d repay if permission is refused.'],
+            ['Can I borrow all of the building costs?', 'Some lenders will fund the full cost of the works if the purchase price and the finished value support it. You’ll still need money for the deposit, fees and the gaps between stage payments.'],
+            ['Do I need experience?', 'It helps. For a first project, lenders prefer something modest with an experienced builder and a professional team behind it.'],
+            ['What happens when the project is finished?', 'You sell the units or refinance onto a longer-term mortgage. If sales are slow, a separate loan can sometimes repay the first one and give you more time to sell.'],
+        ],
+        guides: ['bridging-loan-vs-development-finance', 'bridging-loans-for-hmo-conversion', 'bridging-finance-for-permitted-development', 'developer-finance-for-conversion-projects-uk', 'how-does-development-finance-drawdown-work'],
+    },
+];
+
+export const loanTypeBySlug = (slug) => LOAN_TYPES.find((t) => t.slug === slug) || null;
+
+// Which of the six pages an article belongs with, so the guides link back to
+// the page that arranges the loan. First match wins.
+const ARTICLE_PATTERNS = [
+    ['auction', /auction/i],
+    ['stop-repossession', /repossess|arrears|receiver|\blpa\b/i],
+    ['probate', /probate|inherit/i],
+    ['broken-chain', /chain|before (?:you )?sell|buy before|downsiz/i],
+    ['building-and-conversion', /conver|develop|ground[- ]up|self[- ]build|planning/i],
+    ['refurbishment', /refurb|renovat|unmortgage|uninhabitable/i],
+];
+
+export const loanTypeForText = (text) => {
+    const hit = ARTICLE_PATTERNS.find(([, re]) => re.test(text || ''));
+    return hit ? loanTypeBySlug(hit[0]) : null;
+};

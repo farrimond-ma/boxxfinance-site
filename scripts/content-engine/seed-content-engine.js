@@ -414,7 +414,7 @@ function toLocationMetaTitle(city) {
   return `Bridging Loans in ${city} | Boxx Finance`;
 }
 function toLocationMetaDesc(city) {
-  return `Independent bridging loans broker in ${city}. Whole-of-market access, fast decisions. Speak to our team today.`;
+  return `Independent bridging loans broker in ${city}. A panel of 50+ lenders, fast decisions. Speak to our team today.`;
 }
 
 // ─── Build a blog row array ───────────────────────────────────────────────────

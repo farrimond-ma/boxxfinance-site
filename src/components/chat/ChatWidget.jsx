@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { PHONE, PHONE_HREF } from '../../lib/contact';
+import { loanTypeBySlug } from '../../data/loanTypes';
 import './ChatWidget.css';
 
-const PHONE_DISPLAY = '01236 702070';
-const PHONE_TEL = 'tel:01236702070';
 
 // Infers a rough page category from the URL path, sent to the backend so
 // the model's system prompt gets useful page context (item 13/14 of the
@@ -13,6 +13,7 @@ function inferPageCategory(pathname) {
     if (/^\/ads\/stop-repossession/.test(pathname)) return 'stop repossession ad landing page (new enquiry, repossession/receivership risk, contact details not yet given)';
     if (/^\/funding-solutions\/bridging-loans/.test(pathname)) return 'bridging finance service page';
     if (/^\/funding-solutions\//.test(pathname)) return 'commercial finance service page (non-bridging)';
+    if (/^\/bridging-loans\//.test(pathname)) return `bridging loans page: ${loanTypeBySlug(pathname.split('/')[2])?.name || 'general'}`;
     if (/^\/ads\/bridging-loans/.test(pathname)) return 'bridging loans ad landing page';
     if (/auction/.test(pathname)) return 'auction finance content';
     if (/^\/locations\/county\//.test(pathname)) return 'county location hub page';
@@ -82,6 +83,8 @@ const ChatWidget = ({ isOpen, onClose, seed, onSeedConsumed }) => {
         // First page of the session (see App.jsx) — distinct from `url` above, which is wherever
         // the chat happens to be opened, not necessarily where the visitor actually landed.
         landingPage: typeof window !== 'undefined' ? (sessionStorage.getItem('boxx_landing_page') || '') : '',
+        // Where they were before our site (see App.jsx), for the CRM's "Came from".
+        referrer: typeof window !== 'undefined' ? (sessionStorage.getItem('boxx_referrer') || '') : '',
     };
 
     const sendMessage = async (text) => {
@@ -114,7 +117,7 @@ const ChatWidget = ({ isOpen, onClose, seed, onSeedConsumed }) => {
             const data = await res.json();
 
             if (!res.ok) {
-                setError(data.error || `Something went wrong. You can also call us on ${PHONE_DISPLAY}.`);
+                setError(data.error || `Something went wrong. You can also call us on ${PHONE}.`);
                 return;
             }
 
@@ -125,7 +128,7 @@ const ChatWidget = ({ isOpen, onClose, seed, onSeedConsumed }) => {
             setMessages((prev) => [...prev, { role: 'assistant', content: data.reply }]);
             if (data.leadCaptured) setLeadCaptured(true);
         } catch {
-            setError(`Chat is having trouble connecting. You can call us directly on ${PHONE_DISPLAY}.`);
+            setError(`Chat is having trouble connecting. You can call us directly on ${PHONE}.`);
         } finally {
             clearTimeout(dotsTimer);
             setShowDots(false);
@@ -156,7 +159,7 @@ const ChatWidget = ({ isOpen, onClose, seed, onSeedConsumed }) => {
                     </div>
                 </div>
                 <div className="chat-header-actions">
-                    <a href={PHONE_TEL} className="chat-header-call" aria-label={`Call ${PHONE_DISPLAY}`}>
+                    <a href={PHONE_HREF} className="chat-header-call" aria-label={`Call ${PHONE}`}>
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                         </svg>
@@ -189,7 +192,7 @@ const ChatWidget = ({ isOpen, onClose, seed, onSeedConsumed }) => {
 
                 {leadCaptured && (
                     <div className="chat-lead-confirmation">
-                        Thanks, a member of the team will be in touch shortly. You can keep chatting or call {PHONE_DISPLAY} any time.
+                        Thanks, a member of the team will be in touch shortly. You can keep chatting or call {PHONE} any time.
                     </div>
                 )}
 

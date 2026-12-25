@@ -364,7 +364,7 @@ export const serviceContent = {
                 <p>Liquidity is strategic. Asset refinance allows you to improve it without disrupting operations.</p>
 
                 <h3>Asset Refinance vs Business Loans</h3>
-                <p>While a business loan increases overall borrowing exposure, asset refinance converts existing asset value into capital. If your business owns valuable equipment, asset refinance may provide a more efficient funding route than <a href="/funding-solutions/business-loans">Unsecured Lending</a>.</p>
+                <p>While a business loan increases overall borrowing exposure, asset refinance converts existing asset value into capital. If your business owns valuable equipment, asset refinance may provide a more efficient funding route than Unsecured Lending.</p>
 
                 <h3>How We Structure Asset Refinance</h3>
                 <p>We assess asset condition, resale value, existing commitments, cash flow, and growth objectives. We then structure term length, repayment profile, balloon options, and refinancing flexibility.</p>
@@ -427,7 +427,7 @@ export const serviceContent = {
                 <p>MCA can be appropriate when you need capital quickly, are funding stock ahead of peaks, or have limited security for traditional loans. However, MCAs are typically more expensive than secured facilities. Suitability depends on margin and revenue stability.</p>
 
                 <h3>Merchant Cash Advance vs Working Capital</h3>
-                <p>MCA differs from traditional <a href="/funding-solutions/working-capital">Working Capital</a> funding because repayments are linked to turnover and there is often no fixed term. We will outline all options before recommending a structure.</p>
+                <p>MCA differs from traditional Working Capital funding because repayments are linked to turnover and there is often no fixed term. We will outline all options before recommending a structure.</p>
 
                 <h3>Frequently Asked Questions</h3>
                 <p><strong>How quickly can it be arranged?</strong><br />In many cases, approval can be achieved within 48 to 72 hours.</p>
@@ -572,7 +572,7 @@ export const serviceContent = {
                 <ul>
                     <li><strong>Revolving Credit:</strong> Flexible borrowing limits that can be drawn and repaid as required.</li>
                     <li><strong>Short-Term Business Loans:</strong> Fixed-term facilities to support defined requirements.</li>
-                    <li><strong>Invoice Finance:</strong> Advance funding against issued invoices. (Internal link: <a href="/funding-solutions/invoice-finance">Invoice Finance</a>)</li>
+                    <li><strong>Invoice Finance:</strong> Advance funding against issued invoices.</li>
                     <li><strong>Asset-Based Lending:</strong> Working capital secured against receivables, stock or assets.</li>
                 </ul>
 
@@ -599,7 +599,7 @@ export const serviceContent = {
         title: 'Bridging Loans',
         metaTitle: 'Bridging Loans UK | Fast Short-Term Property Funding',
         metaDescription: 'Fast, short-term bridging loans for homeowners, landlords and property investors — auction purchases, refurbishments and chain breaks. Speed and certainty when timing is critical.',
-        metaKeywords: 'bridging loans UK, bridging finance UK, short term property loans, auction finance, refurbishment loans',
+        metaKeywords: 'bridging loans UK, short term property loans, auction finance, refurbishment loans',
         description: 'Fast, short-term property funding for auction purchases, refurbishments or chain breaks. Speed and certainty when timing is critical — bridging loans structured for homeowners, landlords and property investors.',
         schema: {
             "@context": "https://schema.org",
@@ -620,7 +620,7 @@ export const serviceContent = {
         ),
         content: (
             <>
-                <p>A bridging loan provides short-term property funding when speed, certainty and structure matter most. Whether you are securing an auction purchase, refinancing ahead of sale, funding refurbishment, or resolving a chain break, bridging finance is designed to move quickly.</p>
+                <p>A bridging loan provides short-term property funding when speed, certainty and structure matter most. Whether you are securing an auction purchase, refinancing ahead of sale, funding refurbishment, or resolving a chain break, it is designed to move quickly.</p>
                 <p>But speed alone is not enough. The structure of the facility determines whether the transaction strengthens your position or creates unnecessary risk.</p>
                 <p>At Boxx Finance, we structure every bridging loan around your exit strategy, not simply the loan term.</p>
 
@@ -671,8 +671,8 @@ export const serviceContent = {
                     <li><strong>Development Exit:</strong> Designed to refinance completed developments while awaiting sale.</li>
                 </ul>
 
-                <h3>Bridging Loans vs Commercial Mortgages</h3>
-                <p>A bridging loan is not a long-term solution. If your objective is property ownership or income generation, a structured <a href="/funding-solutions/commercial-mortgages">Commercial Mortgage</a> may provide lower long-term cost and stability.</p>
+                <h3>Is a Bridging Loan Right for You?</h3>
+                <p>A bridging loan is a short-term loan, not a long-term solution. If you plan to keep the property, you’ll need a longer-term mortgage to repay it, so it’s worth checking you’ll qualify before you start.</p>
 
                 <h3>Frequently Asked Questions</h3>
                 <p><strong>How quickly can a bridging loan be arranged?</strong><br />In some cases, funding can complete within 7–14 days, subject to valuation and legal process.</p>
@@ -737,7 +737,7 @@ export const serviceContent = {
                 <p>At four or more mortgaged buy to let properties, you are a portfolio landlord under PRA rules and the assessment changes. Lenders will review the whole portfolio, not just the property being refinanced — schedules, background rental stress testing, and often business plans and cash flow forecasts. A single weak property can affect an application on a strong one.</p>
 
                 <h3>Refinancing With Adverse Credit</h3>
-                <p>Buy to let refinance with credit issues is workable more often than landlords expect, particularly where the rental income is strong and the loan to value is modest. Where the credit profile is the obstacle, our <a href="/funding-solutions/bad-credit-mortgages">bad credit mortgages</a> page covers what specialist lenders will consider.</p>
+                <p>Buy to let refinance with credit issues is workable more often than landlords expect, particularly where the rental income is strong and the loan to value is modest. Where the credit profile is the obstacle, our bad credit mortgages page covers what specialist lenders will consider.</p>
 
                 <h3>Frequently Asked Questions</h3>
                 <p><strong>How soon can I refinance after buying?</strong><br />Many lenders apply a six-month rule before they will lend on the current value rather than the purchase price, though a number of specialist lenders will consider day-one refinance where value has been added through works.</p>
@@ -811,7 +811,7 @@ export const serviceContent = {
 
                 <h3>Where a Mortgage Is Not the Right Answer Yet</h3>
                 <p>Sometimes the honest advice is to wait six months for a default to age, or to clear an outstanding CCJ before applying. We would rather say that than place you on an expensive product you did not need.</p>
-                <p>Where the requirement is capital rather than a purchase, a <a href="/funding-solutions/second-charge-mortgages">second charge mortgage</a> or <a href="/funding-solutions/secured-loans">secured loan</a> can raise money against existing equity without disturbing a mortgage you would struggle to replace.</p>
+                <p>Where the requirement is capital rather than a purchase, a second charge mortgage or secured loan can raise money against existing equity without disturbing a mortgage you would struggle to replace.</p>
 
                 <h3>Frequently Asked Questions</h3>
                 <p><strong>Can I get a mortgage with a default?</strong><br />In most cases, yes. Age and size matter far more than the existence of the default itself, and satisfied defaults are treated more favourably.</p>
@@ -884,7 +884,7 @@ export const serviceContent = {
 
                 <h3>Second Charge or Bridging?</h3>
                 <p>Both raise money against property you already own, and they answer different questions. A <a href="/funding-solutions/bridging-loans">bridging loan</a> is short-term and repaid from a specific event — a sale, a refinance, a completed refurbishment. A second charge is term borrowing you repay from income over years. If you cannot name the event that clears the debt, bridging is the wrong instrument.</p>
-                <p>Where the requirement is a straightforward loan against property without the second-charge structure, our <a href="/funding-solutions/secured-loans">secured loans</a> page covers the wider range.</p>
+                <p>Where the requirement is a straightforward loan against property without the second-charge structure, our secured loans page covers the wider range.</p>
 
                 <h3>Frequently Asked Questions</h3>
                 <p><strong>Will taking a second charge affect my existing mortgage?</strong><br />No. The rate, term and monthly payment on your first-charge mortgage are unchanged. You simply have a second, separate monthly payment.</p>
@@ -940,11 +940,11 @@ export const serviceContent = {
                 <p>Spreading a loan over a longer term reduces the monthly payment but increases the total interest paid. Both figures matter, and we will show you both.</p>
 
                 <h3>First Charge or Second Charge</h3>
-                <p>A secured loan can sit in either position. A first charge is used where the property is owned outright or the existing mortgage is being replaced. Where there is already a mortgage worth keeping, the loan sits behind it as a <a href="/funding-solutions/second-charge-mortgages">second charge mortgage</a> — the more common route for homeowners who do not want to disturb an existing rate.</p>
+                <p>A secured loan can sit in either position. A first charge is used where the property is owned outright or the existing mortgage is being replaced. Where there is already a mortgage worth keeping, the loan sits behind it as a second charge mortgage — the more common route for homeowners who do not want to disturb an existing rate.</p>
 
                 <h3>Secured Loans for Business Purposes</h3>
                 <p>Business owners regularly secure lending against commercial premises, an investment property or a director's own home. Where a business has trading history but limited unsecured capacity, security is often what makes the funding possible at all.</p>
-                <p>Common purposes include working capital, acquisitions, funding a tax liability, buying out a business partner, or consolidating expensive short-term facilities into something manageable. Where the property itself is the point of the transaction, a <a href="/funding-solutions/commercial-mortgages">commercial mortgage</a> is usually the cheaper structure over the full term.</p>
+                <p>Common purposes include working capital, acquisitions, funding a tax liability, buying out a business partner, or consolidating expensive short-term facilities into something manageable. Where the property itself is the point of the transaction, a commercial mortgage is usually the cheaper structure over the full term.</p>
                 <p>Securing business borrowing against a home is a serious decision. It is sometimes the right one — and we will say so plainly when it is not.</p>
 
                 <h3>What Lenders Assess</h3>
@@ -961,7 +961,7 @@ export const serviceContent = {
 
                 <h3>Frequently Asked Questions</h3>
                 <p><strong>How much can I borrow with a secured loan?</strong><br />It is governed by equity and affordability. Most lenders work to around 75% of the property value, including any existing mortgage.</p>
-                <p><strong>How quickly can a secured loan complete?</strong><br />Typically three to six weeks, depending on valuation and legal work. Where the timescale is tighter than that, bridging finance is usually the more realistic route.</p>
+                <p><strong>How quickly can a secured loan complete?</strong><br />Typically three to six weeks, depending on valuation and legal work. Where the timescale is tighter than that, a bridging loan is usually the more realistic route.</p>
                 <p><strong>Can I get a secured loan if I am self-employed?</strong><br />Yes. Specialist lenders assess self-employed income on a broader basis than high street affordability models, including recent trading rather than only filed accounts.</p>
                 <p><strong>Can I repay early?</strong><br />Usually. Early repayment charges vary by lender and product, and we will confirm them before you proceed.</p>
                 <p className="disclaimer"><em>Your property may be repossessed if you do not keep up repayments on any loan secured against it. Think carefully before securing other debts against your home.</em></p>

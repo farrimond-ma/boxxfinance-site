@@ -17,7 +17,7 @@ return [
     // Same Apps Script endpoint every other form on the site posts leads to.
     'GOOGLE_SCRIPT_URL' => 'https://script.google.com/macros/s/AKfycbwF7_EU1ekXaviBoRU_Xay1P4uzAhIm7t_Ded9j73jh9B_fpObwNdspWtSji8YLrpHFag/exec',
 
-    'PHONE_NUMBER' => '01236 702070',
+    'PHONE_NUMBER' => '0333 006 8311',
 
     // Model used for the chat — Haiku is what the rest of the content
     // engine already uses for conversational (non-long-form) calls.
