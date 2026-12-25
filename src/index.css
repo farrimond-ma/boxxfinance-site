@@ -53,7 +53,7 @@ h4 { font-size: 18px; line-height: 1.3; }
 .logo { margin-right: auto; position: relative; flex: none; } .logo img { width: 128px; } .logo img + img { position: absolute; inset: 0; opacity: 0; }
 .links { display: flex; gap: clamp(18px, 2.5vw, 36px); } .links a { padding: 10px 0; border-bottom: 2px solid transparent; } .links a:hover { border-color: currentColor; }
 .tel { border: 1.5px solid; border-radius: 6px; padding: 11px 18px; white-space: nowrap; }
-.menu { display: none; background: none; border: 0; min-height: 46px; padding: 0; font: 600 17px var(--font-heading); color: inherit; }
+.menu { display: none; background: none; border: 0; width: 48px; height: 48px; margin-right: -10px; padding: 10px; color: inherit; cursor: pointer; } .menu svg { display: block; }
 .nav.solid { background: #fff; color: var(--ink); box-shadow: 0 1px 0 var(--line); } .nav.solid .in { padding-block: 14px; }
 .nav.solid .logo img { opacity: 0; } .nav.solid .logo img + img { opacity: 1; } .nav.solid .tel { background: var(--brick); border-color: var(--brick); color: #fff; }
 .nav :focus-visible, .hero :focus-visible, .top :focus-visible { outline-color: currentColor; }

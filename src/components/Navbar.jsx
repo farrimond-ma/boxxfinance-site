@@ -47,8 +47,10 @@ const Navbar = ({ minimal = false }) => {
                 )}
                 <a className="tel" href={PHONE_HREF}>{PHONE}</a>
                 {!minimal && (
-                    <button type="button" className="menu" aria-expanded={open} aria-controls="site-links" onClick={() => setOpen((v) => !v)}>
-                        {open ? 'Close' : 'Menu'}
+                    <button type="button" className="menu" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="site-links" onClick={() => setOpen((v) => !v)}>
+                        <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                            <path d={open ? 'M6 6l16 16M22 6L6 22' : 'M3 7h22M3 14h22M3 21h22'} />
+                        </svg>
                     </button>
                 )}
             </div>
