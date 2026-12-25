@@ -18,6 +18,7 @@ export const PURPOSES = {
     'Buying a rental property': { type: 'Purchase' },
     'Probate': {},
     'Stopping a repossession': { type: 'Refinance', repossession: true },
+    'Refinancing': { type: 'Refinance' },
     'Building or converting': {},
     'Something else': {},
 };

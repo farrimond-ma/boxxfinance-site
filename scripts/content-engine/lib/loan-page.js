@@ -1,4 +1,4 @@
-// Which of the six loan pages (/bridging-loans/<slug>) a new bridging article
+// Which of the loan pages (/bridging-loans/<slug>) a new bridging article
 // belongs to, and the guarantee that the article links to it. The matching
 // rules live in src/data/loanTypes.js so the site and the publisher agree.
 

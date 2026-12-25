@@ -574,7 +574,7 @@ async function generateArticle(row, locationLinks, relatedBlogs, loanPage) {
   if (isGuide) console.log('  Landlord guide format active');
   if (isTriggerEvent) console.log(`  Trigger-event framework active${row.notes ? ` (${row.notes})` : ''}`);
 
-  // An article on one of the six loan subjects links to that page, not the
+  // An article on one of the loan subjects links to that page, not the
   // general bridging page the sheet names for every row.
   const serviceUrl = loanPage
     ? loanPage.url

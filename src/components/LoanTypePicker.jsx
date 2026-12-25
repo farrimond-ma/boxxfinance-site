@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LOAN_TYPES } from '../data/loanTypes';
 
-/** The six reasons people borrow, each linking to its own page. */
+/** The reasons people borrow, each linking to its own page. */
 const LoanTypePicker = ({ heading = 'What do you need the money for?' }) => {
     const [on, setOn] = useState(0);
     return (

@@ -1,4 +1,4 @@
-// The six "what do you need the money for?" pages at /bridging-loans/<slug>.
+// The "what do you need the money for?" pages at /bridging-loans/<slug>.
 //
 // These are service pages: what we arrange, what we need from you, how it runs
 // and when it is the wrong loan. The guides in /insights answer the wider
@@ -297,6 +297,77 @@ export const LOAN_TYPES = [
         guides: ['stopping-an-lpa-receiver-sale-on-a-buy-to-let', 'buy-to-let-mortgage-arrears-what-happens-and-how-far-it-goes', 'one-property-in-arrears-protecting-the-rest-of-the-portfolio', 'repossession-risk-by-region'],
     },
     {
+        slug: 'refinance',
+        name: 'Refinancing',
+        purpose: 'Refinancing',
+        line: 'Repay a loan that’s ending, or raise money on property.',
+        image: '/images/site/use-refinance.webp',
+        position: '50%',
+        hero: '/images/hero/loan-refinance.webp',
+        title: 'Bridging loans for refinancing property',
+        metaTitle: 'Refinance With a Bridging Loan: Landlords & Owners',
+        metaDescription: 'Mortgage or bridging loan ending? Find out whether a new bridging loan could repay it, or raise money from property you own, while you sell or remortgage.',
+        lead: 'If a loan is coming to an end, or you need to raise money against property you own, a bridging loan can repay what’s owed and give you time to sell or move to a longer mortgage.',
+        sections: [
+            { h: 'When people refinance with a bridging loan', p: ['Most people who refinance move straight to another mortgage. A bridging loan is for when that can’t happen yet, or can’t happen in time.'], ul: [
+                '<strong>Your bridging loan is running out.</strong> The sale or the works have taken longer than planned and the lender wants its money back.',
+                '<strong>An interest-only mortgage has ended.</strong> The full balance is due and you need time to sell or arrange something longer.',
+                '<strong>A mortgage lender has said no for now.</strong> The property needs work, a tenant or paperwork sorting out before it qualifies.',
+                '<strong>You want to raise money.</strong> You own property with equity in it and need cash for a purchase, some works or a tax bill.',
+                '<strong>You have several properties to move at once.</strong> One loan can repay different lenders while you arrange longer-term mortgages.',
+            ] },
+            { h: 'A landlord we’ve helped', p: ['This is a recent loan we arranged for a landlord with a larger portfolio.'], deals: [
+                'Refinancing 11 properties, Birmingham',
+            ], after: ['More properties means more valuations and more legal work, so every case takes its own time. Please don’t read this as a promise.'] },
+            { h: 'If your current loan is about to end', p: [
+                'Ring us before the end date, ideally two or three months before. Once a loan runs past its term the lender can charge a higher rate and extra fees, and may start action to get its money back.',
+                'Ask your current lender about an extension as well. If they’ll give you the time you need at a fair price, that can be cheaper than a new loan, and we’ll tell you if we think so.',
+                'A new lender will want to know why the first loan wasn’t repaid on time. A slow sale or a delayed build is a common answer. What they need to see is a plan that works this time.',
+                'If your lender has already started court action or appointed a receiver, see our page on <a href="/bridging-loans/stop-repossession">stopping a repossession</a> and ring us today.',
+            ] },
+            { h: 'Raising money from property you own', p: [
+                'There are two ways to do it, and the right one usually depends on the mortgage you have now.',
+            ], ul: [
+                '<strong>Replace the mortgage.</strong> The new loan repays your current lender and you receive the rest. Check for an early repayment charge first.',
+                '<strong>Leave it in place.</strong> A second charge loan sits behind your mortgage, so you keep the rate you have. Your current lender normally has to agree.',
+            ], after: ['How much you can raise depends on the property’s value, what’s already owed on it and how you’ll repay the loan.'] },
+            { h: 'How you’d pay it back', p: ['A bridging loan is short, so you need a way out of it from the start.'], ul: [
+                '<strong>Move to a longer mortgage.</strong> We’ll look at what a mortgage lender is likely to ask for, such as the rent, the condition of the property and your credit history, before you take the bridging loan.',
+                '<strong>Sell the property.</strong> You’ll need a realistic price and enough time for a buyer to complete.',
+                '<strong>Sell another property.</strong> This can clear the loan and leave you with the ones you want to keep.',
+            ] },
+            { h: 'How it works', steps: [
+                ['First call', 'You tell us what’s owed, who to and when it’s due. We’ll tell you whether a bridging loan looks like the right answer.'],
+                ['Terms', 'We take your case to lenders who’d consider it, then go through the cost and the full amount you’d repay.'],
+                ['Valuation and legal work', 'Each property is valued. Your solicitor asks your current lender for the exact figure needed to repay them.'],
+                ['Completion', 'Your old loan is repaid from the new one, and anything left over comes to you.'],
+            ] },
+            { h: 'What we’ll ask you for', ul: [
+                'A recent statement for each loan being repaid, and the date it ends',
+                'The address and rough value of each property',
+                'Tenancy agreements and the rent, if it’s let',
+                'Any other loans secured on the property',
+                'What you need the extra money for, if you’re raising some',
+                'How and when you plan to repay the new loan',
+            ] },
+            { h: 'When we’d tell you not to', p: [
+                'If you can get a normal mortgage in time, that will usually cost less, and you should do that. A bridging loan also isn’t the answer if it only puts off a problem, because the interest and fees use up your equity while you wait.',
+                'If you’re already struggling with payments, speak to your lender first. <a href="https://www.moneyhelper.org.uk/" target="_blank" rel="noopener noreferrer">MoneyHelper</a> and <a href="https://www.stepchange.org/" target="_blank" rel="noopener noreferrer">StepChange</a> give free, independent help.',
+            ] },
+            { h: 'If it’s your own home', p: [
+                'Loans secured on a home you live in are normally regulated. These are handled by Mark Higgins t/a Boxx Mortgages (FCA reference number 834273). Your home may be repossessed if you don’t keep up repayments or repay the loan at the end of its term.',
+            ] },
+        ],
+        faqs: [
+            ['Can I refinance one bridging loan with another?', 'Yes, if there’s enough equity and a realistic way to repay the new loan. The new lender will ask why the first one is still outstanding. Compare the cost with an extension from your current lender before you decide.'],
+            ['Can I refinance several properties with one loan?', 'Often, yes. A lender can take several properties as security for one loan. We recently arranged £3.75m for a landlord refinancing 11 properties in Birmingham, which took 44 days.'],
+            ['My interest-only buy-to-let mortgage has ended. What can I do?', 'Speak to your lender straight away, because some will give you extra time. If you plan to sell or remortgage but can’t do it soon enough, a bridging loan may be able to repay the balance in the meantime.'],
+            ['Can I raise money without losing my current mortgage rate?', 'Possibly. A second charge loan sits behind your existing mortgage, so that mortgage stays as it is. Your current lender normally has to agree, and you’d have two loans to repay.'],
+            ['Can I refinance with bad credit?', 'Often, yes. Lenders on our panel will look at arrears, defaults and county court judgments. They’ll still need to see how you’ll repay the loan, and past credit problems can limit which mortgages you could move to afterwards.'],
+        ],
+        guides: ['refinancing-a-bridging-loan', 'bridging-loan-vs-remortgage', 'interest-only-buy-to-let-mortgages-uk-data', 'bridging-loan-to-release-equity-quickly-uk', 'refinancing-an-hmo-onto-a-term-mortgage-after-conversion'],
+    },
+    {
         slug: 'building-and-conversion',
         name: 'Building or converting',
         purpose: 'Building or converting',
@@ -351,13 +422,15 @@ export const LOAN_TYPES = [
 
 export const loanTypeBySlug = (slug) => LOAN_TYPES.find((t) => t.slug === slug) || null;
 
-// Which of the six pages an article belongs with, so the guides link back to
+// Which of these pages an article belongs with, so the guides link back to
 // the page that arranges the loan. First match wins.
 const ARTICLE_PATTERNS = [
     ['auction', /auction/i],
     // Buying at a receiver's sale is a purchase, not a way to stop one.
     ['stop-repossession', /repossess|arrears|receiver(?!['’]?s['’]?[ -]sale)|\blpa\b/i],
     ['probate', /probate|inherit/i],
+    // Buying first and remortgaging later is a purchase.
+    ['refinance', /^(?!.*\bbuy(?:ing)?\b(?!-to-let| to let)).*(?:(?<!asset[ -])refinanc|remortgag|\bre-?bridg|releas\w* equity|equity release)/i],
     ['broken-chain', /chain|before (?:you )?sell|buy before|downsiz/i],
     ['building-and-conversion', /conver|develop|ground[- ]up|self[- ]build|planning/i],
     ['refurbishment', /refurb|renovat|unmortgage|uninhabitable/i],

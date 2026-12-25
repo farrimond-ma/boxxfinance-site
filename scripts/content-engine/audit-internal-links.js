@@ -52,7 +52,7 @@ const locationSlugSet = new Set(locationPages.map(l => l.slug));
 locationPages.forEach(l => VALID_PATHS.add(`/locations/${l.slug}`));
 // Add service page slugs
 serviceSlugs.forEach(s => VALID_PATHS.add(`/funding-solutions/${s}`));
-// The six loan pages
+// The loan pages
 const loanSrc = fs.readFileSync(path.join(ROOT, 'src/data/loanTypes.js'), 'utf8');
 for (const m of loanSrc.matchAll(/^\s+slug: '([^']+)'/gm)) VALID_PATHS.add(`/bridging-loans/${m[1]}`);
 
