@@ -134,7 +134,7 @@ jobs:
             ${{ github.event.inputs.topic_filter != ''
                 && github.event.inputs.topic_filter
                 || (github.event.schedule == '37 18 * * 2' || github.event.schedule == '37 7 * * 6')
-                && 'refinanc|remortgag'
+                && '^(?!.*(equipment|asset|arrears|repossess)).*(refinanc|remortgag)'
                 || 'repossess|arrears|receiver|eviction|mortgage payment|possession order|calling-up' }}
         run: node publish-blog.js
         working-directory: scripts/content-engine
