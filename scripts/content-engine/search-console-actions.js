@@ -24,7 +24,13 @@
  *   Writes a 'Needs Refresh' list to the sheet for manual review or
  *   future automated refresh workflow.
  *
- * Run: node search-console-actions.js [--dry-run]
+ * Actions 0, 1 and 2 are switched off in the Monday workflow (--flag-only) since
+ * 25 December 2026, at Mark's request. Action 1 matches a query to a page by one
+ * shared word, so it gave the general business finance guide the title "Bridging
+ * Loans Windsor"; actions 0 and 2 filled the queue with topics nobody chose,
+ * such as "Sme Loans Leaderboard". Fix the matching before turning them back on.
+ *
+ * Run: node search-console-actions.js [--dry-run] [--flag-only]
  */
 
 require('dotenv').config();
@@ -694,12 +700,14 @@ async function action3_flagForRefresh(sheets, posts, page2Data, isDryRun) {
 
 async function main() {
   const isDryRun = process.argv.includes('--dry-run');
+  const flagOnly = process.argv.includes('--flag-only');
 
   console.log('\n╔══════════════════════════════════════════════╗');
   console.log('║   Boxx Finance — Search Console Actions     ║');
   console.log('╚══════════════════════════════════════════════╝\n');
 
   if (isDryRun) console.log('⚠  DRY RUN — no changes will be written\n');
+  if (flagOnly) console.log('FLAG ONLY — no titles rewritten, no topics scheduled\n');
 
   const auth   = await getAuth();
   const sheets = google.sheets({ version: 'v4', auth });
@@ -714,7 +722,7 @@ async function main() {
   console.log(`  ${visibilityRows.length} AI visibility rows loaded`);
   const aiGaps = findAIVisibilityGaps(visibilityRows);
   console.log(`  ${aiGaps.length} gap prompt(s) where competitors beat Boxx`);
-  const aiGapsScheduled = await action0_scheduleAIVisibilityGaps(sheets, posts, aiGaps, isDryRun);
+  const aiGapsScheduled = flagOnly ? 0 : await action0_scheduleAIVisibilityGaps(sheets, posts, aiGaps, isDryRun);
 
   // Search Console actions
   console.log('\nReading Search Console data from sheet...');
@@ -726,10 +734,10 @@ async function main() {
   }
 
   // ACTION 1: Fix low CTR meta
-  const metaFixed = await action1_fixLowCTR(posts, lowCtr, isDryRun);
+  const metaFixed = flagOnly ? 0 : await action1_fixLowCTR(posts, lowCtr, isDryRun);
 
   // ACTION 2: Schedule content gaps as PM blogs
-  const gapsScheduled = await action2_scheduleContentGaps(sheets, posts, contentGaps, isDryRun);
+  const gapsScheduled = flagOnly ? 0 : await action2_scheduleContentGaps(sheets, posts, contentGaps, isDryRun);
 
   // ACTION 3: Flag page-2 for refresh
   const refreshFlagged = await action3_flagForRefresh(sheets, posts, page2, isDryRun);
