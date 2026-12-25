@@ -260,12 +260,15 @@ export const LOAN_TYPES = [
                 'A problem with one property can spread. Some mortgages let the lender act on every property you have with them when one falls behind, so check your paperwork early or send it to us.',
                 'Owning more than one also gives you more ways to fix it. We may be able to raise the money against a property that has plenty of equity, or use several together, and clear the one in trouble. Our guide to <a href="/insights/one-property-in-arrears-protecting-the-rest-of-the-portfolio">protecting the rest of your portfolio</a> goes through this.',
             ] },
-            { h: 'What happens when you ring', steps: [
-                ['First call', 'You tell us what’s happened, what’s owed and any deadline. We’ll tell you whether a loan looks possible.'],
-                ['Your papers', 'You send us the letters and property details, and we take them to lenders who will consider a case like yours.'],
-                ['Terms', 'We go through the cost, the amount you’d repay and the risks in plain English. You decide whether to go ahead.'],
-                ['Valuation and legal work', 'The lender values the property while the solicitors get the exact figure needed to repay your current lender.'],
-                ['Completion', 'The new lender’s money pays off the old one. Then we stay in touch about the sale or refinance.'],
+            { h: 'What happens, week by week', p: [
+                'On the first call you tell us what’s happened, what’s owed and any deadline, and we’ll tell you whether a loan looks possible. Once you’ve accepted a lender’s offer, it takes about four weeks as a guide.',
+            ], steps: [
+                ['Week 1', '<strong>The valuation is booked and your solicitor starts.</strong> The new lender has the property valued, and your solicitor begins work straight away.'],
+                ['Week 2', '<strong>Your solicitor speaks to your current lender.</strong> They ask for the eviction or sale to be put on hold while the new loan is arranged. The legal checks on the property get under way.'],
+                ['Week 3', '<strong>The legal work carries on.</strong> The two sides’ solicitors work through the remaining questions. Quick replies from you help most here.'],
+                ['Week 4', '<strong>The loan completes.</strong> Your current lender is repaid, and you can get on with selling or refinancing.'],
+            ], after: [
+                'Every case is different, and some take longer. Your current lender or the court decides whether an eviction is put on hold, so keep going to any hearings and tell us about new letters the day they arrive.',
             ] },
             { h: 'When it’s the wrong answer', p: [
                 'A bridging loan normally costs more than the mortgage it replaces. If there isn’t a clear way to repay it, it can leave you worse off, and we’ll tell you if that’s how it looks.',
