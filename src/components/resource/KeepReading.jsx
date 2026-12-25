@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import blogIndex from '../../data/blogIndex.json';
 import locationIndex from '../../data/locationIndex.json';
 import { countyForTown } from '../../data/townCounties';
-import { LOAN_TYPES, loanTypeForText } from '../../data/loanTypes';
+import { LOAN_TYPES, loanTypeForPost } from '../../data/loanTypes';
 import { isLinked } from '../../lib/focus';
 import { heroForPost, mobileHero } from './heroPool';
 
@@ -52,7 +52,7 @@ const KeepReading = ({ post, locationSlug, guides, currentType }) => {
     const extra = guides ? chosen.filter((p) => p && !cards.includes(p)) : [];
     if (post) {
         // More on the same loan type first, then the newest in the same section.
-        const type = loanTypeForText(`${post.title} ${post.slug}`);
+        const type = loanTypeForPost(post);
         const more = [
             ...(type ? type.guides.map((s) => bySlug.get(s)) : []),
             ...newest.filter((p) => p.service === post.service),

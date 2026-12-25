@@ -6,7 +6,8 @@
 // split, or the pages start competing with our own articles in search.
 //
 // No quoted rates, deals or timescales beyond what the bridging loans page
-// already states. scripts/generate-sitemap.js and generate-llms-txt.js import
+// already states. A section's `deals` are titles from data/deals.js, which holds
+// real loans only. scripts/generate-sitemap.js and generate-llms-txt.js import
 // this file, so it must stay plain JavaScript with no imports or JSX.
 
 export const LOAN_TYPES = [
@@ -229,9 +230,42 @@ export const LOAN_TYPES = [
                 '<strong>A receiver has been appointed.</strong> This happens with buy-to-let and commercial property, and can happen without a court hearing. The full balance normally has to be repaid to end it.',
                 '<strong>A sale is already under way.</strong> It gets very hard once contracts have been exchanged. Ring us now if you’re close to that point.',
             ] },
+            { h: 'People we’ve helped', p: ['These are two recent loans we arranged for people whose lender had already taken action.'], deals: [
+                'Two properties in receivership, London',
+                'Facing repossession, Manchester',
+            ], after: ['The time each one takes depends on the property, the legal work and how quickly the paperwork arrives, so please don’t read these as a promise. They do show why it’s worth ringing before the last few weeks.'] },
+            { h: 'How long have you got?', p: [
+                'For a home in England or Wales, the lender has to go to court before it can repossess. These are the usual stages. Scotland and Northern Ireland have their own rules.',
+            ], steps: [
+                ['Letters', 'The lender has to tell you what you owe and consider any reasonable offer you make. This is the best time to ring us, and to ask them for an arrangement.'],
+                ['Court claim', 'You’re sent a defence form and a hearing date. Fill in the form and go to the hearing. If you don’t attend, the judge is likely to side with the lender.'],
+                ['Court order', 'An outright order usually takes effect 28 days after the hearing. A suspended order lets you stay as long as you make the payments it sets out.'],
+                ['Eviction date', 'You can ask the judge to delay the eviction, but they don’t have to agree. A new loan at this stage is a race against the date, and it isn’t always possible.'],
+            ], after: [
+                '<a href="https://www.gov.uk/repossession" target="_blank" rel="noopener noreferrer">GOV.UK</a> explains each stage, and free legal advice may be available on the day of the hearing.',
+                'Buy-to-let and commercial property can move faster. If the mortgage terms allow it, the lender can appoint a receiver to collect the rent or sell, often without going to court. Our guide to <a href="/insights/stopping-an-lpa-receiver-sale-on-a-buy-to-let">stopping a receiver’s sale</a> covers what happens next.',
+            ] },
             { h: 'What the loan does', p: [
                 'It repays the lender that’s taking action, along with the arrears and their costs. You then have a set period, usually several months, to sell the property at a proper price or refinance it.',
                 'It works when there’s enough equity in the property, or in another one you own, and a realistic way to repay at the end. Missed payments don’t rule you out, because the lender is mainly looking at the property and your plan.',
+                'The interest can often be added to the loan instead of being paid each month, which helps if money is already tight. It does mean you owe more at the end, so we’ll show you the full amount to repay before you decide.',
+            ] },
+            { h: 'How you’d pay it back', p: ['This is the first thing a lender will ask, and it’s the part we’ll spend most time on with you.'], ul: [
+                '<strong>Sell the property.</strong> You choose the agent and the asking price, and don’t have to take whatever a forced sale brings.',
+                '<strong>Move to a normal mortgage.</strong> This can work once the arrears are cleared, but recent missed payments narrow the choice. We’ll check it looks realistic before you take the loan.',
+                '<strong>Sell something else.</strong> Another property, land or a business sale can repay the loan and leave you with the one you want to keep.',
+                '<strong>Use money that’s on its way.</strong> An inheritance or a sale that’s already agreed may count if there’s paperwork to prove it.',
+            ] },
+            { h: 'If you’re a landlord with other properties', p: [
+                'A problem with one property can spread. Some mortgages let the lender act on every property you have with them when one falls behind, so check your paperwork early or send it to us.',
+                'Owning more than one also gives you more ways to fix it. We may be able to raise the money against a property that has plenty of equity, or use several together, and clear the one in trouble. Our guide to <a href="/insights/one-property-in-arrears-protecting-the-rest-of-the-portfolio">protecting the rest of your portfolio</a> goes through this.',
+            ] },
+            { h: 'What happens when you ring', steps: [
+                ['First call', 'You tell us what’s happened, what’s owed and any deadline. We’ll tell you whether a loan looks possible.'],
+                ['Your papers', 'You send us the letters and property details, and we take them to lenders who will consider a case like yours.'],
+                ['Terms', 'We go through the cost, the amount you’d repay and the risks in plain English. You decide whether to go ahead.'],
+                ['Valuation and legal work', 'The lender values the property while the solicitors get the exact figure needed to repay your current lender.'],
+                ['Completion', 'The new lender’s money pays off the old one. Then we stay in touch about the sale or refinance.'],
             ] },
             { h: 'When it’s the wrong answer', p: [
                 'A bridging loan normally costs more than the mortgage it replaces. If there isn’t a clear way to repay it, it can leave you worse off, and we’ll tell you if that’s how it looks.',
@@ -253,6 +287,8 @@ export const LOAN_TYPES = [
             ['Can a bridging loan stop a repossession after a court order?', 'Sometimes, if there’s enough equity and enough time to complete before the eviction or sale. The loan has to repay what’s owed in full or satisfy the lender. Send us the order straight away and get legal advice alongside.'],
             ['Can I get one with mortgage arrears and bad credit?', 'Often, yes. Lenders on our panel will look at arrears, defaults and county court judgments. What matters most is the equity in the property and how the loan will be repaid.'],
             ['Can it remove an LPA receiver from my buy-to-let?', 'If the loan repays the lender that appointed the receiver in full, along with their costs, the appointment normally comes to an end. Speed matters, because the receiver can sell the property in the meantime.'],
+            ['How quickly can a bridging loan to stop a repossession be arranged?', 'Two recent loans we arranged took 32 days for a landlord with a receiver appointed and 37 days for a homeowner facing repossession. Some take less time and some take more, depending on the valuation, the legal work and how quickly the papers arrive.'],
+            ['Should I still talk to my current lender?', 'Yes. Keep talking to them, keep paying what you can and tell them you’re arranging finance. They don’t have to wait, but evidence of a real plan can help. Always go to any court hearing, even if a loan is being arranged.'],
             ['Will you tell me if it won’t work?', 'Yes. If there isn’t enough equity or a realistic way to repay, we’ll say so on the first call so that you can spend the time you have on something else.'],
         ],
         guides: ['stopping-an-lpa-receiver-sale-on-a-buy-to-let', 'buy-to-let-mortgage-arrears-what-happens-and-how-far-it-goes', 'one-property-in-arrears-protecting-the-rest-of-the-portfolio', 'repossession-risk-by-region'],
@@ -316,7 +352,8 @@ export const loanTypeBySlug = (slug) => LOAN_TYPES.find((t) => t.slug === slug) 
 // the page that arranges the loan. First match wins.
 const ARTICLE_PATTERNS = [
     ['auction', /auction/i],
-    ['stop-repossession', /repossess|arrears|receiver|\blpa\b/i],
+    // Buying at a receiver's sale is a purchase, not a way to stop one.
+    ['stop-repossession', /repossess|arrears|receiver(?!['’]?s['’]?[ -]sale)|\blpa\b/i],
     ['probate', /probate|inherit/i],
     ['broken-chain', /chain|before (?:you )?sell|buy before|downsiz/i],
     ['building-and-conversion', /conver|develop|ground[- ]up|self[- ]build|planning/i],
@@ -327,3 +364,7 @@ export const loanTypeForText = (text) => {
     const hit = ARTICLE_PATTERNS.find(([, re]) => re.test(text || ''));
     return hit ? loanTypeBySlug(hit[0]) : null;
 };
+
+// Newer articles record their page when published; older ones are matched on
+// their title.
+export const loanTypeForPost = (post) => loanTypeBySlug(post.loanType) || loanTypeForText(`${post.title} ${post.slug}`);

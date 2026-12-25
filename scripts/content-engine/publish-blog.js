@@ -14,6 +14,7 @@ const { parseModelJson, logJsonFailure } = require('./lib/parse-model-json');
 // usable, British-looking photo."
 const { fetchPexelsImage } = require('./lib/news-images');
 const { serviceImageQueries } = require('./lib/service-image-queries');
+const { loanPageFor, linksTo, ensureLoanPageLink } = require('./lib/loan-page');
 
 // Schema for the generated article, passed as a structured output so the model
 // CANNOT return unparseable JSON. Without it, the model occasionally emits an
@@ -566,14 +567,18 @@ CALL TO ACTION: one short closing paragraph (before the FAQ) linking to CHAT_URL
 Do NOT include a "What lenders look for" section, a worked loan example, or a "Typical scenarios" section with loan figures.`;
 
 // ─── Generate article with OpenAI ────────────────────────────────────────────
-async function generateArticle(row, locationLinks, relatedBlogs) {
+async function generateArticle(row, locationLinks, relatedBlogs, loanPage) {
   console.log(`Generating article for: ${row.keyword || row.title}`);
   const isTriggerEvent = row.contentFramework === 'trigger-event';
   const isGuide = isLandlordGuide(row);
   if (isGuide) console.log('  Landlord guide format active');
   if (isTriggerEvent) console.log(`  Trigger-event framework active${row.notes ? ` (${row.notes})` : ''}`);
 
-  const serviceUrl = row.internalLinkService
+  // An article on one of the six loan subjects links to that page, not the
+  // general bridging page the sheet names for every row.
+  const serviceUrl = loanPage
+    ? loanPage.url
+    : row.internalLinkService
     ? `https://boxxfinance.co.uk${row.internalLinkService}`
     : `https://boxxfinance.co.uk/funding-solutions/${toPublicServiceSlug(row.service)}`;
 
@@ -665,7 +670,7 @@ ${isGuide ? `LINKS FOR THIS GUIDE: the finance page link(s) and the closing CTA 
 
 INTERNAL LINKS — anchor text rules are MANDATORY. Follow 2026 SEO/AEO best practices: descriptive 2-5 word anchors, never generic single words. Never use "here", "this page", "click here", "read more", "learn more", "find out more", "our services", "our page", "speak to a specialist", or "get in touch".
 - Service page (${serviceUrl}): include at least 3 contextual links. Use keyword-rich 2-5 word anchor text that names the product and its benefit or audience, e.g. "${row.keyword} for UK businesses", "${row.keyword} options", "UK ${row.keyword} solutions", "${row.keyword} rates UK" — vary the phrasing across the 3+ links so they are not identical
-- Do NOT link to https://boxxfinance.co.uk/funding-solutions or to pages about other kinds of funding (business loans, invoice finance, asset finance, commercial mortgages, secured loans, buy-to-let refinance and so on), and do not say Boxx Finance arranges them
+${loanPage ? `- That service page is Boxx Finance's page about ${loanPage.title.replace(/^B/, 'b')}. Write each anchor to match that subject.\n` : ''}- Do NOT link to https://boxxfinance.co.uk/funding-solutions or to pages about other kinds of funding (business loans, invoice finance, asset finance, commercial mortgages, secured loans, buy-to-let refinance and so on), and do not say Boxx Finance arranges them
 - UK SME Funding Index https://boxxfinance.co.uk/uk-sme-funding-index: link this ONLY IF the article genuinely discusses interest rates, the cost of borrowing, Bank of England rates, or UK lending-market conditions. It is a live index of Bank of England SME lending data, so it is relevant to rate/market articles and irrelevant to most others — do NOT force it in. When it fits, use descriptive anchor text such as "UK SME lending rates" or "current SME funding costs" (2-5 words). If the topic is unrelated, omit it entirely.
 - Related blog posts: embed naturally in a sentence using keyword-rich anchor text describing what the post covers, NOT the raw post title and NOT generic phrases. E.g. for a post about bridging loan rates write "current UK bridging loan rates" — NEVER "Read Article", "this article", or just the page URL
 - Location links: use the exact anchor text provided in the location links list below — do not alter it — only link to the URLs explicitly provided, never invent location URLs
@@ -785,14 +790,14 @@ ${row.service === 'Bridging Finance' ? `BRIDGING LOANS TERMINOLOGY (mandatory fo
     }
   }
 
-  let linkIssues = auditContentHtml(article.contentHtml, row.keyword, { guide: isGuide });
+  let linkIssues = auditContentHtml(article.contentHtml, row.keyword, { guide: isGuide, loanPage });
   for (let attempt = 1; attempt <= 2 && linkIssues.length > 0; attempt++) {
     console.log(`  Link audit: ${linkIssues.length} issue(s) found — fix pass ${attempt}...`);
     linkIssues.forEach(i => console.log(`    ⚠ ${i}`));
     article.contentHtml = await fixContentIssues(article.contentHtml, linkIssues, {
       serviceUrl, chatUrl, keyword: row.keyword, locationLinksText, relatedBlogsText,
     });
-    linkIssues = auditContentHtml(article.contentHtml, row.keyword, { guide: isGuide });
+    linkIssues = auditContentHtml(article.contentHtml, row.keyword, { guide: isGuide, loanPage });
     console.log(`  After fix pass ${attempt}: ${linkIssues.length} issue(s) remaining`);
   }
   if (linkIssues.length > 0) {
@@ -857,7 +862,7 @@ async function fixMetaField(text, fieldName, issues, keyword) {
 }
 
 // ─── Inline content audit — same rules as seo-audit.js ──────────────────────
-function auditContentHtml(html, keyword, { guide = false } = {}) {
+function auditContentHtml(html, keyword, { guide = false, loanPage = null } = {}) {
   const issues = [];
 
   // Keyword-stuffed anchors. The CTA templates used to interpolate the target
@@ -914,7 +919,10 @@ function auditContentHtml(html, keyword, { guide = false } = {}) {
   if (hrefs.length < minTotal)
     issues.push(`Only ${hrefs.length} link(s) in the article — needs at least ${minTotal} (3+ service page, related blog and location links, plus mid-article and closing CTAs)`);
 
-  const serviceLinks = hrefs.filter(h => /\/funding-solutions\/[a-z-]+/i.test(h)).length;
+  if (loanPage && !linksTo(html, loanPage))
+    issues.push(`No link to ${loanPage.url} — link to it from the opening paragraph with a natural 2-5 word anchor about ${loanPage.title.replace(/^B/, 'b')}`);
+
+  const serviceLinks = hrefs.filter(h => /\/(?:funding-solutions|bridging-loans)\/[a-z-]+/i.test(h)).length;
   if (serviceLinks < MIN_SERVICE_LINKS)
     issues.push(`Only ${serviceLinks} service-page link(s) — needs at least ${MIN_SERVICE_LINKS}, each with distinct keyword-rich anchor text`);
 
@@ -1361,7 +1369,10 @@ async function main() {
   // here the chosen row is known not to exist yet.
   const slug = row.slug;
 
-  const article = await generateArticle(row, locationLinks, relatedBlogs);
+  const loanPage = await loanPageFor(row);
+  console.log(loanPage ? `Links to loan page: ${loanPage.url}` : '  No matching loan page: linking the general service page');
+
+  const article = await generateArticle(row, locationLinks, relatedBlogs, loanPage);
   console.log(`Article generated: ${article.title}`);
 
   // ── Humanize: strip AI writing patterns via Claude ────────────────────────
@@ -1433,7 +1444,7 @@ async function main() {
   // other creators' brands with no SEO credit (no VideoObject schema). Holding
   // for a small set of Boxx-owned bridging loan videos to reuse across posts
   // instead of a per-post third-party search.
-  const contentHtml = article.contentHtml;
+  const contentHtml = ensureLoanPageLink(article.contentHtml, loanPage);
   let videoId = null;
 
   // ── Hero image ────────────────────────────────────────────────────────────
@@ -1507,6 +1518,7 @@ async function main() {
     author: row.author || 'Mark Higgins',
     authorEmail: authorEmails[row.author] || 'mark@boxxfinance.co.uk',
     service: row.service || '',
+    ...(loanPage && { loanType: loanPage.slug }),
     heroImage: heroImagePath || getPillarImage(row.service),
     // Cache-busting query string appended by heroPool.js's heroForPost() —
     // images are served with a 7-day max-age, so re-sourcing this post's

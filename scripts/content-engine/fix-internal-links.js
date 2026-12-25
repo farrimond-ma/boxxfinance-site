@@ -297,7 +297,7 @@ async function main() {
     }
 
     function hasServiceLink(post) {
-        return /<a\s[^>]*href=['"](?:https?:\/\/boxxfinance\.co\.uk)?\/funding-solutions(?:\/[^'"]+)?['"]/i.test(post.content || '');
+        return /<a\s[^>]*href=['"](?:https?:\/\/boxxfinance\.co\.uk)?\/(?:funding-solutions(?:\/[^'"]+)?|bridging-loans\/[^'"]+)['"]/i.test(post.content || '');
     }
 
     let fixCount = 0;

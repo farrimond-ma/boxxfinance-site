@@ -7,7 +7,7 @@ import KeepReading from './KeepReading';
 import { TocFold, TocSide } from './TableOfContents';
 import { layOutArticle, minutesToRead } from './articleHtml';
 import { faqsFromSchema } from '../../lib/faqSchema';
-import { loanTypeForText } from '../../data/loanTypes';
+import { loanTypeForPost } from '../../data/loanTypes';
 import './ResourcePage.css';
 
 // News carries a full date (it is about a day's events). Guides show month and
@@ -47,7 +47,7 @@ const ResourcePage = ({
     const toc = useMemo(
         () => (faqs.length ? [...headings, { id: 'section-faqs', text: 'Common questions' }] : headings), [headings, faqs]
     );
-    const type = post ? loanTypeForText(`${post.title} ${post.slug}`) : null;
+    const type = post ? loanTypeForPost(post) : null;
     const date = updatedDate || publishedDate;
 
     return (

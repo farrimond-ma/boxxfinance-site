@@ -9,6 +9,7 @@ import KeepReading from '../components/resource/KeepReading';
 import QuoteSection from '../components/QuoteSection';
 import { faqSchemaFrom } from '../lib/faqSchema';
 import { loanTypeBySlug } from '../data/loanTypes';
+import { DEALS } from '../data/deals';
 import NotFound from './NotFound';
 import '../components/resource/ResourcePage.css';
 
@@ -66,6 +67,13 @@ const LoanTypePage = () => {
                                 <h2 id={headingId(s.h)}>{s.h}</h2>
                                 {(s.p || []).map((t) => <Text key={t} html={t} />)}
                                 {s.ul && <ul>{s.ul.map((t) => <Text key={t} as="li" html={t} />)}</ul>}
+                                {s.deals && (
+                                    <div className="run run--deals">
+                                        {DEALS.filter(([, title]) => s.deals.includes(title)).map(([amount, title, text, days]) => (
+                                            <div key={title}><b>{amount}</b><div><strong>{title}</strong><p>{text} Completed in {days}.</p></div></div>
+                                        ))}
+                                    </div>
+                                )}
                                 {s.steps && (
                                     <div className="run">
                                         {s.steps.map(([when, what]) => <div key={when}><b>{when}</b><Text as="span" html={what} /></div>)}
