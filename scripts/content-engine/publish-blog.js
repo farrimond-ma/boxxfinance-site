@@ -15,6 +15,7 @@ const { parseModelJson, logJsonFailure } = require('./lib/parse-model-json');
 const { fetchPexelsImage } = require('./lib/news-images');
 const { serviceImageQueries } = require('./lib/service-image-queries');
 const { loanPageFor, linksTo, ensureLoanPageLink } = require('./lib/loan-page');
+const { stripNotes, openingProblem, keepOpening } = require('./lib/article-opening');
 
 // Schema for the generated article, passed as a structured output so the model
 // CANNOT return unparseable JSON. Without it, the model occasionally emits an
@@ -707,6 +708,8 @@ ${row.service === 'Bridging Finance' ? `BRIDGING LOANS TERMINOLOGY (mandatory fo
     throw err;
   }
 
+  article.contentHtml = stripNotes(article.contentHtml);
+
   // GPT-4o reliably under-delivers on the word-count minimum in a single shot
   // (early posts came back well short), so verify and expand.
   let words = wordCount(article.contentHtml);
@@ -995,7 +998,7 @@ ${html}`,
 
   let fixed = (response.choices[0].message.content || '').trim()
     .replace(/^```(?:html)?\s*/i, '').replace(/```\s*$/i, '').trim();
-  return (fixed && fixed.includes('<')) ? fixed : html;
+  return (fixed && fixed.includes('<')) ? keepOpening(fixed, html, 'Link fix') : html;
 }
 
 // ─── Expand an article that came back under the word-count minimum ───────────
@@ -1037,6 +1040,7 @@ ${html}`,
     console.warn('  Expansion returned non-HTML — keeping current version');
     return html;
   }
+  expanded = keepOpening(expanded, html, 'Expansion');
   if (wordCount(expanded) <= currentWords) {
     console.warn('  Expansion did not grow the article — keeping current version');
     return html;
@@ -1268,6 +1272,8 @@ ${html}`;
       return html;
     }
 
+    humanizedHtml = keepOpening(humanizedHtml, html, 'Humanizer');
+
     // The humanizer trims filler, but with no floor it was compressing
     // articles by ~150 words on average. Allow light trimming only.
     const humanizedWords = wordCount(humanizedHtml);
@@ -1445,6 +1451,10 @@ async function main() {
   // for a small set of Boxx-owned bridging loan videos to reuse across posts
   // instead of a per-post third-party search.
   const contentHtml = ensureLoanPageLink(article.contentHtml, loanPage);
+  // Last check before anything is saved. Failing here publishes nothing, leaves
+  // the topic in the queue and raises the usual alert.
+  const badOpening = openingProblem(contentHtml);
+  if (badOpening) throw new Error(`Not published: the article ${badOpening}`);
   let videoId = null;
 
   // ── Hero image ────────────────────────────────────────────────────────────
