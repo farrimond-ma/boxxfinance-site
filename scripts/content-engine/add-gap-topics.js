@@ -94,11 +94,23 @@ function buildRow(id, date, slot, topic, author) {
     '', '', '',
     'yes', 'yes', author,
     '', '',
-    'Competitor content gap — see docs/competitor-content-gaps.md',
+    topic.note || 'Competitor content gap — see docs/competitor-content-gaps.md',
   ];
 }
 
+async function listQueue(pattern) {
+  const sheets = await getSheets();
+  const res = await sheets.spreadsheets.values.get({ spreadsheetId: SPREADSHEET_ID, range: `${CE_TAB}!A2:AC` });
+  const waiting = (res.data.values || []).map((r, i) => ({ r, n: i + 2 }))
+    .filter(({ r }) => r[1] === 'blog' && r[2] === 'scheduled' && r[5] === SERVICE && pattern.test(r[7] || ''));
+  console.log(`${waiting.length} waiting "${SERVICE}" row(s) match ${pattern}`);
+  for (const { r, n } of waiting) console.log(`  row ${n} | ${r[3]} ${r[4]} | ${r[7]} | ${r[9]}`);
+}
+
 async function main() {
+  // LIST_QUEUE: print what is waiting under a keyword pattern, write nothing.
+  if (process.env.LIST_QUEUE) return listQueue(new RegExp(process.env.LIST_QUEUE, 'i'));
+
   const isDryRun = process.argv.includes('--dry-run');
   const slotArg  = process.argv.indexOf('--slot');
   const slot     = slotArg !== -1 && process.argv[slotArg + 1] ? process.argv[slotArg + 1].toUpperCase() : 'PM';
@@ -140,7 +152,7 @@ async function main() {
     d.setDate(d.getDate() + dayOffset++);
     const date = d.toISOString().split('T')[0];
 
-    newRows.push(buildRow(id, date, slot, topic, authors[newRows.length % authors.length]));
+    newRows.push(buildRow(id, date, slot, topic, topic.author || authors[newRows.length % authors.length]));
     console.log(`  queue ${date} [${slot}] ${slug}`);
     existingSlugs.add(slug);
     id++;

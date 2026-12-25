@@ -13,13 +13,9 @@ name: Publish Personal Finance News
 # Discover report, then decide whether to scale up.
 
 on:
-  schedule:
-    # 2026-09-16: was 3x/day (~21 news pieces a week) against 3 articles a
-    # week, so news outnumbered the commercial content 7:1 — the opposite of
-    # what cutting the article cadence was meant to achieve, and news carries
-    # the least buying intent. Now 3x/week, matching the article rota, on days
-    # that have no article (articles: Mon + Thu bridging, Tue focus services).
-    - cron: '15 7 * * 3,5,0'   # Wed/Fri/Sun ~8:15am BST
+  # 2026-12-25: news stories stopped at Mark's request, so the site publishes
+  # bridging loan articles only. Manual runs still work. The old schedule was
+  # '15 7 * * 3,5,0' (Wed, Fri and Sun mornings).
   workflow_dispatch:
     inputs:
       mode:

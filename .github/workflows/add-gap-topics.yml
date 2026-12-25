@@ -27,6 +27,10 @@ on:
         description: 'First publish date, YYYY-MM-DD (blank = tomorrow)'
         required: false
         default: ''
+      list_queue:
+        description: 'Only list waiting rows whose keyword matches this regex (writes nothing)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -54,6 +58,7 @@ jobs:
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
           GH_TOKEN:           ${{ secrets.GH_PAT }}
           GITHUB_OWNER:       farrimond-ma
+          LIST_QUEUE:         ${{ github.event.inputs.list_queue }}
           GITHUB_REPO:        boxxfinance-site
         run: |
           node add-gap-topics.js \

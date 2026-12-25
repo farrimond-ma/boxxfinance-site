@@ -39,18 +39,15 @@ on:
     # volume — 67 of 176 bridging posts already overlap. Effort moves to
     # consolidating those and to links. Both streams kept: bridging Mon + Thu,
     # focus services Tue.
-    - cron: '37 6 * * 1'   # Mon 07:37 UK (BST) — bridging
-    - cron: '37 6 * * 4'   # Thu 07:37 UK (BST) — bridging
-    - cron: '37 18 * * 2'  # Tue 19:37 UK (BST) — secured loans / bad credit / BTL refinance
-    # 2026-09-19: Saturday landlord guides (practical letting/management topics,
-    # published in their own shorter format, see LANDLORD_GUIDE_* in
-    # publish-blog.js). Purpose: bring landlords to the site for Meta
-    # retargeting without taking a bridging slot.
-    - cron: '37 7 * * 6'   # Sat 08:37 UK — repossession campaign (was landlord guides)
-    # 2026-11-26: fifth evergreen slot for the six-week repossession campaign
-    # (5 articles a week, alternating landlord and homeowner weeks). Evening so
-    # it does not collide with Friday's 08:15 news run.
-    - cron: '37 18 * * 5'  # Fri 18:37 UK — repossession campaign
+    #
+    # 2026-12-25, Mark's call: four articles a week, all about bridging loans.
+    # Two on repossession (Mon, Thu) and two on refinancing (Tue, Sat) for a
+    # month, then the other loan pages. The Friday slot is gone. The Tue and Sat
+    # times are repeated in TOPIC_FILTER below: change both together.
+    - cron: '37 6 * * 1'   # Mon: repossession
+    - cron: '37 18 * * 2'  # Tue evening: refinancing
+    - cron: '37 6 * * 4'   # Thu: repossession
+    - cron: '37 7 * * 6'   # Sat: refinancing
   workflow_dispatch: # Allows manual trigger from GitHub Actions tab
     inputs:
       service_filter:
@@ -58,7 +55,7 @@ on:
         required: false
         default: ''
       topic_filter:
-        description: 'Override TOPIC_FILTER regex (blank = repossession campaign)'
+        description: 'Override TOPIC_FILTER regex (blank = repossession)'
         required: false
         default: ''
 
@@ -121,27 +118,23 @@ jobs:
           # existing articles stay live and indexed, the queue just stops feeding
           # them. Tuesday now drains the development finance queue and falls back
           # to bridging when that queue is empty, so the slot is never wasted.
-          # 2026-11-26 to roughly 2026-01-10: every evergreen slot publishes Bridging
-          # Finance, which is where the 30 queued repossession topics live. That
-          # deliberately pauses the Tuesday development-finance queue and the Saturday
-          # landlord guides for six weeks. TO REVERT: put Tuesday back to
-          # 'Development Finance,Bridging Finance' and Saturday back to 'Landlord
-          # Guides', and drop the Friday cron above. A reminder is scheduled.
+          # 2026-12-25: every article is about bridging loans from now on (Mark).
+          # Do not put Development Finance or Landlord Guides back.
           SERVICE_FILTER: >-
             ${{ github.event.inputs.service_filter != ''
                 && github.event.inputs.service_filter
                 || 'Bridging Finance' }}
-          # Restricting to Bridging Finance was not enough on its own. The queue
-          # is taken in sheet order, so the 25 repossession rows (eligible since
-          # 30 Nov 2026) sat behind roughly 250 older bridging rows and never
-          # published. TOPIC_FILTER pins the publisher to the campaign keywords
-          # until it is cleared.
-          # TO REVERT when the campaign ends: delete this TOPIC_FILTER block,
-          # put Tuesday back to 'Development Finance,Bridging Finance' and
-          # Saturday back to 'Landlord Guides', and drop the Friday cron above.
+          # The queue is taken in sheet order, with hundreds of older bridging
+          # rows ahead of the newer ones, so TOPIC_FILTER (matched against the
+          # keyword column) decides what each day writes about.
+          # Tue and Sat: refinancing. Mon, Thu and manual runs: repossession.
+          # Runs like this until about 25 January 2027, then Mark picks the next
+          # topics from the loan pages in src/data/loanTypes.js. A reminder is set.
           TOPIC_FILTER: >-
             ${{ github.event.inputs.topic_filter != ''
                 && github.event.inputs.topic_filter
+                || (github.event.schedule == '37 18 * * 2' || github.event.schedule == '37 7 * * 6')
+                && 'refinanc|remortgag'
                 || 'repossess|arrears|receiver|eviction|mortgage payment|possession order|calling-up' }}
         run: node publish-blog.js
         working-directory: scripts/content-engine
