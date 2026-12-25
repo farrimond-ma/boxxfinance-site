@@ -99,7 +99,7 @@ const Home = () => {
                     <h1>Bridging loans for landlords and homeowners</h1>
                     <p>Tell us about the property and when you need the money. We’ll search our panel of 50+ lenders for a loan that fits.</p>
                     <div className="act">
-                        <a className="b w" href="#quote">Get my free quote</a>
+                        <a className="b" href="#quote">Get my free quote</a>
                         <a className="b o" href="#calculator">Work out the cost</a>
                     </div>
                 </div>
