@@ -58,10 +58,10 @@ const About = () => {
 
                 <div className="director-cards">
                     <div className="director-card">
-                        <img src="/images/mark-higgins.webp" alt="Mark Higgins, Managing Partner at Boxx Finance" className="director-avatar-photo" loading="lazy" />
+                        <img src="/images/mark-higgins.webp" alt="Mark Higgins, Managing Director at Boxx Finance" className="director-avatar-photo" loading="lazy" />
                         <div className="director-info">
                             <h4>Mark Higgins</h4>
-                            <p className="director-title">Managing Partner, Commercial Finance</p>
+                            <p className="director-title">Managing Director</p>
                             <p className="director-bio">With extensive experience across commercial mortgages, development finance and structured lending, Mark leads client relationships and complex case structuring. He has helped hundreds of UK businesses secure the right funding at the right terms.</p>
                             <div className="director-social-links">
                                 <div className="contact-link-row">

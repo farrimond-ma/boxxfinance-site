@@ -9,7 +9,7 @@ import { pickHero } from '../components/resource/heroPool';
 
 const AUTHOR = {
     name: 'Mark Higgins',
-    title: 'Managing Partner, Commercial Finance',
+    title: 'Managing Director',
     image: '/images/mark-higgins-400.webp',
     bio: 'Mark leads client relationships and complex case structuring across bridging loans and development finance, helping UK businesses secure the right funding at the right terms.',
     email: 'mark@boxxfinance.co.uk',

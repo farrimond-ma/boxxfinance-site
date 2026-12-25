@@ -1,7 +1,7 @@
 // The people shown on the homepage and About page. `home` marks who is on the homepage.
 export const TEAM = [
     {
-        name: 'Mark Higgins', title: 'Managing Partner, Commercial Finance', image: '/images/mark-higgins-400.webp', home: true,
+        name: 'Mark Higgins', title: 'Managing Director', image: '/images/mark-higgins-400.webp', home: true,
         email: 'mark@boxxfinance.co.uk', linkedIn: 'https://www.linkedin.com/in/mark-higgins-05ab363b2/',
         bio: 'Mark leads our client relationships and the more complex bridging and development cases.',
     },
