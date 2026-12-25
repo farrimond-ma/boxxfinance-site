@@ -9,7 +9,7 @@ const AdStopRepossession = () => (
     <ApplicationForm
         heroTitle="Worried about repossession?"
         heroSubtitle="Complete your details below and we will help you to prevent it"
-        seoTitle="Stop Repossession with a Bridging Loan | Boxx Finance"
+        seoTitle="Stop Repossession with a Bridging Loan"
         seoDescription="Facing repossession or receivership? A bridging loan can pay off your existing mortgage and give you time to get back on track. Complete your details and we'll help."
         fundingTypeLabel="Stop Repossession (Bridging)"
         enableTokenLookup={false}

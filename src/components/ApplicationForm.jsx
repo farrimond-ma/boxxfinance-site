@@ -44,7 +44,7 @@ const SECURITY_USE_OPTIONS = ['Main residence', 'Investment'];
 // Shared "repossession fact find" form — same short field set (name, DOB, the security property,
 // its value, what it's used for, what's owed against it, repossession/receivership threat, reason
 // for funds, and credit history) whether reached via a client's personal chase link
-// (ProgressApplication, enableTokenLookup) or a cold ad landing page with no prior contact
+// (YourEnquiry, enableTokenLookup) or a cold ad landing page with no prior contact
 // (enableTokenLookup=false, always submits as a brand new lead). "Amount owed" is what stands in
 // for a loan-amount figure on this form. Hero copy and SEO are passed in per page so each landing
 // page can have its own headline while sharing one submission path, kept in sync in one place.

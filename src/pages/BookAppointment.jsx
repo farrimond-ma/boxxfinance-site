@@ -13,7 +13,7 @@ const DAY_LABEL = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'num
 
 // Public self-service booking — "Book an appointment with an advisor". Opened plain (no login, no
 // lookup), a booking always creates a fresh case. Opened via a chase email's ?t=... link — same
-// token progress-your-application uses — it pre-fills the client's name/email and the booking
+// token /your-enquiry uses — it pre-fills the client's name/email and the booking
 // updates their existing case instead, via book_appointment.php resolving the token server-side.
 const BookAppointment = () => {
     const [slotsStatus, setSlotsStatus] = useState('loading'); // loading | ready | error

@@ -25,7 +25,7 @@ import './resource/ResourcePage.css';
  * intake.php INSERTs a new application on every call (no dedupe) — posting at both
  * step 1 and step 3 would create two applications for one person.
  *
- * Deliberately NOT the fact find at /progress-your-application. That page mirrors
+ * Deliberately NOT the fact find at /your-enquiry. That page mirrors
  * the CRM's Fact Find tab and is used for repossession cases and chase links;
  * Mark's instruction was to leave it alone. This form maps onto intake.php's own
  * columns instead, so neither the CRM nor the Fact Find needs changing.

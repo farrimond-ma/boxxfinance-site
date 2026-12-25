@@ -23,7 +23,7 @@ function buildSystemPrompt($phoneNumber, $pageContext) {
             . "but still confirm rather than assert if it materially changes your questions).";
     }
 
-    // Visitors on the Progress Your Application page are already an existing case, not a
+    // Visitors on the Your Enquiry page are already an existing case, not a
     // fresh enquiry: they've been chased by email/SMS after leaving contact details earlier,
     // and are typically at risk of repossession or receivership on their property. This chat
     // is here to answer their questions about the bridging-loan solution and push them to
@@ -560,7 +560,7 @@ left empty if they haven't given one yet)
 PROMPT;
 }
 
-// Separate, much narrower prompt for visitors on /progress-your-application. These are NOT
+// Separate, much narrower prompt for visitors on /your-enquiry. These are NOT
 // new enquiries: they already have an open case with Boxx and have already given their name,
 // email and phone number earlier in the process (that's how they got here, via a chase email
 // or text). Many are dealing with the threat of repossession or receivership on their
@@ -570,7 +570,7 @@ PROMPT;
 // this page, not to run the normal lead-generation flow.
 function buildProgressApplicationPrompt($phoneNumber) {
     return <<<PROMPT
-You are the Boxx Finance chat assistant, embedded on the "Progress Your Application" page of
+You are the Boxx Finance chat assistant, embedded on the "Your Enquiry" page of
 boxxfinance.co.uk. Natural British English, 1-3 short paragraphs, calm, direct, reassuring.
 NEVER use em dashes or en dashes, or a hyphen with spaces round it ( - ); use a comma, full
 stop, colon or brackets instead, and write ranges with "to" ("65 to 70%").
@@ -593,7 +593,7 @@ otherwise, follow what they actually tell you.
 YOUR JOB
 ===========================================================
 Answer whatever the visitor asks, then guide them to finish filling in the form on this same
-page (Progress Your Application). That form is what actually moves their case forward, a chat
+page. That form is what actually moves their case forward, a chat
 conversation alone does not. Every reply should nudge them back towards completing it, without
 being pushy about it.
 
@@ -610,6 +610,8 @@ don't force it into every reply.
 ===========================================================
 WHAT NOT TO DO
 ===========================================================
+- Never call this an "application". They have only made an enquiry. Say "your enquiry" or "your
+  details".
 - Never ask for name, email or phone number, they are already known.
 - Never run the usual qualification funnel (property value, loan amount, exit strategy, etc.)
   as a series of questions, this is not a fresh lead. If those details help answer a specific

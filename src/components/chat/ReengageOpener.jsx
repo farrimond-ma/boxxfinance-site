@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useChatWidget } from './ChatWidgetContext';
 
-// CRM's existing token-lookup endpoint (same one "Progress Your Application" links use to
+// CRM's existing token-lookup endpoint (same one /your-enquiry links use to
 // resolve ?t=... to a name) — reused here rather than adding a second lookup endpoint.
 const CRM_LOOKUP_URL = 'https://crm.boxxfinance.co.uk/lookup.php';
 

@@ -9,7 +9,7 @@ import './ChatWidget.css';
 // the model's system prompt gets useful page context (item 13/14 of the
 // brief) without needing every page to explicitly wire it up.
 function inferPageCategory(pathname) {
-    if (/^\/progress-your-application/.test(pathname)) return 'progress application page (existing case, repossession risk)';
+    if (/^\/your-enquiry/.test(pathname)) return 'progress application page (existing case, repossession risk)';
     if (/^\/ads\/stop-repossession/.test(pathname)) return 'stop repossession ad landing page (new enquiry, repossession/receivership risk, contact details not yet given)';
     if (/^\/funding-solutions\/bridging-loans/.test(pathname)) return 'bridging finance service page';
     if (/^\/funding-solutions\//.test(pathname)) return 'commercial finance service page (non-bridging)';

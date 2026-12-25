@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Navigate, Routes, Route } from 'react-router-dom';
+import { Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import Layout from './Layout';
 import Home from './pages/Home';
 import ServicePage from './pages/ServicePage';
@@ -25,11 +25,14 @@ import AboutUs from './pages/AboutUs';
 import AdLandingBridgingLoans from './pages/AdLandingBridgingLoans';
 import MetaBridgingLoans from './pages/MetaBridgingLoans';
 import AdLandingBridgingUnregulated from './pages/AdLandingBridgingUnregulated';
-import ProgressApplication from './pages/ProgressApplication';
+import YourEnquiry from './pages/YourEnquiry';
 import EnquiryForm from './components/EnquiryForm';
 import AdStopRepossession from './pages/AdStopRepossession';
 import BookAppointment from './pages/BookAppointment';
 import ChatbotTest from './pages/ChatbotTest';
+
+// Clients still hold links to the old address, each with a private ?t= code, so keep the query.
+const OldEnquiryLink = () => <Navigate to={{ pathname: '/your-enquiry', search: useLocation().search }} replace />;
 
 function App() {
   // Capture a partner's ?ref=CODE on first load and keep it for the session, so
@@ -68,15 +71,16 @@ function App() {
           <Route path="insights/:slug" element={<BlogPost />} />
           <Route path="chat-about-funding" element={<MultiStepForm />} />
           <Route path="chat-about-funding/:slug" element={<MultiStepForm />} />
-          <Route path="progress-your-application" element={<ProgressApplication />} />
+          <Route path="your-enquiry" element={<YourEnquiry />} />
+          <Route path="progress-your-application" element={<OldEnquiryLink />} />
           {/* 2026-11-26: the two web enquiry forms (brief, then the visitor chooses a call or
-              more questions). Deliberately separate from progress-your-application above,
+              more questions). Deliberately separate from your-enquiry above,
               which mirrors the CRM Fact Find and is used for repossession cases and chase
               links; that flow is left untouched. */}
           <Route path="bridging-enquiry" element={<EnquiryForm service="bridging" />} />
           <Route path="development-finance-enquiry" element={<EnquiryForm service="development" />} />
           {/* Facebook ad landing page sending cold traffic straight to the repossession fact
-              find (same fields/submit path as ProgressApplication, via ApplicationForm) —
+              find (same fields/submit path as YourEnquiry, via ApplicationForm) —
               nested under Layout (unlike the ad pages below) so it keeps the site header and
               the AI chat widget, since this is a full fact-find form, not a single-CTA page. */}
           <Route path="ads/stop-repossession" element={<AdStopRepossession />} />

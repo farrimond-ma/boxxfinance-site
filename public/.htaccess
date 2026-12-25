@@ -216,6 +216,11 @@ Options -Indexes -MultiViews
   RewriteRule ^insights/bridging-finance-for-hmo-conversion$ /insights/bridging-loans-for-hmo-conversion [R=301,L]
   RewriteRule ^insights/what-happens-to-your-flat-if-the-freeholder-goes-bust/?$ /insights/freeholder-insolvency-leaseholder-mortgage-risk [R=301,L]
 
+  # The client details form moved here on 2026-12-25. Clients still hold links to the old
+  # address, each with a private ?t= code. Apache carries the query string over by itself
+  # as long as the target has no "?" in it, so do not add one.
+  RewriteRule ^progress-your-application/?$ /your-enquiry [R=301,L]
+
   # Old application form
   RewriteRule ^start-application/.*$ /chat-about-funding [R=301,L]
 
