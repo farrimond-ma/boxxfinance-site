@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useChatWidget } from './chat/ChatWidgetContext';
-import { PHONE, PHONE_HREF } from '../lib/contact';
+import { PHONE, PHONE_HREF, WHATSAPP_URL } from '../lib/contact';
 import './ContactMenu.css';
 
 /**
@@ -18,10 +18,6 @@ import './ContactMenu.css';
  * the only one.
  */
 
-
-// wa.me needs the full international number, no spaces, no leading zero.
-// 07915 377969 → 44 7915 377969
-const WHATSAPP_URL = 'https://wa.me/447915377969';
 
 // Internal route (src/pages/BookAppointment.jsx), not an external scheduling
 // tool — kept as a Link rather than an <a> so it's a normal client-side nav.

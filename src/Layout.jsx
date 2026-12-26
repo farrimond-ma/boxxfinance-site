@@ -13,10 +13,6 @@ const HIDE_FLOATING_CTA = ['/your-enquiry', '/book-an-appointment'];
 const hideFloatingCta = (pathname) =>
     HIDE_FLOATING_CTA.includes(pathname) || pathname.startsWith('/chat-about-funding');
 
-// The 60s auto-open now lives in ContactMenu — it opens the "Get in Touch"
-// panel rather than the chat, so an unprompted interruption offers every
-// route to a human instead of committing the visitor to typing.
-
 const Layout = () => {
     const { pathname } = useLocation();
 
