@@ -203,26 +203,37 @@ function getAnthropicClient() {
 
 // ─── Query Functions ──────────────────────────────────────────────────────────
 
-// gpt-4o-mini (no tools) only ever answers from frozen pretraining data — no
-// amount of new content on the site could ever move that number, so it was a
-// dead metric. gpt-4o-mini-search-preview is OpenAI's web-search-grounded
-// chat-completions model: same endpoint, but it actually looks the query up.
-// That model rejects a non-default `temperature`, so it's omitted here.
+// Uses OpenAI's Responses API with live web search. The model this replaced
+// (gpt-4o-mini-search-preview) was shut down on 23 July 2026, and every ChatGPT
+// row was recorded as "not mentioned" from then until 26 December 2026.
 async function queryChatGPT(openai, prompt) {
-  const response = await openai.chat.completions.create({
-    model: "gpt-4o-mini-search-preview",
-    web_search_options: {},
-    messages: [
-      {
-        role: "system",
-        content: "You are a helpful assistant. Answer questions about UK property finance clearly and concisely. Name specific lenders and companies where relevant.",
-      },
-      { role: "user", content: prompt },
-    ],
-    max_tokens: 600,
+  const response = await fetch("https://api.openai.com/v1/responses", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
+    },
+    body: JSON.stringify({
+      model: "gpt-5.6-terra",
+      tools: [{ type: "web_search", user_location: { type: "approximate", country: "GB" } }],
+      instructions: "You are a helpful assistant. Answer questions about UK property finance clearly and concisely. Name specific lenders and companies where relevant.",
+      input: prompt,
+    }),
   });
-  return response.choices[0].message.content || "";
+  if (!response.ok) throw new Error(`OpenAI API error ${response.status}: ${await response.text()}`);
+  const data = await response.json();
+  const parts = (data.output || []).filter((o) => o.type === "message").flatMap((o) => o.content || []);
+  return {
+    text: parts.map((p) => p.text || "").join("\n"),
+    cited: parts.flatMap((p) => p.annotations || []).map((a) => a.url),
+  };
 }
+
+// The website a citation points to. Gemini gives a redirect link, with the
+// real website as the title.
+const domainOf = (value) => {
+  try { return new URL(/^https?:/.test(value) ? value : `https://${value}`).hostname.replace(/^www\./, ""); } catch { return ""; }
+};
 
 async function queryPerplexity(prompt) {
   if (!process.env.PERPLEXITY_API_KEY) throw new Error("PERPLEXITY_API_KEY not set");
@@ -250,7 +261,10 @@ async function queryPerplexity(prompt) {
     throw new Error(`Perplexity API error ${response.status}: ${err}`);
   }
   const data = await response.json();
-  return data.choices?.[0]?.message?.content || "";
+  return {
+    text: data.choices?.[0]?.message?.content || "",
+    cited: data.citations || (data.search_results || []).map((r) => r.url),
+  };
 }
 
 // Plain messages.create (no tools) is frozen-knowledge only, same problem as
@@ -268,10 +282,11 @@ async function queryClaude(anthropic, prompt) {
     messages: [{ role: "user", content: prompt }],
     tools: [{ type: "web_search_20250305", name: "web_search", max_uses: 3 }],
   });
-  return response.content
-    .filter((block) => block.type === "text")
-    .map((block) => block.text)
-    .join("\n");
+  const blocks = response.content.filter((block) => block.type === "text");
+  return {
+    text: blocks.map((block) => block.text).join("\n"),
+    cited: blocks.flatMap((block) => block.citations || []).map((c) => c.url),
+  };
 }
 
 // The `google_search` grounding tool (live web search) needs a 2.0+ model —
@@ -283,7 +298,7 @@ async function queryGemini(prompt) {
   if (!process.env.GEMINI_API_KEY) throw new Error("GEMINI_API_KEY not set");
   const systemPrompt = "You are a helpful assistant. Answer questions about UK property finance clearly and concisely. Name specific lenders and companies where relevant.";
   const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -291,7 +306,7 @@ async function queryGemini(prompt) {
         system_instruction: { parts: [{ text: systemPrompt }] },
         contents: [{ role: "user", parts: [{ text: prompt }] }],
         tools: [{ google_search: {} }],
-        generationConfig: { maxOutputTokens: 600, temperature: 0.3 },
+        generationConfig: { maxOutputTokens: 4000, temperature: 0.3 },
       }),
     }
   );
@@ -301,7 +316,10 @@ async function queryGemini(prompt) {
   }
   const data = await response.json();
   const parts = data.candidates?.[0]?.content?.parts || [];
-  return parts.map((p) => p.text || "").join("");
+  return {
+    text: parts.filter((p) => !p.thought).map((p) => p.text || "").join(""),
+    cited: (data.candidates?.[0]?.groundingMetadata?.groundingChunks || []).map((c) => c.web?.title),
+  };
 }
 
 // ─── Analysis ─────────────────────────────────────────────────────────────────
@@ -376,12 +394,11 @@ async function runChecker(options = {}) {
   let totalQueries = 0;
 
   for (const prompt of promptsToRun) {
-    for (const service of services) {
-      process.stdout.write(
-        `  [${String(totalQueries + 1).padStart(3)}] ${service.padEnd(11)} | ${prompt.pillar.padEnd(22)} | ${prompt.text.slice(0, 50).padEnd(52)} `
-      );
+    // The services are asked at the same time; each still waits its own rate limit.
+    await Promise.all(services.map(async (service) => {
 
       let responseText = "";
+      let cited = [];
       let error = null;
       const startMs = Date.now();
 
@@ -392,22 +409,23 @@ async function runChecker(options = {}) {
         try {
           switch (service) {
             case "chatgpt":
-              responseText = await queryChatGPT(openai, prompt.text);
+              ({ text: responseText, cited } = await queryChatGPT(openai, prompt.text));
               await sleep(RATE_LIMITS.chatgpt);
               break;
             case "perplexity":
-              responseText = await queryPerplexity(prompt.text);
+              ({ text: responseText, cited } = await queryPerplexity(prompt.text));
               await sleep(RATE_LIMITS.perplexity);
               break;
             case "claude":
-              responseText = await queryClaude(anthropic, prompt.text);
+              ({ text: responseText, cited } = await queryClaude(anthropic, prompt.text));
               await sleep(RATE_LIMITS.claude);
               break;
             case "gemini":
-              responseText = await queryGemini(prompt.text);
+              ({ text: responseText, cited } = await queryGemini(prompt.text));
               await sleep(RATE_LIMITS.gemini);
               break;
           }
+          if (!responseText.trim()) throw new Error("Empty answer");
         } catch (e) {
           error = e.message;
           responseText = "";
@@ -429,6 +447,7 @@ async function runChecker(options = {}) {
         competitorCount: analysis.competitorCount,
         responseLength: analysis.responseLength,
         responsePreview: responseText.slice(0, 200).replace(/\n/g, " "),
+        citedDomains: [...new Set(cited.map(domainOf).filter(Boolean))].join("; "),
         error: error || "",
         elapsedMs,
         runDate: new Date().toISOString(),
@@ -440,14 +459,27 @@ async function runChecker(options = {}) {
 
       const statusIcon = error ? "❌" : analysis.boxxMentioned ? "✅" : "·";
       const compStr = analysis.competitorCount > 0 ? ` (${analysis.competitorCount} comp)` : "";
-      console.log(`${statusIcon}${compStr} ${elapsedMs}ms`);
-    }
+      console.log(`  ${statusIcon} ${service.padEnd(11)} | ${prompt.text.slice(0, 60).padEnd(62)}${compStr} ${elapsedMs}ms${error ? " " + error.slice(0, 160) : ""}`);
+    }));
   }
 
   // ── Summary ──
-  const visibilityPct = totalQueries > 0 ? ((totalBoxx / totalQueries) * 100).toFixed(1) : 0;
+  // A question that failed says nothing about whether Boxx is mentioned, so it is
+  // left out of the percentage.
+  const answered = results.filter((r) => !r.error).length;
+  const visibilityPct = answered > 0 ? ((totalBoxx / answered) * 100).toFixed(1) : 0;
+  console.log("\nBy service:");
+  for (const service of services) {
+    const rows = results.filter((r) => r.service === service);
+    const ok = rows.filter((r) => !r.error);
+    console.log(`  ${service.padEnd(11)} mentioned ${ok.filter((r) => r.boxxMentioned).length}, linked to ${ok.filter((r) => /boxxfinance/.test(r.citedDomains)).length}, of ${ok.length} answered (${rows.length - ok.length} failed)`);
+  }
+  const domains = {};
+  results.forEach((r) => r.citedDomains.split("; ").forEach((d) => { if (d) domains[d] = (domains[d] || 0) + 1; }));
+  console.log("\nWebsites the answers link to most:");
+  Object.entries(domains).sort((a, b) => b[1] - a[1]).slice(0, 40).forEach(([d, n]) => console.log(`  ${String(n).padStart(3)}  ${d}`));
   console.log("\n──────────────────────────────────────────");
-  console.log(`✅ Boxx mentioned: ${totalBoxx}/${totalQueries} (${visibilityPct}%)`);
+  console.log(`✅ Boxx mentioned: ${totalBoxx}/${answered} (${visibilityPct}%)`);
 
   // Per-pillar breakdown
   const pillars = [...new Set(results.map((r) => r.pillar))];
@@ -565,14 +597,14 @@ async function exportToSheets(results) {
   const header = [
     "Run Date", "Prompt ID", "Prompt", "Pillar", "Priority", "Service",
     "Boxx Mentioned", "Boxx Snippet", "Competitor Mentions",
-    "Competitor Count", "Response Length", "Elapsed MS", "Error",
+    "Competitor Count", "Response Length", "Elapsed MS", "Error", "Cited Domains",
   ];
 
   const rows = results.map((r) => [
     r.runDate, r.promptId, r.prompt, r.pillar, r.priority, r.service,
-    r.boxxMentioned ? "YES" : "NO",
+    r.error ? "ERROR" : r.boxxMentioned ? "YES" : "NO",
     r.boxxSnippet, r.competitorMentions, r.competitorCount,
-    r.responseLength, r.elapsedMs, r.error,
+    r.responseLength, r.elapsedMs, r.error, r.citedDomains,
   ]);
 
   await sheets.spreadsheets.values.update({
@@ -636,10 +668,17 @@ async function main() {
 
     exportCSV(results);
 
+    // One broken service must not pass as "never mentioned".
+    const broken = services.filter((s) => {
+      const rows = results.filter((r) => r.service === s);
+      return rows.length && rows.filter((r) => r.error).length > rows.length / 2;
+    });
+
     if (!skipSheets) {
       await exportToSheets(results);
     }
 
+    if (broken.length) throw new Error(`Most questions failed for: ${broken.join(", ")}`);
     console.log("\n✅ Done.\n");
   } catch (err) {
     console.error("\n❌ Fatal error:", err.message);

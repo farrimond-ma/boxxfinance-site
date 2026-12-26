@@ -15,6 +15,11 @@ on:
         description: "Comma-separated services (chatgpt,perplexity,claude,gemini)"
         required: false
         default: "chatgpt,perplexity,claude,gemini"
+      skip_sheets:
+        description: "Test only: do not write to the Google Sheet"
+        type: boolean
+        required: false
+        default: false
       dry_run:
         description: "Dry run (no API calls)"
         type: boolean
@@ -70,6 +75,9 @@ jobs:
           FLAGS=""
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             FLAGS="$FLAGS --dry-run"
+          fi
+          if [ "${{ github.event.inputs.skip_sheets }}" = "true" ]; then
+            FLAGS="$FLAGS --skip-sheets"
           fi
           if [ "${{ github.event.inputs.priority_filter }}" = "high" ]; then
             FLAGS="$FLAGS --high-only"
