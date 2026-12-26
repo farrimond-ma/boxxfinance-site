@@ -6,7 +6,7 @@ import Faqs from './Faqs';
 import KeepReading from './KeepReading';
 import QuoteBar from './QuoteBar';
 import { TocFold, TocSide } from './TableOfContents';
-import { layOutArticle, minutesToRead } from './articleHtml';
+import { layOutArticle } from './articleHtml';
 import { faqsFromSchema } from '../../lib/faqSchema';
 import { loanTypeForPost } from '../../data/loanTypes';
 import './ResourcePage.css';
@@ -53,15 +53,7 @@ const ResourcePage = ({
 
     return (
         <>
-            <ResourceHero crumb={crumb} title={title} description={heroDescription} heroImage={heroImage}>
-                {/* The author is credited at the foot of the page, to keep the top uncluttered. */}
-                {publishedDate && (
-                    <p className="by">
-                        {updatedDate ? 'Updated ' : ''}<time dateTime={date}>{formatDate(date, service === 'Latest News')}</time>
-                        {!loading && ` · ${minutesToRead(contentHtml)} minute read`}
-                    </p>
-                )}
-            </ResourceHero>
+            <ResourceHero crumb={crumb} title={title} description={heroDescription} heroImage={heroImage} />
 
             <div className="in art">
                 <TocSide items={toc} />
@@ -99,6 +91,9 @@ const ResourcePage = ({
                             <div>
                                 <h3>{post ? `Written by ${author.name}` : author.name}</h3>
                                 <p>{author.title}</p>
+                                {publishedDate && (
+                                    <p>{updatedDate ? 'Updated' : 'Published'} <time dateTime={date}>{formatDate(date, service === 'Latest News')}</time></p>
+                                )}
                                 {author.bio && <p className="bio">{author.bio}</p>}
                                 <a className="link" href={`mailto:${author.email}`}>Email {author.name}</a>
                                 {author.linkedIn && <a className="link" href={author.linkedIn} target="_blank" rel="noopener noreferrer" aria-label={`${author.name} on LinkedIn`}>LinkedIn</a>}

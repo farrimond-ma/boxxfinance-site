@@ -8,6 +8,7 @@ export const TEAM = [
     {
         name: 'Mark Doyle', title: 'Bridging Loans Case Manager', image: '/images/mark-doyle.webp', home: true,
         email: 'mark.doyle@boxxfinance.co.uk',
+        bio: 'Mark specialises in bridging loans that help landlords refinance a property portfolio, and help landlords and homeowners stop a repossession.',
     },
     {
         name: 'Tara Jameson', title: 'Commercial Finance and Bridging Loans Specialist', image: '/images/tara-jameson.webp',

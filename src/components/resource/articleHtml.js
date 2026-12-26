@@ -45,6 +45,3 @@ export function layOutArticle(html, hasSchema) {
     const mid = sections.length < 4 ? sections.length : Math.ceil((sections.length + 1) / 2);
     return { first: sections.slice(0, mid).join(''), second: sections.slice(mid).join(''), closing, headings };
 }
-
-export const minutesToRead = (html) =>
-    Math.max(1, Math.round((html || '').replace(/<[^>]+>/g, ' ').split(/\s+/).length / 230));
