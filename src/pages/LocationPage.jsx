@@ -11,7 +11,7 @@ const AUTHOR = {
     name: 'Mark Higgins',
     title: 'Managing Director',
     image: '/images/mark-higgins-400.webp',
-    bio: 'Mark leads client relationships and complex case structuring across bridging loans and development finance, helping UK businesses secure the right funding at the right terms.',
+    bio: 'Mark helps landlords and homeowners across the UK with bridging loans, whether they need to stop a repossession, refinance or buy a property. He leads our client relationships and handles the more complex cases.',
     email: 'mark@boxxfinance.co.uk',
     linkedIn: 'https://www.linkedin.com/in/mark-higgins-05ab363b2/',
 };

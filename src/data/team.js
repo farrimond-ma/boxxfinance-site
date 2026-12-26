@@ -3,7 +3,7 @@ export const TEAM = [
     {
         name: 'Mark Higgins', title: 'Managing Director', image: '/images/mark-higgins-400.webp', home: true,
         email: 'mark@boxxfinance.co.uk', linkedIn: 'https://www.linkedin.com/in/mark-higgins-05ab363b2/',
-        bio: 'Mark leads our client relationships and the more complex bridging and development cases.',
+        bio: 'Mark helps landlords and homeowners across the UK with bridging loans, whether they need to stop a repossession, refinance or buy a property. He leads our client relationships and handles the more complex cases.',
     },
     {
         name: 'Mark Doyle', title: 'Bridging Loans Case Manager', image: '/images/mark-doyle.webp', home: true,

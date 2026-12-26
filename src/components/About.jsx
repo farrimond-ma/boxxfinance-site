@@ -62,7 +62,7 @@ const About = () => {
                         <div className="director-info">
                             <h4>Mark Higgins</h4>
                             <p className="director-title">Managing Director</p>
-                            <p className="director-bio">With extensive experience across commercial mortgages, development finance and structured lending, Mark leads client relationships and complex case structuring. He has helped hundreds of UK businesses secure the right funding at the right terms.</p>
+                            <p className="director-bio">Mark helps landlords and homeowners across the UK with bridging loans, whether they need to stop a repossession, refinance or buy a property. He leads our client relationships and handles the more complex cases.</p>
                             <div className="director-social-links">
                                 <div className="contact-link-row">
                                     <a href="mailto:mark@boxxfinance.co.uk" className="director-email gold-link">mark@boxxfinance.co.uk</a>

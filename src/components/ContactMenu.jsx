@@ -12,17 +12,12 @@ import './ContactMenu.css';
  * some want WhatsApp, some just want to ring — and a single icon only offered
  * one of those.
  *
+ * It only opens when the visitor taps the button, never on its own.
+ *
  * Live Chat still opens the existing widget; it is one option now rather than
  * the only one.
  */
 
-
-// The panel opens itself once per browser session after a minute on site.
-// This used to be the chat widget opening unprompted, which committed the
-// visitor to one channel; the menu offers the same routes without doing that.
-// sessionStorage (not React state) so it survives a reload but not a new tab.
-const AUTO_OPEN_DELAY_MS = 60000;
-const AUTO_OPEN_KEY = 'boxx_contact_menu_auto_opened';
 
 // wa.me needs the full international number, no spaces, no leading zero.
 // 07915 377969 → 44 7915 377969
@@ -41,26 +36,10 @@ const Icon = ({ d, children }) => (
 );
 
 const ContactMenu = () => {
-    const { isOpen: chatIsOpen, openChat } = useChatWidget();
+    const { openChat } = useChatWidget();
     const [open, setOpen] = useState(false);
     const panelRef = useRef(null);
     const buttonRef = useRef(null);
-
-    // Read at fire time rather than at mount, so a visitor who has since
-    // opened the chat (or the menu) themselves isn't interrupted by it.
-    const chatIsOpenRef = useRef(chatIsOpen);
-    const openRef = useRef(open);
-    chatIsOpenRef.current = chatIsOpen;
-    openRef.current = open;
-
-    useEffect(() => {
-        if (sessionStorage.getItem(AUTO_OPEN_KEY)) return undefined;
-        const timer = setTimeout(() => {
-            sessionStorage.setItem(AUTO_OPEN_KEY, '1');
-            if (!chatIsOpenRef.current && !openRef.current) setOpen(true);
-        }, AUTO_OPEN_DELAY_MS);
-        return () => clearTimeout(timer);
-    }, []);
 
     // Close on Escape and on a click outside — expected of anything that opens
     // over the page.
