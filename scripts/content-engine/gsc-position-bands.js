@@ -117,6 +117,19 @@ async function main() {
     console.log(`  pos ${r.position.toFixed(1).padStart(5)}  impr ${String(r.impressions).padStart(6)}  clicks ${String(r.clicks).padStart(4)}  ${r.query}`)
   );
 
+  // PAGES_FOR: which of our pages Google shows for the queries matching a regex.
+  // Check this before choosing which page to improve for a phrase.
+  if (process.env.PAGES_FOR) {
+    const re = new RegExp(process.env.PAGES_FOR, 'i');
+    const byPage = await webmasters.searchanalytics.query({
+      siteUrl: SITE_URL,
+      requestBody: { startDate, endDate, dimensions: ['query', 'page'], rowLimit: 25000, type: 'web' },
+    });
+    const hits = (byPage.data.rows || []).filter(r => re.test(r.keys[0])).sort((a, b) => b.impressions - a.impressions);
+    console.log(`\n--- PAGES SHOWN FOR /${process.env.PAGES_FOR}/ (${hits.length}) ---`);
+    hits.slice(0, 120).forEach(r => console.log(`  pos ${r.position.toFixed(1).padStart(5)}  impr ${String(r.impressions).padStart(5)}  clicks ${r.clicks}  ${r.keys[0]}  =>  ${r.keys[1].replace('https://boxxfinance.co.uk', '')}`));
+  }
+
   console.log('\nDone (nothing written).');
 }
 

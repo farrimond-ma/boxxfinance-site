@@ -5,6 +5,11 @@ name: GSC Position Bands
 
 on:
   workflow_dispatch:
+    inputs:
+      pages_for:
+        description: 'Regex on the search phrase: also list which of our pages Google shows for it'
+        required: false
+        default: ''
 
 jobs:
   bands:
@@ -23,4 +28,5 @@ jobs:
         working-directory: scripts/content-engine
         env:
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
+          PAGES_FOR: ${{ inputs.pages_for }}
         run: node gsc-position-bands.js
