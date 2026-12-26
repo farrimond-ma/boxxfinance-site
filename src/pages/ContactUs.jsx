@@ -34,7 +34,7 @@ const ContactUs = () => {
     return (
         <>
             <SEO
-                title="Contact Boxx Finance"
+                title="Contact Us About a Bridging Loan"
                 description={`Talk to Boxx Finance about a bridging loan. Ring ${PHONE}, WhatsApp or text ${WHATSAPP}, email us, or send your details online.`}
                 schema={schema}
                 canonical="/contact"
