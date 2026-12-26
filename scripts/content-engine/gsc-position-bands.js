@@ -173,6 +173,7 @@ async function main() {
     const show = (title, list) => { console.log(`\n--- ${title} ---`); list.forEach(r => console.log(line(r))); };
     show('TOP PAGES BY CLICKS', [...pages].sort((x, y) => y.clicks - x.clicks).slice(0, 30));
     show('DEVICES', devices);
+    show('EVERY BRIDGING ARTICLE', pages.filter(r => /\/insights\/.*(bridg|auction)/.test(r.keys[0])).sort((x, y) => y.clicks - x.clicks || y.impressions - x.impressions));
     show('COUNTRIES', countries.sort((x, y) => y.impressions - x.impressions).slice(0, 6));
     show('QUERIES WITH CLICKS', pairs.filter(r => r.clicks).sort((x, y) => y.clicks - x.clicks).slice(0, 50));
     show('LOAN PAGES', pages.filter(r => /\/(bridging-loans|funding-solutions|bridging-loan-calculator)/.test(r.keys[0])).sort((x, y) => y.impressions - x.impressions).slice(0, 25));
