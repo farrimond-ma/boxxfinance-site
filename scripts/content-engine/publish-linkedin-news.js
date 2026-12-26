@@ -1,4 +1,5 @@
 require('dotenv').config();
+const { plainSocialText } = require('./lib/plain-social-text');
 const { Octokit } = require('@octokit/rest');
 const Anthropic = require('@anthropic-ai/sdk');
 const { getAccessToken } = require('./linkedin-token');
@@ -162,7 +163,7 @@ Output the commentary text only. No labels, no preamble.`;
     messages: [{ role: 'user', content: prompt }],
   });
 
-  return r.content[0].type === 'text' ? r.content[0].text.trim() : '';
+  return r.content[0].type === 'text' ? plainSocialText(r.content[0].text) : '';
 }
 
 // ── LinkedIn API ──────────────────────────────────────────────────────────────

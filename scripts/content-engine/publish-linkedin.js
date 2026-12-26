@@ -1,4 +1,5 @@
 ﻿require('dotenv').config();
+const { plainSocialText } = require('./lib/plain-social-text');
 const { Octokit } = require('@octokit/rest');
 const Anthropic = require('@anthropic-ai/sdk');
 const { getAccessToken } = require('./linkedin-token');
@@ -123,7 +124,7 @@ async function generateLinkedInPost(post, author) {
   const src  = text ? `Article: "${post.title}"\nContent: ${text}\n\n${base}` : `Topic: "${post.title}"\n\n${base}`;
 
   const r = await anthropic.messages.create({ model:'claude-haiku-4-5-20251001', max_tokens:700, messages:[{role:'user',content:src}] });
-  const t = r.content[0].type === 'text' ? r.content[0].text : '';
+  const t = r.content[0].type === 'text' ? plainSocialText(r.content[0].text) : '';
 
   // Strip any URL the model included despite instructions, then append the real one.
   let commentText = (t.match(/FIRST_COMMENT:\n([\s\S]*?)$/) || ['',''])[1].trim();

@@ -1,4 +1,5 @@
 ﻿require('dotenv').config();
+const { plainSocialText } = require('./lib/plain-social-text');
 const GITHUB_OWNER = process.env.GITHUB_OWNER || 'farrimond-ma';
 const GITHUB_REPO  = process.env.GITHUB_REPO  || 'boxxfinance-site';
 const BLOG_FILE    = 'src/data/blogPosts.json';
@@ -67,7 +68,7 @@ async function generateFacebookPost(post) {
     ? 'Write a Facebook post for Boxx Finance based on this article.\nTitle: ' + post.title + '\nURL: ' + url + '\nContent: ' + text + '\n\nPost requirements:\n- 80-120 words, punchy and mobile-friendly\n- Opens with question or bold statement from the article\n- 2-3 relevant emojis\n- Ends with CTA to read more\n- Include URL on own line then 3 hashtags\n\nFormat:\nPOST:\n[text]\n\n' + url + '\n#tag1 #tag2 #tag3'
     : 'Write a Facebook post for Boxx Finance about "' + post.title + '".\n80-120 words, 2-3 emojis, CTA.\nURL: ' + url + '\n\nPOST:\n[text]\n\n' + url + '\n#tag1 #tag2 #tag3';
   const r = await anthropic.messages.create({ model:'claude-haiku-4-5-20251001', max_tokens:500, messages:[{role:'user',content:prompt}] });
-  const t = r.content[0].type === 'text' ? r.content[0].text : '';
+  const t = r.content[0].type === 'text' ? plainSocialText(r.content[0].text) : '';
   return (t.match(/POST:\n([\s\S]*)/) || ['',t])[1].trim();
 }
 
