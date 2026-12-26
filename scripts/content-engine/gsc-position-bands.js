@@ -163,6 +163,23 @@ async function main() {
     }
   }
 
+  // WHERE_CLICKS: what earns clicks now, and which borrower searches are near page 1.
+  if (process.env.BY_MONTH === 'true') {
+    const q = async (dimensions) => (await webmasters.searchanalytics.query({
+      siteUrl: SITE_URL, requestBody: { startDate, endDate, dimensions, rowLimit: 25000, type: 'web' },
+    })).data.rows || [];
+    const [pages, devices, countries, pairs] = await Promise.all([q(['page']), q(['device']), q(['country']), q(['query', 'page'])]);
+    const line = r => `  clicks ${r.clicks}  impr ${r.impressions}  pos ${r.position.toFixed(1)}  ${r.keys.join('  =>  ').replace(/https:\/\/boxxfinance.co.uk/g, '')}`;
+    const show = (title, list) => { console.log(`\n--- ${title} ---`); list.forEach(r => console.log(line(r))); };
+    show('TOP PAGES BY CLICKS', [...pages].sort((x, y) => y.clicks - x.clicks).slice(0, 30));
+    show('DEVICES', devices);
+    show('COUNTRIES', countries.sort((x, y) => y.impressions - x.impressions).slice(0, 6));
+    show('QUERIES WITH CLICKS', pairs.filter(r => r.clicks).sort((x, y) => y.clicks - x.clicks).slice(0, 50));
+    show('LOAN PAGES', pages.filter(r => /\/(bridging-loans|funding-solutions|bridging-loan-calculator)/.test(r.keys[0])).sort((x, y) => y.impressions - x.impressions).slice(0, 25));
+    show('BORROWER SEARCHES, BY IMPRESSIONS', rows.filter(r => /bridg|auction finance|reposses|refurb/i.test(r.query) && !/boxx/i.test(r.query))
+      .sort((x, y) => y.impressions - x.impressions).slice(0, 70).map(r => ({ ...r, keys: [r.query] })));
+  }
+
   console.log('\nDone (nothing written).');
 }
 
