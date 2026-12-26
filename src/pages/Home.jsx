@@ -45,7 +45,7 @@ const Home = () => {
                             "value": "SC905235"
                         },
                         "url": "https://boxxfinance.co.uk",
-                        "logo": "https://boxxfinance.co.uk/logo.png",
+                        "logo": "https://boxxfinance.co.uk/boxx-finance-logo.png",
                         "contactPoint": {
                             "@type": "ContactPoint",
                             "telephone": PHONE_SCHEMA,

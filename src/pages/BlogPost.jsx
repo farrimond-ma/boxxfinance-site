@@ -101,7 +101,7 @@ const BlogPost = () => {
         // on the whole evergreen library.
         dateModified: post.updatedAt || post.date || '',
         author: { '@type': 'Person', name: post.author || 'Mark Higgins', url: `${SITE_URL}/` },
-        publisher: { '@type': 'Organization', name: 'Boxx Finance', logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` } },
+        publisher: { '@type': 'Organization', name: 'Boxx Finance', logo: { '@type': 'ImageObject', url: `${SITE_URL}/boxx-finance-logo.png` } },
         mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/insights/${post.slug}` },
     };
 
