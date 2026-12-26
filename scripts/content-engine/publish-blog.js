@@ -272,8 +272,10 @@ const { topicTokens, overlapScore, relatedByTopic, addInboundLink } = require('.
 // The published posts most likely to clash with what we are about to write.
 function shortlistSimilar(row, posts, limit = 6) {
   const planned = topicTokens(`${row.keyword} ${row.title} ${row.topic}`);
+  // Forwarded posts count too: the page they forward to already covers their
+  // subject, so writing it again would bring back the overlap.
   return posts
-    .filter(p => p.status === 'published')
+    .filter(p => p.status === 'published' || p.status === 'redirected')
     .map(p => ({ post: p, score: overlapScore(planned, topicTokens(`${p.keywords} ${p.title} ${p.slug}`)) }))
     .filter(x => x.score >= 0.4)
     .sort((a, b) => b.score - a.score)

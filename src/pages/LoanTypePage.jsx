@@ -4,19 +4,16 @@ import SEO from '../components/SEO';
 import { ResourceHero } from '../components/resource/ResourceHero';
 import { TocFold, TocSide } from '../components/resource/TableOfContents';
 import { headingId } from '../components/resource/articleHtml';
+import GuideSections from '../components/resource/GuideSections';
 import Faqs from '../components/resource/Faqs';
 import KeepReading from '../components/resource/KeepReading';
 import QuoteSection from '../components/QuoteSection';
 import { faqSchemaFrom } from '../lib/faqSchema';
 import { loanTypeBySlug } from '../data/loanTypes';
-import { DEALS } from '../data/deals';
 import NotFound from './NotFound';
 import '../components/resource/ResourcePage.css';
 
 const SITE = 'https://boxxfinance.co.uk';
-
-// The text is ours (data/loanTypes.js) and may carry <strong> and <a>.
-const Text = ({ as = 'p', html }) => React.createElement(as, { dangerouslySetInnerHTML: { __html: html } });
 
 /** /bridging-loans/<slug>: one page for each reason people borrow. */
 const LoanTypePage = () => {
@@ -61,28 +58,7 @@ const LoanTypePage = () => {
                 <TocSide items={toc} />
                 <article className="txt">
                     <TocFold items={toc} />
-                    <div className="prose">
-                        {type.sections.map((s) => (
-                            <React.Fragment key={s.h}>
-                                <h2 id={headingId(s.h)}>{s.h}</h2>
-                                {(s.p || []).map((t) => <Text key={t} html={t} />)}
-                                {s.ul && <ul>{s.ul.map((t) => <Text key={t} as="li" html={t} />)}</ul>}
-                                {s.deals && (
-                                    <div className="run run--deals">
-                                        {DEALS.filter(([, title]) => s.deals.includes(title)).map(([amount, title, text, days]) => (
-                                            <div key={title}><b>{amount}</b><div><strong>{title}</strong><p>{text} Completed in {days}.</p></div></div>
-                                        ))}
-                                    </div>
-                                )}
-                                {s.steps && (
-                                    <div className="run">
-                                        {s.steps.map(([when, what]) => <div key={when}><b>{when}</b><Text as="span" html={what} /></div>)}
-                                    </div>
-                                )}
-                                {(s.after || []).map((t) => <Text key={t} html={t} />)}
-                            </React.Fragment>
-                        ))}
-                    </div>
+                    <GuideSections sections={type.sections} />
                     <h2 id="section-faqs">Common questions</h2>
                     <div><Faqs items={type.faqs} /></div>
                 </article>

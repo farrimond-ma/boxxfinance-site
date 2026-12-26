@@ -19,7 +19,7 @@ const generateLinkedInRSS = async () => {
 
         // Filter out drafts or unpublished posts, and sort by date descending
         const publishedPosts = posts
-            .filter(post => post.status === 'published' || (post.publishDate && new Date(post.publishDate) <= new Date()))
+            .filter(post => post.status === 'published' || (post.status !== 'redirected' && post.publishDate && new Date(post.publishDate) <= new Date()))
             .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
         const siteUrl = 'https://www.boxxfinance.co.uk';

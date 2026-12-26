@@ -69,7 +69,7 @@ const getBlogSlugs = () => {
         const now = new Date();
 
         for (const post of blogPosts) {
-            if (post.status === 'published' || (post.publishDate && new Date(post.publishDate) <= now)) {
+            if (post.status === 'published' || (post.status !== 'redirected' && post.publishDate && new Date(post.publishDate) <= now)) {
                 if (post.slug) slugs.push(post.slug);
             }
         }

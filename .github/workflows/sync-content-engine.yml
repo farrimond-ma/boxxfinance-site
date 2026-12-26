@@ -1,13 +1,8 @@
 name: Add Visibility-Gap Content
 
 on:
-  # Triggers automatically after the AI Visibility Checker completes (Monday 7am UTC).
-  # Reads the fresh results immediately and adds PM-slot blog rows for any gaps found.
-  workflow_run:
-    workflows: ["AI Visibility Check"]
-    types:
-      - completed
-
+  # Used to run after every AI Visibility Check. Stopped on 26 December 2026:
+  # Mark sets the topics now, and this queued more overlapping articles.
   # Manual trigger from GitHub UI
   workflow_dispatch:
     inputs:

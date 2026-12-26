@@ -9,6 +9,10 @@ import { EnquirySection } from '../components/EnquiryForm';
 import { ResourceHero, FinalCtaBand } from '../components/resource/ResourceHero';
 import { TocFold, TocSide } from '../components/resource/TableOfContents';
 import { headingId } from '../components/resource/articleHtml';
+import GuideSections from '../components/resource/GuideSections';
+import Faqs from '../components/resource/Faqs';
+import { BRIDGING_GUIDE, GUIDE_UPDATED } from '../data/bridgingGuide';
+import { faqSchemaFrom } from '../lib/faqSchema';
 import { pickHero } from '../components/resource/heroPool';
 import NotFound from './NotFound';
 import '../components/resource/ResourcePage.css';
@@ -18,15 +22,43 @@ import '../components/resource/ResourcePage.css';
 const ON_PAGE_FORM = ['bridging-loans', 'development-finance'];
 const ctaFor = (slug) => (ON_PAGE_FORM.includes(slug) ? '#quote' : `/chat-about-funding/${slug}`);
 
+const SITE = 'https://boxxfinance.co.uk';
+const BRIDGING_URL = `${SITE}/funding-solutions/bridging-loans`;
+const bridgingToc = [...BRIDGING_GUIDE.sections.map((s) => ({ id: headingId(s.h), text: s.h })), { id: 'section-faqs', text: 'Common questions' }];
+const bridgingSchema = [
+    {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'Bridging loans',
+        alternateName: 'Bridging finance',
+        serviceType: 'Bridging loan broker',
+        description: 'Short-term loans secured on property, arranged for landlords, homeowners and property investors across the UK.',
+        url: BRIDGING_URL,
+        areaServed: 'GB',
+        provider: { '@type': 'Organization', name: 'Boxx Finance', url: SITE, telephone: '+44 333 006 8311' },
+    },
+    {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: 'Bridging loans',
+        url: BRIDGING_URL,
+        dateModified: GUIDE_UPDATED,
+        publisher: { '@type': 'Organization', name: 'Boxx Finance', url: SITE },
+    },
+    faqSchemaFrom(BRIDGING_GUIDE.faqs),
+];
+const updated = new Date(GUIDE_UPDATED).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
 const Service = ({ slug, service }) => {
     const isBridging = slug === 'bridging-loans';
     const ctaTo = ctaFor(slug);
     const text = useRef(null);
-    const [toc, setToc] = useState([]);
+    const [toc, setToc] = useState(isBridging ? bridgingToc : []);
 
     // The headings live inside the service's own markup, so the side menu is
     // read from the page once it has rendered.
     useEffect(() => {
+        if (!text.current) return;
         setToc([...text.current.querySelectorAll('h3')].map((h) => {
             h.id = headingId(h.textContent);
             return { id: h.id, text: h.textContent };
@@ -39,7 +71,7 @@ const Service = ({ slug, service }) => {
                 title={service.metaTitle || service.title}
                 description={service.metaDescription || service.description}
                 keywords={service.metaKeywords}
-                schema={service.schema}
+                schema={isBridging ? bridgingSchema : service.schema}
                 type="service"
             />
             <ResourceHero
@@ -53,7 +85,16 @@ const Service = ({ slug, service }) => {
                 <TocSide items={toc} ctaTo={ctaTo} />
                 <article className="txt">
                     <TocFold items={toc} />
-                    <div className="prose service-text" ref={text}>{service.content}</div>
+                    {isBridging ? (
+                        <>
+                            <GuideSections sections={BRIDGING_GUIDE.sections} />
+                            <h2 id="section-faqs">Common questions</h2>
+                            <div><Faqs items={BRIDGING_GUIDE.faqs} /></div>
+                            <p>Last updated {updated}.</p>
+                        </>
+                    ) : (
+                        <div className="prose service-text" ref={text}>{service.content}</div>
+                    )}
                 </article>
             </div>
             {/* Bridging only: the sums model monthly rates and retained or

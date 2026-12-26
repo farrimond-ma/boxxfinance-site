@@ -126,6 +126,20 @@ Options -Indexes -MultiViews
   RewriteRule ^insights/bridging-loan-application-process/?$ /insights/bridging-loan-process-timeline [R=301,L]
   RewriteRule ^insights/bridging-loan-term-length/?$ /insights/bridging-loan-maximum-term [R=301,L]
   RewriteRule ^insights/same-day-bridging-loan-uk/?$ /insights/quick-bridging-loan-for-property-uk [R=301,L]
+  # 2026-12-26: ten introductions to bridging loans competed with the main page,
+  # so Google showed an article for "bridging loans". They now forward to it.
+  RewriteRule ^insights/what-is-bridging-finance/?$ /funding-solutions/bridging-loans [R=301,L]
+  RewriteRule ^insights/how-to-get-a-bridging-loan/?$ /funding-solutions/bridging-loans [R=301,L]
+  RewriteRule ^insights/bridging-finance-explained/?$ /funding-solutions/bridging-loans [R=301,L]
+  RewriteRule ^insights/bridging-loan-eligibility-criteria/?$ /funding-solutions/bridging-loans [R=301,L]
+  RewriteRule ^insights/bridging-loans-for-property-purchase-uk/?$ /funding-solutions/bridging-loans [R=301,L]
+  RewriteRule ^insights/how-do-bridging-loans-work-uk/?$ /funding-solutions/bridging-loans [R=301,L]
+  RewriteRule ^insights/bridging-finance-requirements/?$ /funding-solutions/bridging-loans [R=301,L]
+  RewriteRule ^insights/bridging-finance-how-it-works/?$ /funding-solutions/bridging-loans [R=301,L]
+  RewriteRule ^insights/bridging-finance-guide/?$ /funding-solutions/bridging-loans [R=301,L]
+  RewriteRule ^insights/bridging-loans-uk-guide/?$ /funding-solutions/bridging-loans [R=301,L]
+  RewriteRule ^insights/bridging-finance-same-day/?$ /insights/quick-bridging-loan-for-property-uk [R=301,L]
+  RewriteRule ^insights/bridging-finance-fast/?$ /insights/quick-bridging-loan-for-property-uk [R=301,L]
   RewriteRule ^insights/why-use-whole-of-market-bridging-broker/?$ /insights/bridging-loan-whole-market-search [R=301,L]
 
   # 2026-08-28: the calculator cluster. Two articles were both titled as

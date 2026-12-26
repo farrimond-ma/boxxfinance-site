@@ -14,7 +14,7 @@ on:
       services:
         description: "Comma-separated services (chatgpt,perplexity,claude,gemini)"
         required: false
-        default: "chatgpt,perplexity,claude,gemini"
+        default: "chatgpt,perplexity,claude"
       skip_sheets:
         description: "Test only: do not write to the Google Sheet"
         type: boolean
@@ -82,8 +82,10 @@ jobs:
           if [ "${{ github.event.inputs.priority_filter }}" = "high" ]; then
             FLAGS="$FLAGS --high-only"
           fi
-          SERVICES="${{ github.event.inputs.services }}"
-          if [ -n "$SERVICES" ] && [ "$SERVICES" != "chatgpt,perplexity,claude" ]; then
+          # Gemini is left out of the weekly run: its key has no quota (26 Dec 2026).
+          # Add it back to both lists once billing is on.
+          SERVICES="${{ github.event.inputs.services || 'chatgpt,perplexity,claude' }}"
+          if [ -n "$SERVICES" ] && [ "$SERVICES" != "" ]; then
             FLAGS="$FLAGS --services=$SERVICES"
           fi
           echo "flags=$FLAGS" >> $GITHUB_OUTPUT

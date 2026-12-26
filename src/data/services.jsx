@@ -597,95 +597,16 @@ export const serviceContent = {
     },
     'bridging-loans': {
         title: 'Bridging Loans',
-        metaTitle: 'Bridging Loans UK | Fast Short-Term Property Funding',
-        metaDescription: 'Fast, short-term bridging loans for homeowners, landlords and property investors — auction purchases, refurbishments and chain breaks. Speed and certainty when timing is critical.',
-        metaKeywords: 'bridging loans UK, short term property loans, auction finance, refurbishment loans',
-        description: 'Fast, short-term property funding for auction purchases, refurbishments or chain breaks. Speed and certainty when timing is critical — bridging loans structured for homeowners, landlords and property investors.',
-        schema: {
-            "@context": "https://schema.org",
-            "@type": "Service",
-            "name": "Bridging Loans",
-            "provider": {
-                "@type": "Organization",
-                "name": "Boxx Finance"
-            },
-            "description": "Fast, short-term property funding for auction purchases, refurbishments or chain breaks.",
-            "areaServed": "GB"
-        },
+        metaTitle: 'Bridging Loans UK: How They Work and What They Cost',
+        metaDescription: 'What a bridging loan is, who can get one, what it costs and how long it takes, with recent examples. Compare 50+ lenders with a UK bridging loan broker.',
+        description: 'A bridging loan is a short-term loan secured on property. It gives you the money now, and you repay it when you sell or move to a mortgage. We compare more than 50 lenders to find one that suits you.',
         image: '/images/services/bridging-loans.jpg',
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
             </svg>
         ),
-        content: (
-            <>
-                <p>A bridging loan provides short-term property funding when speed, certainty and structure matter most. Whether you are securing an auction purchase, refinancing ahead of sale, funding refurbishment, or resolving a chain break, it is designed to move quickly.</p>
-                <p>But speed alone is not enough. The structure of the facility determines whether the transaction strengthens your position or creates unnecessary risk.</p>
-                <p>At Boxx Finance, we structure every bridging loan around your exit strategy, not simply the loan term.</p>
-
-                <div className="service-spec-block">
-                    <div className="service-spec-item">
-                        <span className="service-spec-value">£50,000&ndash;£30m</span>
-                        <span className="service-spec-label">Loan size</span>
-                    </div>
-                    <div className="service-spec-item">
-                        <span className="service-spec-value">From 0.45% pcm</span>
-                        <span className="service-spec-label">Rate</span>
-                    </div>
-                    <div className="service-spec-item">
-                        <span className="service-spec-value">Up to 75%</span>
-                        <span className="service-spec-label">Loan-to-value</span>
-                    </div>
-                    <div className="service-spec-item">
-                        <span className="service-spec-value">50+</span>
-                        <span className="service-spec-label">Lenders on our panel</span>
-                    </div>
-                </div>
-                <p className="service-spec-note">Indicative range across our bridging lender panel as of September 2026 &mdash; not a quote. Actual rate and LTV depend on the property, exit strategy and loan purpose; some lenders on our panel offer up to 80% LTV on selected cases.</p>
-
-                <h3>What Is a Bridging Loan?</h3>
-                <p>A bridging loan is a short-term secured loan used to “bridge” the gap between an immediate funding requirement and a planned repayment event.</p>
-                <p>Common repayment events include: Sale of a property, refinancing onto a commercial mortgage, completion of refurbishment, planning uplift, or a development exit.</p>
-                <p>Unlike traditional property finance, bridging loans prioritise speed and flexibility. However, that flexibility must be aligned with a clear and realistic exit plan.</p>
-
-                <h3>When Is a Bridging Loan Used?</h3>
-                <p>Bridging loans are commonly used across the UK for:</p>
-                <ul>
-                    <li><strong>Auction Purchases:</strong> Require completion within 28 days. A bridging loan allows investors to secure property quickly before arranging long-term funding.</li>
-                    <li><strong>Chain Breaks:</strong> If a sale is delayed but a purchase must proceed, a bridging loan prevents the transaction collapsing.</li>
-                    <li><strong>Refurbishment Projects:</strong> Capital to improve property value prior to sale or refinance.</li>
-                    <li><strong>Planning Gain:</strong> Securing land or property ahead of planning approval or redevelopment.</li>
-                    <li><strong>Short-Term Refinancing:</strong> Providing structured breathing space when existing funding is unsuitable.</li>
-                </ul>
-
-                <h3>Why Structure Matters</h3>
-                <p>A poorly structured bridging loan can increase cost unnecessarily, restrict refinancing options, or erode profit margin. We focus on structuring finance that aligns with your exit timeline and cash flow, reducing risk at every stage.</p>
-                <p><strong>Rate matters. Exit strategy matters more.</strong></p>
-
-                <h3>Types of Bridging Loans We Arrange</h3>
-                <ul>
-                    <li><strong>Regulated Bridging Loans:</strong> For residential properties where the borrower (or family) will occupy the asset.</li>
-                    <li><strong>Unregulated Bridging Loans:</strong> For investment property, commercial property or business transactions.</li>
-                    <li><strong>Refurbishment Bridging:</strong> Funding that includes capital for light or heavy refurbishment works.</li>
-                    <li><strong>Development Exit:</strong> Designed to refinance completed developments while awaiting sale.</li>
-                </ul>
-
-                <h3>Is a Bridging Loan Right for You?</h3>
-                <p>A bridging loan is a short-term loan, not a long-term solution. If you plan to keep the property, you’ll need a longer-term mortgage to repay it, so it’s worth checking you’ll qualify before you start.</p>
-
-                <h3>Frequently Asked Questions</h3>
-                <p><strong>How quickly can a bridging loan be arranged?</strong><br />In some cases, funding can complete within 7–14 days, subject to valuation and legal process.</p>
-                <p><strong>What is the typical term of a bridging loan?</strong><br />Most facilities range from 3 to 18 months.</p>
-                <p><strong>Can interest be rolled up?</strong><br />Yes. Interest can often be retained or rolled into the facility, reducing monthly payment pressure.</p>
-                <p><strong>What loan-to-value is available on a bridging loan?</strong><br />Typically ranges from 60% to 75%, depending on asset type and exit strategy.</p>
-            </>
-        ),
-        ctaOverride: {
-            title: "Structure Your Property Transaction Properly",
-            text: "Before committing to a time-sensitive property purchase or refinance, ensure your funding structure supports your exit plan. Discuss your bridging loan requirements with our team and we will outline the most appropriate structure for your transaction.",
-            buttonText: "Discuss My Bridging Loan"
-        }
+        // The page's text is in data/bridgingGuide.js.
     },
     'buy-to-let-refinance': {
         title: 'Buy To Let Refinance',
