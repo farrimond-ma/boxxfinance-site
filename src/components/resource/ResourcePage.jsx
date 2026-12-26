@@ -54,15 +54,12 @@ const ResourcePage = ({
     return (
         <>
             <ResourceHero crumb={crumb} title={title} description={heroDescription} heroImage={heroImage}>
-                {publishedDate && author && (
-                    <div className="by">
-                        <img src={author.image} alt="" width="48" height="48" />
-                        <span>
-                            <b>{author.name}</b>
-                            {updatedDate ? 'Updated ' : ''}<time dateTime={date}>{formatDate(date, service === 'Latest News')}</time>
-                            {!loading && ` · ${minutesToRead(contentHtml)} minute read`}
-                        </span>
-                    </div>
+                {/* The author is credited at the foot of the page, to keep the top uncluttered. */}
+                {publishedDate && (
+                    <p className="by">
+                        {updatedDate ? 'Updated ' : ''}<time dateTime={date}>{formatDate(date, service === 'Latest News')}</time>
+                        {!loading && ` · ${minutesToRead(contentHtml)} minute read`}
+                    </p>
                 )}
             </ResourceHero>
 
