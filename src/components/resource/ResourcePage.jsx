@@ -65,10 +65,7 @@ const ResourcePage = ({
                             <Html html={first} />
                             <section className="af" id="quote" aria-labelledby="afh">
                                 <h2 id="afh">Get your free quote</h2>
-                                <p>
-                                    It’s free and there’s no obligation.
-                                    {type && <> See how we arrange <Link className="link" to={`/bridging-loans/${type.slug}`}>{type.title.replace(/^B/, 'b')}</Link>.</>}
-                                </p>
+                                <p>It’s free and there’s no obligation.</p>
                                 <QuoteForm page={formPage} purpose={type && /bridging/i.test(service || '') ? type.purpose : ''} />
                             </section>
                             {second && <Html html={second} />}
@@ -79,6 +76,9 @@ const ResourcePage = ({
                                 </>
                             )}
                             {closing && <div className="closing"><Html html={closing} /></div>}
+                            {type && (
+                                <p className="closing">Find out how we arrange <Link className="link" to={`/bridging-loans/${type.slug}`}>{type.title.replace(/^B/, 'b')}</Link>.</p>
+                            )}
                         </div>
                     )}
                     {videoId && (
