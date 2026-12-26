@@ -4,6 +4,7 @@ import { ResourceHero, FinalCtaBand } from './ResourceHero';
 import QuoteForm from '../QuoteForm';
 import Faqs from './Faqs';
 import KeepReading from './KeepReading';
+import PersonLinks from '../PersonLinks';
 import QuoteBar from './QuoteBar';
 import { TocFold, TocSide } from './TableOfContents';
 import { layOutArticle } from './articleHtml';
@@ -95,8 +96,7 @@ const ResourcePage = ({
                                     <p>{updatedDate ? 'Updated' : 'Published'} <time dateTime={date}>{formatDate(date, service === 'Latest News')}</time></p>
                                 )}
                                 {author.bio && <p className="bio">{author.bio}</p>}
-                                <a className="link" href={`mailto:${author.email}`}>Email {author.name}</a>
-                                {author.linkedIn && <a className="link" href={author.linkedIn} target="_blank" rel="noopener noreferrer" aria-label={`${author.name} on LinkedIn`}>LinkedIn</a>}
+                                <PersonLinks name={author.name} email={author.email} linkedIn={author.linkedIn} />
                             </div>
                         </div>
                     )}

@@ -104,6 +104,7 @@ h4 { font-size: 18px; line-height: 1.3; }
 .deals strong { display: block; font: 700 27px/1.2 var(--font-heading); color: var(--ink); } .deals span { font-size: 15px; }
 .team { display: grid; grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, 300px)); gap: clamp(24px, 4vw, 56px); }
 .team .intro p { margin: 18px 0; max-width: 38ch; } .team img.p { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; margin-bottom: 18px; } .team .link { display: inline-block; padding: 8px 14px 8px 0; }
+.plinks { display: flex; gap: 10px; margin-top: 14px; } .plinks a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 6px; color: var(--brick); transition: background .15s, color .15s; } .plinks a:hover { background: var(--brick); border-color: var(--brick); color: #fff; }
 .nacfb { display: flex; align-items: center; gap: 16px; margin-top: 30px; font-size: 15px; } .nacfb img { width: 150px; }
 .faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: clamp(24px, 6vw, 96px); align-items: start; }
 .acc { border-top: 1px solid var(--line); } .acc:last-child { border-bottom: 1px solid var(--line); }

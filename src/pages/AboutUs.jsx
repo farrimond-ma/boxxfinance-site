@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
+import PersonLinks from '../components/PersonLinks';
 import QuoteSection from '../components/QuoteSection';
 import { ResourceHero } from '../components/resource/ResourceHero';
 import { TEAM } from '../data/team';
@@ -56,8 +57,7 @@ const AboutUs = () => (
                             <h3>{p.name}</h3>
                             <p>{p.title}</p>
                             {p.bio && <p className="bio">{p.bio}</p>}
-                            <a className="link" href={`mailto:${p.email}`}>Email {p.name}</a>
-                            {p.linkedIn && <a className="link" href={p.linkedIn} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on LinkedIn`}>LinkedIn</a>}
+                            <PersonLinks name={p.name} email={p.email} linkedIn={p.linkedIn} />
                         </div>
                     </div>
                 ))}
