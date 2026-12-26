@@ -106,14 +106,17 @@ const Home = () => {
                 </div>
             </section>
 
-            <section className="figwrap" aria-label="Bridging loans at a glance">
-                <div className="in figs">
-                    {FIGURES.map(([figure, label]) => <dl key={figure}><dt>{figure}</dt><dd>{label}</dd></dl>)}
-                    <small>Indicative only. The rate and terms you are offered depend on the property, the loan to value, your circumstances and the lender, and are subject to status.</small>
+            <section className="sec"><div className="in"><LoanTypePicker /></div></section>
+
+            <section className="sec flush" id="rates">
+                <div className="in">
+                    <h2>Bridging loan rates and terms</h2>
+                    <div className="figs">
+                        {FIGURES.map(([figure, label]) => <dl key={figure}><dt>{figure}</dt><dd>{label}</dd></dl>)}
+                        <small>Indicative only. The rate and terms you are offered depend on the property, the loan to value, your circumstances and the lender, and are subject to status.</small>
+                    </div>
                 </div>
             </section>
-
-            <section className="sec"><div className="in"><LoanTypePicker /></div></section>
 
             <section className="sec flush">
                 <div className="in">
