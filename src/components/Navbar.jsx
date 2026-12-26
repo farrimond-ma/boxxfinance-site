@@ -8,6 +8,7 @@ const LINKS = [
     ['/bridging-loan-calculator', 'Calculator'],
     ['/about-us', 'About us'],
     ['/insights', 'Insights'],
+    ['/contact', 'Contact'],
 ];
 
 // White text over the hero photo, turning to a white bar once the page scrolls

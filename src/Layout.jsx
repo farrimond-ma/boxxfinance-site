@@ -9,7 +9,7 @@ import { useEffect } from 'react';
 
 // Pages where the floating "Talk to us" chat pill would compete with an
 // already-open conversion funnel, so it's suppressed there.
-const HIDE_FLOATING_CTA = ['/your-enquiry', '/book-an-appointment'];
+const HIDE_FLOATING_CTA = ['/your-enquiry', '/book-an-appointment', '/contact'];
 const hideFloatingCta = (pathname) =>
     HIDE_FLOATING_CTA.includes(pathname) || pathname.startsWith('/chat-about-funding');
 

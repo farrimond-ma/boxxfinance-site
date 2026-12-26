@@ -34,6 +34,7 @@ const Footer = () => (
                     <h3>Boxx Finance</h3>
                     <ul>
                         <li><Link to="/about-us">About us</Link></li>
+                        <li><Link to="/contact">Contact us</Link></li>
                         <li><Link to="/insights">Insights</Link></li>
                         <li><Link to="/partners">Broker partners</Link></li>
                         <li><Link to="/book-an-appointment">Book an appointment</Link></li>

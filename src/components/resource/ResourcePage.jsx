@@ -4,6 +4,7 @@ import { ResourceHero, FinalCtaBand } from './ResourceHero';
 import QuoteForm from '../QuoteForm';
 import Faqs from './Faqs';
 import KeepReading from './KeepReading';
+import QuoteBar from './QuoteBar';
 import { TocFold, TocSide } from './TableOfContents';
 import { layOutArticle, minutesToRead } from './articleHtml';
 import { faqsFromSchema } from '../../lib/faqSchema';
@@ -112,6 +113,7 @@ const ResourcePage = ({
 
             {!loading && <KeepReading post={post} locationSlug={locationSlug} />}
             <FinalCtaBand ctaTo="#quote" />
+            <QuoteBar />
         </>
     );
 };

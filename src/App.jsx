@@ -22,6 +22,7 @@ import Locations from './pages/Locations';
 import FundingSolutions from './pages/FundingSolutions';
 import Partners from './pages/Partners';
 import AboutUs from './pages/AboutUs';
+import ContactUs from './pages/ContactUs';
 import AdLandingBridgingLoans from './pages/AdLandingBridgingLoans';
 import MetaBridgingLoans from './pages/MetaBridgingLoans';
 import AdLandingBridgingUnregulated from './pages/AdLandingBridgingUnregulated';
@@ -94,6 +95,7 @@ function App() {
           <Route path="uk-sme-funding-index" element={<SmeFundingIndex />} />
           <Route path="partners" element={<Partners />} />
           <Route path="about-us" element={<AboutUs />} />
+          <Route path="contact" element={<ContactUs />} />
           <Route path="locations" element={<Locations />} />
           <Route path="locations/county/:countySlug" element={<CountyPage />} />
           <Route path="locations/:slug" element={<LocationPage />} />

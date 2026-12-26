@@ -78,6 +78,8 @@ Options -Indexes -MultiViews
   RewriteCond %{HTTP_HOST} ^www\.boxxfinance\.co\.uk [NC]
   RewriteRule ^(.*)$ https://boxxfinance.co.uk/$1 [R=301,L]
 
+  RewriteRule ^contact-us/?$ /contact [R=301,L]
+
   # ── Duplicate/cannibalising insights articles — CONSOLIDATED 2026-08-17 ────
   # An external AI review of the site (asked to compare it against a
   # competitor) flagged severe keyword cannibalisation: the same question

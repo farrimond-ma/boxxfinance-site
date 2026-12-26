@@ -1,0 +1,9 @@
+.qbar { display: none; }
+@media (max-width: 640px) {
+  .qbar { position: fixed; inset: auto 0 0; z-index: 59; display: flex; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -4px 16px #1b212914; transform: translateY(110%); visibility: hidden; transition: transform .2s, visibility .2s; }
+  .qbar.on { transform: none; visibility: visible; }
+  .qbar .b { flex: 1; min-height: 48px; padding: 8px 12px; font-size: 17px; }
+  .qbar .k { flex: 0 0 32%; gap: 8px; }
+  /* The bar replaces the round contact button on these pages. */
+  .App:has(.qbar) .contact-menu-fab, .App:has(.qbar) .contact-menu-panel { display: none; }
+}
