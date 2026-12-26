@@ -10,6 +10,10 @@ on:
         description: 'Regex on the search phrase: also list which of our pages Google shows for it'
         required: false
         default: ''
+      by_month:
+        description: 'Also show totals month by month'
+        type: boolean
+        default: false
 
 jobs:
   bands:
@@ -29,4 +33,5 @@ jobs:
         env:
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
           PAGES_FOR: ${{ inputs.pages_for }}
+          BY_MONTH: ${{ inputs.by_month }}
         run: node gsc-position-bands.js

@@ -130,6 +130,39 @@ async function main() {
     hits.slice(0, 120).forEach(r => console.log(`  pos ${r.position.toFixed(1).padStart(5)}  impr ${String(r.impressions).padStart(5)}  clicks ${r.clicks}  ${r.keys[0]}  =>  ${r.keys[1].replace('https://boxxfinance.co.uk', '')}`));
   }
 
+  // BY_MONTH: site totals and key groups per calendar month, to see whether
+  // anything is really improving.
+  if (process.env.BY_MONTH === 'true') {
+    const get = async (startDate, endDate, dimensions) => (await webmasters.searchanalytics.query({
+      siteUrl: SITE_URL, requestBody: { startDate, endDate, dimensions, rowLimit: 25000, type: 'web' },
+    })).data.rows || [];
+    const sum = (rows) => {
+      const i = rows.reduce((t, r) => t + r.impressions, 0);
+      return `clicks ${rows.reduce((t, r) => t + r.clicks, 0)}  impr ${i}  pos ${i ? (rows.reduce((t, r) => t + r.position * r.impressions, 0) / i).toFixed(1) : '-'}`;
+    };
+    console.log('\n--- BY MONTH ---');
+    const now = new Date();
+    for (let back = 8; back >= 0; back--) {
+      const first = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - back, 1));
+      const last = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - back + 1, 0));
+      const [from, to] = [first, last].map(d => d.toISOString().slice(0, 10));
+      const [site, queries, pages] = await Promise.all([get(from, to, []), get(from, to, ['query']), get(from, to, ['page'])]);
+      console.log(`${from.slice(0, 7)}  SITE ${sum(site)}  | pages shown ${pages.length}`);
+      console.log(`   named queries: ${queries.length}, page 1: ${queries.filter(r => r.position <= 10.5).length}, page 2: ${queries.filter(r => r.position > 10.5 && r.position <= 20.5).length}`);
+      const groups = {
+        'all bridging': /bridging/i, 'bridging, no brand': /^(?!.*boxx).*bridging/i, brand: /boxx/i,
+        'credit': /bridging.*(credit|ccj)|(credit|ccj).*bridging/i, 'n ireland': /(northern ireland|belfast)/i,
+        repossession: /reposs|arrears|receiver/i,
+      };
+      for (const [name, re] of Object.entries(groups)) console.log(`   ${name}: ${sum(queries.filter(r => re.test(r.keys[0])))}`);
+      const byPage = {
+        'credit page': /bridging-lenders-no-credit-check-uk$/, 'old bad credit page': /bridging-loan-bad-credit-uk$/,
+        'NI page': /bridging-finance-northern-ireland$/, homepage: /co\.uk\/$/, articles: /\/insights\//, locations: /\/locations\//,
+      };
+      for (const [name, re] of Object.entries(byPage)) console.log(`   [${name}] ${sum(pages.filter(r => re.test(r.keys[0])))}`);
+    }
+  }
+
   console.log('\nDone (nothing written).');
 }
 
