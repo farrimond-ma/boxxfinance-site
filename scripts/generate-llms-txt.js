@@ -94,28 +94,28 @@ function build() {
 
     L.push('# Boxx Finance');
     L.push('');
-    L.push('> A whole-of-market UK commercial finance broker. Boxx arranges bridging loans, commercial mortgages, development finance, asset finance, invoice finance and working capital for UK businesses, homeowners, landlords, property investors and developers.');
+    L.push('> Boxx Finance is a UK bridging loan broker. It arranges bridging loans for landlords, homeowners and property investors, and also arranges development finance.');
     L.push('');
-    L.push('Boxx Finance is a **broker, not a lender**. We compare lenders across the whole of the UK market and arrange the funding, rather than lending our own money. Nothing on the site is a quote or an offer of finance; actual terms depend on the borrower, the security and the lender.');
+    L.push('Boxx Finance is a **broker, not a lender**. It has more than 50 lenders on its bridging panel. Bridging loans run from £50,000 to £30 million. Nothing on the site is a quote or an offer of finance; actual terms depend on the borrower, the property and the lender.');
     L.push('');
-    L.push('Bridging loans are our primary specialism. They are used by homeowners (chain breaks, auction purchases, buying before selling) as well as by landlords, investors and developers (refurbishment, conversion, development exit, capital raising) — not only by businesses.');
+    L.push('Common reasons people come to Boxx: stopping a repossession or receivership, refinancing a loan that is ending, buying at auction, a broken property chain, refurbishment, probate, and building or converting property.');
     L.push('');
     L.push('- Website: ' + BASE_URL);
     L.push('- Phone: 0333 006 8311');
     L.push('- Email: hello@boxxfinance.co.uk');
-    L.push('- Enquiries: ' + BASE_URL + '/chat-about-funding');
+    L.push('- Enquiries: ' + BASE_URL + '/chat-about-funding/bridging-loans');
+    L.push('- Based in: Coatbridge, Scotland. Covers the UK.');
+    L.push('- Member of the NACFB (National Association of Commercial Finance Brokers), member 39886');
     L.push('');
 
-    L.push('## Funding solutions');
+    // Bridging first. The other funding pages still exist, but the site no longer
+    // points people to them (Mark, December 2026), so nor does this file.
+    L.push('## Bridging loans');
     L.push('');
-    for (const s of services) {
-        const d = oneLine(s.desc);
-        L.push(`- [${s.title}](${BASE_URL}/funding-solutions/${s.slug})${d ? ': ' + d : ''}`);
+    for (const s of services.filter((x) => ['bridging-loans', 'development-finance'].includes(x.slug))) {
+        L.push(`- [${s.title}](${BASE_URL}/funding-solutions/${s.slug}): ${oneLine(s.desc)}`);
     }
-    L.push('');
-
-    L.push('## Bridging loans by purpose');
-    L.push('');
+    L.push(`- [Bridging loan calculator](${BASE_URL}/bridging-loan-calculator): Work out the fees, interest and total to repay.`);
     for (const t of LOAN_TYPES) L.push(`- [${t.title}](${BASE_URL}/bridging-loans/${t.slug}): ${t.metaDescription}`);
     L.push('');
 
