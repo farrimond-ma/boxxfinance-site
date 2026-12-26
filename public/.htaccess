@@ -107,7 +107,7 @@ Options -Indexes -MultiViews
   RewriteRule ^insights/bridging-loan-for-uninhabitable-property/?$ /insights/short-term-finance-for-unmortgageable-property-uk [R=301,L]
   RewriteRule ^insights/bridging-finance-unmortgageable-property/?$ /insights/short-term-finance-for-unmortgageable-property-uk [R=301,L]
   RewriteRule ^insights/bridging-loan-uninhabitable-property-uk/?$ /insights/short-term-finance-for-unmortgageable-property-uk [R=301,L]
-  RewriteRule ^insights/bridging-loan-bad-credit/?$ /insights/bridging-loan-bad-credit-uk [R=301,L]
+  RewriteRule ^insights/bridging-loan-bad-credit(-uk)?/?$ /insights/bridging-lenders-no-credit-check-uk [R=301,L]
   RewriteRule ^insights/bridging-loan-valuation-process/?$ /insights/bridging-loan-valuation-uk [R=301,L]
   RewriteRule ^insights/bridging-loan-without-full-valuation/?$ /insights/desktop-valuation-bridging-loan [R=301,L]
   RewriteRule ^insights/monthly-vs-rolled-up-interest-bridging/?$ /insights/bridging-loan-interest-options [R=301,L]
