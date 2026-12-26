@@ -31,6 +31,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://boxxfinance.co.uk/contact</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://boxxfinance.co.uk/chat-about-funding</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -2007,6 +2012,11 @@
   </url>
   <url>
     <loc>https://boxxfinance.co.uk/insights/landlord-property-tax-tips-festive-season</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://boxxfinance.co.uk/insights/your-interest-only-buy-to-let-mortgage-has-ended-what-can-you-do</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
