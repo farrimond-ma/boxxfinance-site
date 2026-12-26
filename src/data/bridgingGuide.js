@@ -12,7 +12,7 @@ export const BRIDGING_GUIDE = {
     sections: [
         { h: 'Bridging loans at a glance', p: ['These are the ranges across the lenders on our panel, as of September 2026. They aren’t a quote. What you’d be offered depends on the property, the amount and how you’ll repay.'], ul: [
             '<strong>Loan size:</strong> £50,000 to £30 million',
-            '<strong>Interest:</strong> from 0.45% a month, typically 0.4% to 1.5% across the market',
+            '<strong>Interest:</strong> from 0.45% a month',
             '<strong>How much of the property’s value you can borrow:</strong> up to 75%, and up to 80% with some lenders in selected cases',
             '<strong>Length:</strong> usually 3 to 18 months',
             '<strong>Security:</strong> a property or land you own or are buying',

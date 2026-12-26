@@ -90,7 +90,7 @@ const Service = ({ slug, service }) => {
                             <GuideSections sections={BRIDGING_GUIDE.sections} />
                             <h2 id="section-faqs">Common questions</h2>
                             <div><Faqs items={BRIDGING_GUIDE.faqs} /></div>
-                            <p>Last updated {updated}.</p>
+                            <p style={{ marginTop: 20 }}>Last updated {updated}.</p>
                         </>
                     ) : (
                         <div className="prose service-text" ref={text}>{service.content}</div>
