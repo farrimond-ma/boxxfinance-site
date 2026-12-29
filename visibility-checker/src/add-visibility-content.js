@@ -36,6 +36,10 @@ const PILLAR_SERVICE = {
   // and Commercial Mortgage rows cannot publish under SERVICE_FILTER.
   'Buy-to-Let':          'Bridging Finance',
   'General Brand':       'Bridging Finance',
+  // 2026-12-29: added with the Broker Access pillar in checker.js. Must stay
+  // in step with ACTIVE_PILLARS there, or gaps queue rows that never publish
+  // under SERVICE_FILTER=Bridging Finance.
+  'Broker Access':       'Bridging Finance',
 };
 
 const SERVICE_META = {
