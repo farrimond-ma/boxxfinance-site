@@ -28,7 +28,14 @@ const { google } = require('googleapis');
 
 const SITE_URL = 'sc-domain:boxxfinance.co.uk';
 const SC_LAG_DAYS = 3;
-const WINDOW_DAYS = 90;
+// Default 90 days. Override to compare a short window against a matched
+// earlier one, which is the only way to see whether a change worked: a
+// 90-day window swamps a recent fix. The 2026-12-22 title and description
+// rewrite was 4 days old in a window to 2026-12-26, so about 97% of that
+// window predated it and showed nothing.
+//   WINDOW_DAYS=6 node gsc-position-bands.js
+//   START_DATE=2026-12-01 END_DATE=2026-12-06 node gsc-position-bands.js
+const WINDOW_DAYS = Number(process.env.WINDOW_DAYS || 90);
 
 // Queries that indicate someone wants the product, not an explanation of it.
 const COMMERCIAL = /\b(broker|brokers|lender|lenders|rates?|quote|apply|best|fast|cheap|compare|comparison|near me|uk)\b/i;
@@ -82,11 +89,13 @@ function table(label, rows) {
 
 async function main() {
   const webmasters = google.webmasters({ version: 'v3', auth: await auth().getClient() });
-  const endDate = dateNDaysAgo(SC_LAG_DAYS);
-  const startDate = dateNDaysAgo(SC_LAG_DAYS + WINDOW_DAYS);
+  const endDate = process.env.END_DATE || dateNDaysAgo(SC_LAG_DAYS);
+  const startDate = process.env.START_DATE || dateNDaysAgo(SC_LAG_DAYS + WINDOW_DAYS);
+  const spanDays = Math.round(
+    (new Date(endDate) - new Date(startDate)) / 86400000);
 
   console.log('\n=== Boxx — Search Console position bands ===');
-  console.log(`Window: ${startDate} to ${endDate} (${WINDOW_DAYS} days)\n`);
+  console.log(`Window: ${startDate} to ${endDate} (${spanDays} days)\n`);
 
   const res = await webmasters.searchanalytics.query({
     siteUrl: SITE_URL,
