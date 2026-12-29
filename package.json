@@ -21,7 +21,8 @@
     "deploy:full": "npm run build && node scripts/deploy-ftp.js",
     "deploy:ftp": "node scripts/deploy-ftp.js",
     "watch:deploy": "npm run split && vite build --watch --mode production",
-    "llms": "node scripts/generate-llms-txt.js"
+    "llms": "node scripts/generate-llms-txt.js",
+    "value": "node scripts/valuation/estimate-value.js"
   },
   "dependencies": {
     "pdf-parse": "^2.4.5",

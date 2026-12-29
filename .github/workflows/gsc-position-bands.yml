@@ -14,6 +14,14 @@ on:
         description: 'Also show totals month by month'
         type: boolean
         default: false
+      start_date:
+        description: 'Window start, YYYY-MM-DD. Leave blank for the last 90 days.'
+        required: false
+        default: ''
+      end_date:
+        description: 'Window end, YYYY-MM-DD. Needs start_date.'
+        required: false
+        default: ''
 
 jobs:
   bands:
@@ -34,4 +42,6 @@ jobs:
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
           PAGES_FOR: ${{ inputs.pages_for }}
           BY_MONTH: ${{ inputs.by_month }}
+          START_DATE: ${{ inputs.start_date }}
+          END_DATE: ${{ inputs.end_date }}
         run: node gsc-position-bands.js
