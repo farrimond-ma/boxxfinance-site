@@ -15,7 +15,7 @@ const NotFound = () => (
                 <div className="loc">
                     <Link to="/funding-solutions/bridging-loans">Bridging loans</Link>
                     <Link to="/bridging-loan-calculator">Bridging loan calculator</Link>
-                    <Link to="/insights">Insights</Link>
+                    <Link to="/insights">Guides</Link>
                     <Link to="/locations">Locations</Link>
                     <Link to="/chat-about-funding">Get a quote</Link>
                 </div>

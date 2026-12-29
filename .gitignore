@@ -34,6 +34,7 @@ public/api/config.php
 src/data/blogIndex.json
 src/data/locationIndex.json
 src/data/countyIndex.json
+src/data/homeArticles.json
 public/content/
 
 # NACFB compliance document drafts — not website content, not for the

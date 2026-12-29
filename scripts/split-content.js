@@ -140,3 +140,15 @@ for (const { source, index, contentDir, heavyFields, slim, enrich, publishedOnly
     `${written} content files -> ${path.relative(rootDir, contentDir)}`
   );
 }
+
+// The homepage shows the three newest bridging articles (never news). It gets its own
+// tiny file so visitors to the homepage don't download the whole article index.
+{
+  const when = (p) => new Date(p.publishedAt || p.date || 0).getTime() || 0;
+  const newest = JSON.parse(fs.readFileSync(path.join(rootDir, 'src', 'data', 'blogIndex.json'), 'utf8'))
+    .filter((p) => p && p.status === 'published' && /^bridging/i.test(p.service || ''))
+    .sort((a, b) => when(b) - when(a))
+    .slice(0, 3)
+    .map(({ slug, title, service, heroImage, heroVersion }) => ({ slug, title, service, heroImage, heroVersion }));
+  fs.writeFileSync(path.join(rootDir, 'src', 'data', 'homeArticles.json'), JSON.stringify(newest, null, 2));
+}

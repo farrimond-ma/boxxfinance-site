@@ -35,7 +35,7 @@ const Footer = () => (
                     <ul>
                         <li><Link to="/about-us">About us</Link></li>
                         <li><Link to="/contact">Contact us</Link></li>
-                        <li><Link to="/insights">Insights</Link></li>
+                        <li><Link to="/insights">Guides</Link></li>
                         <li><Link to="/partners">Broker partners</Link></li>
                         <li><Link to="/book-an-appointment">Book an appointment</Link></li>
                         <li><Link to="/privacy-policy">Privacy policy</Link></li>

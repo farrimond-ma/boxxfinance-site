@@ -187,3 +187,8 @@ h4 { font-size: 18px; line-height: 1.3; }
 @font-face { font-family: "Display Stand-in"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 500 900; size-adjust: 95.4%; ascent-override: 107%; descent-override: 32.5%; line-gap-override: 0%; }
 @font-face { font-family: "Text Stand-in"; src: local("Arial"), local("ArialMT"); font-weight: 400 500; size-adjust: 99.3%; ascent-override: 103%; descent-override: 31%; line-gap-override: 0%; }
 @font-face { font-family: "Text Stand-in"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600 900; size-adjust: 101.8%; ascent-override: 100%; descent-override: 30.5%; line-gap-override: 0%; }
+/* Three article cards: foot of articles and locations, and the homepage. */
+.more { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); margin-top: 36px; } .more img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 8px; margin-bottom: 16px; } .more a:hover h3 { color: var(--brick); }
+.more-all { margin-top: 32px; }
+@media (max-width: 1000px) { .more { grid-template-columns: 1fr 1fr; } .more a:nth-child(3) { display: none; } }
+@media (max-width: 640px) { .more { grid-template-columns: 1fr; } .more a:nth-child(3) { display: block; } }

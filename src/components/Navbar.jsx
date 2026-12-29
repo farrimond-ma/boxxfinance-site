@@ -7,7 +7,7 @@ const LINKS = [
     ['/funding-solutions/development-finance', 'Development finance'],
     ['/bridging-loan-calculator', 'Calculator'],
     ['/about-us', 'About us'],
-    ['/insights', 'Insights'],
+    ['/insights', 'Guides'],
     ['/contact', 'Contact'],
 ];
 

@@ -7,6 +7,8 @@ import BridgingCalculator from '../components/BridgingCalculator';
 import QuoteSection from '../components/QuoteSection';
 import Faqs from '../components/resource/Faqs';
 import { HOME_FAQS, homeFaqSchema } from '../data/homeFaqs';
+import { heroForPost, mobileHero } from '../components/resource/heroPool';
+import ARTICLES from '../data/homeArticles.json';
 import { DEALS } from '../data/deals';
 import { TEAM } from '../data/team';
 import { PHONE_SCHEMA } from '../lib/contact';
@@ -25,6 +27,13 @@ const STEPS = [
     ['We search our lenders', 'We look for lenders that suit your property, your timescale and how you’ll repay.'],
     ['You choose, we arrange it', 'If you’re happy with the terms, we handle the application with the lender for you.'],
 ];
+
+// Each guide shows its article's photo, unless a card before it already has that one.
+const GUIDES = ARTICLES.reduce((cards, a) => {
+    const options = [heroForPost(a), a.heroImage, '/images/hero/home-brick-homes.webp', '/images/hero/bridging-1.webp'];
+    const image = options.find((src) => src && !cards.some((c) => c.image === src));
+    return [...cards, { ...a, image }];
+}, []);
 
 const Home = () => {
     return (
@@ -160,6 +169,21 @@ const Home = () => {
                             <PersonLinks name={p.name} email={p.email} linkedIn={p.linkedIn} />
                         </div>
                     ))}
+                </div>
+            </section>
+
+            <section className="sec flush" id="guides">
+                <div className="in">
+                    <h2>Latest bridging loan guides</h2>
+                    <div className="more">
+                        {GUIDES.map((a) => (
+                            <Link key={a.slug} to={`/insights/${a.slug}`}>
+                                <img src={mobileHero(a.image)} alt="" loading="lazy" />
+                                <h3>{a.title}</h3>
+                            </Link>
+                        ))}
+                    </div>
+                    <p className="more-all"><Link className="link" to="/insights">See all guides</Link></p>
                 </div>
             </section>
 

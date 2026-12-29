@@ -119,7 +119,7 @@ const BlogPost = () => {
                 image={heroImage}
             />
             <ResourcePage
-                crumb={<><Link to="/insights">Insights</Link> &nbsp;/&nbsp; {isBridging ? <Link to="/funding-solutions/bridging-loans">Bridging loans</Link> : post.service}</>}
+                crumb={<><Link to="/insights">Guides</Link> &nbsp;/&nbsp; {isBridging ? <Link to="/funding-solutions/bridging-loans">Bridging loans</Link> : post.service}</>}
                 title={post.title}
                 heroDescription={heroDescription}
                 heroImage={heroImage}
