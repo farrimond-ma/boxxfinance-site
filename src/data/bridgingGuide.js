@@ -13,7 +13,7 @@ export const BRIDGING_GUIDE = {
         { h: 'Bridging loans at a glance', p: ['These are the ranges across the lenders on our panel, as of September 2026. They aren’t a quote. What you’d be offered depends on the property, the amount and how you’ll repay.'], ul: [
             '<strong>Loan size:</strong> £50,000 to £30 million',
             '<strong>Interest:</strong> from 0.45% a month',
-            '<strong>How much of the property’s value you can borrow:</strong> up to 75%, and up to 80% with some lenders in selected cases',
+            '<strong>How much of the property’s value you can borrow:</strong> up to 70%',
             '<strong>Length:</strong> usually 3 to 18 months',
             '<strong>Security:</strong> a property or land you own or are buying',
             '<strong>Lenders on our panel:</strong> more than 50',
@@ -32,7 +32,7 @@ export const BRIDGING_GUIDE = {
             ['Repayment', 'You sell, move to a mortgage or use other money to pay off the loan, with any interest that has built up.'],
         ] },
         { h: 'Who can get a bridging loan?', p: ['Landlords, homeowners, property investors, developers and limited companies can all apply. Lenders want to see three things.'], ul: [
-            '<strong>Enough value in the property.</strong> If the most you can borrow is 75% of its value, you need the other 25% as a deposit or as equity. You can sometimes use a second property to make up the difference.',
+            '<strong>Enough value in the property.</strong> If the most you can borrow is 70% of its value, you need the other 30% as a deposit or as equity. You can sometimes use a second property to make up the difference.',
             '<strong>A realistic way to repay.</strong> Lenders call this your exit. It’s usually a sale or a mortgage, and they’ll ask for proof.',
             '<strong>A property they’re happy to lend on.</strong> Many will accept homes that need work, empty buildings, shops with flats above and land, which a normal mortgage lender may turn down.',
         ], after: [
@@ -46,6 +46,8 @@ export const BRIDGING_GUIDE = {
             '<a href="/bridging-loans/refurbishment">Refurbishing a property</a> that a mortgage lender won’t accept as it stands',
             '<a href="/bridging-loans/probate">Probate</a>, when tax or repairs need paying before a home is sold',
             '<a href="/bridging-loans/building-and-conversion">Building or converting</a>, including finishing or selling a development',
+        ], after: [
+            'Two of these have a fuller guide of their own: <a href="/bridging-loans/refurbishment">refurbishment finance</a> for a property that needs work before a mortgage lender will accept it, and <a href="/insights/commercial-bridging-loan-uk">commercial bridging finance</a> for shops, offices, warehouses and mixed-use buildings.',
         ] },
         { h: 'How much does a bridging loan cost?', p: ['Interest is charged by the month, and there are fees on top. Compare the total you’d repay, not only the monthly rate.'], ul: [
             '<strong>Interest:</strong> typically 0.4% to 1.5% a month. You can pay it monthly, have it taken from the loan at the start, or pay it all at the end.',
@@ -91,8 +93,8 @@ export const BRIDGING_GUIDE = {
     ],
     faqs: [
         ['What is a bridging loan in simple terms?', 'It’s a short-term loan secured on property. It gives you money now and you repay it in one go later, usually by selling a property or moving to a mortgage.'],
-        ['How much can I borrow with a bridging loan?', 'Lenders on our panel offer from £50,000 to £30 million. Most will lend up to 75% of the property’s value, and some will go to 80% in selected cases.'],
-        ['Do I need a deposit for a bridging loan?', 'Usually, yes. If a lender offers 75% of the property’s value, you need to cover the other 25% with cash or with equity in another property.'],
+        ['How much can I borrow with a bridging loan?', 'Lenders on our panel offer from £50,000 to £30 million. Most will lend up to 70% of the property’s value.'],
+        ['Do I need a deposit for a bridging loan?', 'Usually, yes. If a lender offers 70% of the property’s value, you need to cover the other 30% with cash or with equity in another property.'],
         ['How quickly can I get a bridging loan?', 'Some straightforward cases complete in 7 to 14 days, but many take longer. Three loans we arranged recently took 32, 37 and 44 days.'],
         ['Do I have to make monthly payments?', 'Not always. You can pay the interest each month, have it taken from the loan at the start, or pay it all at the end. Paying at the end usually costs the most overall.'],
         ['Can I get a bridging loan with bad credit?', 'Often, yes. Lenders look mainly at the property and how you’ll repay. They’ll still check your credit history and ask about arrears, defaults or court judgments.'],
