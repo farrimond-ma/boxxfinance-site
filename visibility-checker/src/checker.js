@@ -89,6 +89,9 @@ const ACTIVE_PILLARS = new Set([
   'Second Charge',
   'General Brand',
   'Buy-to-Let',   // remapped to Bridging Finance 2026-08-25 — landlords are core business
+  // 2026-12-29: the questions a borrower asks after an AI names a lender that
+  // will not take their call. See the note on this pillar in PROMPTS below.
+  'Broker Access',
 ]);
 
 const PROMPTS = [
@@ -187,6 +190,45 @@ const PROMPTS = [
   { id: 78, pillar: "General Brand",        priority: "medium", text: "Best fintech lenders for property UK" },
   { id: 79, pillar: "General Brand",        priority: "medium", text: "Property finance comparison UK" },
   { id: 80, pillar: "General Brand",        priority: "medium", text: "Top rated property finance companies UK" },
+
+  // Broker Access (priority: high) — added 2026-12-29.
+  //
+  // Why this pillar exists. The 2026-12-29 run found Boxx mentioned 0 times in
+  // 180 results across 62 prompts, while the answers named Together 83 times,
+  // Shawbrook 53, MT Finance 50, LendInvest 49 and United Trust Bank 43.
+  // Every one of those is a lender, and specialist bridging lenders generally
+  // distribute through intermediaries only: MT Finance's own product guides
+  // are marked "For Intermediaries Only" and state they take no direct
+  // borrower applications.
+  //
+  // So the existing prompts ask questions Boxx cannot win. "Best bridging loan
+  // lenders in the UK" has a lender as its correct answer. But a borrower who
+  // acts on that answer hits a wall, because the lender will not speak to
+  // them. The question they ask next is the one a broker is the right answer
+  // to, and nobody appears to be writing for it.
+  //
+  // These prompts measure that second question. Treat the mention rate here,
+  // not the rate on the lender prompts, as the real AI visibility figure.
+  { id: 81, pillar: "Broker Access", priority: "high",   text: "Can I apply to MT Finance directly or do I need a broker?" },
+  { id: 82, pillar: "Broker Access", priority: "high",   text: "Why won't bridging lenders deal with me directly?" },
+  { id: 83, pillar: "Broker Access", priority: "high",   text: "How do I get a bridging loan if lenders are intermediary only?" },
+  { id: 84, pillar: "Broker Access", priority: "high",   text: "Do I need a broker for a bridging loan in the UK?" },
+  { id: 85, pillar: "Broker Access", priority: "high",   text: "Bridging loan broker vs going direct to a lender" },
+  { id: 86, pillar: "Broker Access", priority: "high",   text: "How do I find a bridging loan broker in Scotland?" },
+  { id: 87, pillar: "Broker Access", priority: "medium", text: "What does a bridging loan broker actually do?" },
+  { id: 88, pillar: "Broker Access", priority: "medium", text: "How much does a bridging loan broker charge?" },
+  { id: 89, pillar: "Broker Access", priority: "medium", text: "How do I check a bridging broker is legitimate?" },
+  { id: 90, pillar: "Broker Access", priority: "medium", text: "Which bridging brokers are NACFB members?" },
+
+  // Distress and maturity (priority: high) — added 2026-12-29.
+  // The repossession campaign's audience and the interest-only maturity
+  // cohort. These are broker-shaped: the borrower has a deadline and a
+  // problem, not a product to shop for. See the payment-shock thesis.
+  { id: 91, pillar: "Broker Access", priority: "high",   text: "How do I stop a repossession with a bridging loan?" },
+  { id: 92, pillar: "Broker Access", priority: "high",   text: "My interest-only buy-to-let mortgage has ended, what are my options?" },
+  { id: 93, pillar: "Broker Access", priority: "high",   text: "Can I refinance a buy-to-let if I am in arrears?" },
+  { id: 94, pillar: "Broker Access", priority: "medium", text: "Who can help if my lender has appointed an LPA receiver?" },
+  { id: 95, pillar: "Broker Access", priority: "medium", text: "Bridging loan to repay a maturing buy-to-let mortgage" },
 ];
 
 // ─── API Clients ──────────────────────────────────────────────────────────────
