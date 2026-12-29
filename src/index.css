@@ -76,6 +76,7 @@ h4 { font-size: 18px; line-height: 1.3; }
 .top .act { margin-top: 30px; }
 .top .in:has(.credit) { position: relative; }
 .top .credit { position: absolute; bottom: 10px; margin: 0; font-size: 12px; line-height: 1.3; opacity: .85; } .top .credit a { color: inherit; }
+@media (max-width: 640px) { .top .credit { bottom: 0; } }
 .crumb { font-size: 15.5px; margin-bottom: 18px; } .crumb a { text-decoration: underline; text-underline-offset: 4px; }
 /* Forms, legal pages and other pages where the photo would only get in the way. */
 .top.plain { min-height: 0; background: var(--ink); } .top.plain .in { padding-top: 150px; padding-bottom: 56px; }
