@@ -51,7 +51,7 @@ export const buys = (a) => is('auction', 'chain', 'buy')(a) || (asksOwner(a) && 
 const found = (a) => !buys(a) || a.found === 'Yes';
 const owes = (a) => owns(a) && pounds(a.owed) > 0;
 const threatened = (a) => a.purpose === 'repossession' || (owes(a) && a.threat === 'Yes');
-const works = (a) => is('refurb', 'build')(a) || a.works === 'Yes';
+const works = (a) => a.works === 'Yes'; // always asked, never assumed from the reason for the loan
 const personal = (a) => PEOPLE.includes(a.borrower);
 const repays = (a) => owes(a) && (a.purpose === 'ending' || a.existingLoan === REPAY);
 
@@ -141,7 +141,7 @@ export const STEPS = [
             { id: 'deadline', label: 'Is there a deadline? If so, when?', type: 'date', optional: true, when: is('raise', 'other', 'inherited') },
             // Development
             { id: 'units', label: 'How many homes or units will there be?', type: 'number', when: is('build') },
-            { id: 'buildStage', label: 'What stage is the building work at?', type: 'choice', options: ['Not started', 'Under way', 'Nearly finished', 'Stopped part way'], when: is('build') },
+            { id: 'buildStage', label: 'What stage is the building work at?', type: 'choice', options: ['Not started', 'Under way', 'Nearly finished', 'Finished', 'Stopped part way'], when: is('build') },
             { id: 'spent', label: 'How much has been spent on it so far?', type: 'money', zero: true, when: (a) => is('build')(a) && a.buildStage && a.buildStage !== 'Not started' },
         ],
     },
@@ -150,7 +150,7 @@ export const STEPS = [
         questions: [
             { id: 'amount', label: 'How much money do you need?', type: 'money', hint: (a) => (repays(a) ? 'Include what’s needed to repay the money you owe now.' : 'Your best estimate is fine.') },
             { id: 'speed', label: 'When do you need it?', type: 'choice', options: ['Within 2 weeks', 'Within a month', '1 to 3 months', 'No rush'] },
-            { id: 'works', label: 'Are you planning any building work?', type: 'choice', options: YES_NO, when: (a) => !is('refurb', 'build')(a) },
+            { id: 'works', label: (a) => (is('refurb', 'build')(a) ? 'Is there any building work still to do?' : 'Are you planning any building work?'), type: 'choice', options: YES_NO },
             { id: 'worksWhat', label: 'What work is planned?', type: 'long', when: works },
             { id: 'worksCost', label: 'Roughly what will the work cost?', type: 'money', when: works },
             { id: 'worksValue', label: 'What will the property be worth afterwards?', type: 'money', when: works },
