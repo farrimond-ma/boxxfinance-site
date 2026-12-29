@@ -6,7 +6,7 @@ export const TEAM = [
         bio: 'Mark helps landlords and homeowners across the UK with bridging loans, whether they need to stop a repossession, refinance or buy a property. He leads our client relationships and handles the more complex cases.',
     },
     {
-        name: 'Mark Doyle', title: 'Bridging Loans Case Manager', image: '/images/mark-doyle.webp', home: true,
+        name: 'Mark Doyle', title: 'Senior Case Manager', image: '/images/mark-doyle.webp', home: true,
         email: 'mark.doyle@boxxfinance.co.uk',
         bio: 'Mark specialises in bridging loans that help landlords refinance a property portfolio, and help landlords and homeowners stop a repossession.',
     },
