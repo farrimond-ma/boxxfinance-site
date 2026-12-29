@@ -277,43 +277,92 @@ export const LOAN_TYPES = [
         image: '/images/site/use-7.webp',
         position: '45%',
         hero: '/images/hero/loan-refurbishment.webp',
-        title: 'Bridging loans for refurbishment projects',
-        metaTitle: 'Refurbishment Bridging Loans for Landlords',
-        metaDescription: 'Borrow to buy a property that needs work, fund the refurbishment, then sell or remortgage. Tell us the purchase price, the works and your plan for a free quote.',
-        lead: 'Buy it, do it up, then sell or remortgage. We’ll find a lender for the purchase, the works or both.',
+        title: 'Refurbishment finance',
+        metaTitle: 'Refurbishment Finance and Bridging Loans UK',
+        metaDescription: 'Finance to buy and improve a property, then sell or remortgage. See typical rates, how works money is paid and a worked example, then get a free quote.',
+        lead: 'Buy it, do it up, then sell or remortgage. We’ll search our panel of more than 50 lenders for one that fits the property and the works.',
         sections: [
-            { h: 'Who this is for', p: [
-                'Most of these loans go to landlords and investors buying a property that a mortgage lender won’t touch yet, because it has no working kitchen or bathroom, has damp or roof problems, or has stood empty.',
-                'The loan gets you in and pays towards the works. Once the property is lettable or saleable, you repay it by selling or by moving to a buy-to-let mortgage.',
+            { h: 'Refurbishment finance at a glance', p: [
+                'Refurbishment finance is a short-term loan that helps you buy a property, improve it, or both. You repay it by selling the property or moving to a longer-term mortgage. It’s usually arranged as a bridging loan.',
+                'Boxx Finance is a broker, not a lender.',
+            ], table: {
+                head: ['Feature', 'Typical range'],
+                rows: [
+                    ['Loan size', '£50,000 to £30 million'],
+                    ['Interest', '0.4% to 1.5% a month'],
+                    ['Loan against current value', 'Up to 70%'],
+                    ['Loan against finished value', 'Up to 70%'],
+                    ['Term', '3 to 18 months'],
+                    ['Arrangement fee', '1% to 2% of the loan'],
+                ],
+            }, after: [
+                'These are guide figures, not a quote. What you’re offered depends on the property, the works and how you’ll repay.',
             ] },
-            { h: 'Light or heavy works', p: [
-                'Lenders sort refurbishments into two groups, and the group decides which lenders we go to.',
-            ], ul: [
-                '<strong>Light works</strong> don’t change the structure or need planning permission. New kitchens and bathrooms, rewiring, heating, plastering and decorating all count.',
-                '<strong>Heavy works</strong> do. Removing load-bearing walls, extensions, loft conversions and changing a house into an HMO usually fall here.',
-            ], after: ['If you’re adding units or changing what the building is used for, see our page on <a href="/bridging-loans/building-and-conversion">building and converting</a>.'] },
-            { h: 'How the money for the works is paid', p: [
-                'For lighter jobs, some lenders advance everything at the start. For bigger ones, the works money is normally held back and released in stages, after a surveyor confirms each stage is done.',
-                'That means you often pay the builder first and claim it back. You’ll need enough cash to carry the first stage, and we’ll work that out with you before you commit.',
+            { h: 'Who it’s for', p: [
+                'Most of these loans go to landlords and investors buying a property that a mortgage lender won’t accept yet. It may have no working kitchen or bathroom, have damp or roof problems, or have stood empty.',
+                'The loan lets you buy the property and can help pay for the works. You can also borrow against a property you already own to improve it.',
+            ] },
+            { h: 'Light or heavy refurbishment?', p: [
+                'Lenders sort projects into two main groups. The group affects which lenders will consider you, what they charge and how they pay out the works money.',
+            ], table: {
+                head: ['', 'Light refurbishment', 'Heavy refurbishment'],
+                rows: [
+                    ['Typical works', 'Kitchens, bathrooms, rewiring, heating, plastering, decorating', 'Removing load-bearing walls, extensions, loft conversions, changing a house into an HMO'],
+                    ['Structure or planning', 'Usually no structural changes or planning permission', 'Usually involves one or both'],
+                    ['Works money', 'Sometimes paid at the start', 'Usually paid in stages'],
+                    ['Cost', 'Usually lower', 'Usually higher'],
+                ],
+            }, after: [
+                'If you’re adding units or changing what the building is used for, see <a href="/bridging-loans/building-and-conversion">building and converting</a>. For shared houses, read our guide to <a href="/insights/bridging-loans-for-hmo-conversion">bridging loans for HMO conversions</a>.',
+            ] },
+            { h: 'How the works money is paid', p: [
+                'For lighter jobs, some lenders pay everything at the start. For bigger ones, the works money is normally held back and released in stages, after a surveyor confirms each stage is done.',
+                'That means you often pay the builder first and claim the money back. You’ll need enough cash to cover the first stage, and we’ll work that out with you before you commit.',
+            ] },
+            { h: 'What it costs', p: [
+                'You’ll pay interest and an arrangement fee, plus valuation and legal costs. On staged projects, you may also pay for the surveyor’s visits. Interest can often be added to the loan, so you may not have to make monthly payments.',
+                'Here is an example of a landlord buying a run-down house, improving it and remortgaging after 9 months:',
+            ], table: {
+                head: ['Item', 'Amount'],
+                rows: [
+                    ['Purchase price', '£160,000'],
+                    ['Loan towards the purchase (70%)', '£112,000'],
+                    ['Loan towards the works', '£30,000'],
+                    ['<strong>Total loan</strong>', '<strong>£142,000</strong>'],
+                    ['Interest at 0.9% a month for 9 months', '£11,502'],
+                    ['Arrangement fee at 2%', '£2,840'],
+                    ['<strong>To repay after 9 months</strong>', '<strong>£156,342</strong>'],
+                    ['Value after the works', '£225,000'],
+                    ['New mortgage at 75% of that value', '£168,750'],
+                ],
+            }, after: [
+                'In this example, the new mortgage repays the bridging loan with £12,408 to spare. If the finished house were worth only £205,000, a 75% mortgage would raise £153,750, leaving the landlord £2,592 short.',
+                '<em>This example is for illustration. It isn’t a real client or a quote. It assumes simple interest on the full £142,000 from the first day, with interest and the fee paid at the end. It leaves out the £48,000 deposit, tax, valuation and legal costs.</em>',
+                'Try your own figures in our <a href="/bridging-loan-calculator">bridging loan calculator</a>.',
+            ] },
+            { h: 'Plan how you’ll repay first', p: [
+                'If you’re keeping the property, the new mortgage has to work on the finished value and the rent. We check that before we look for the bridging loan. We also check whether your next lender wants you to have owned the property for a minimum time.',
+                'If you’re selling, allow for the works running over and the sale taking longer than you’d like. Choosing a slightly longer term can cost less than extending the loan at the end.',
             ] },
             { h: 'What we’ll ask you for', ul: [
                 'The property address and purchase price, or its value if you already own it',
                 'A list of the works with costs, ideally from your builder',
                 'What you expect the property to be worth afterwards, and why',
                 'Any planning or building control paperwork',
-                'Projects you’ve done before. A first project is fine, but tell us',
-                'Whether you’ll sell or keep it',
+                'Projects you’ve done before; a first project is fine, but tell us',
+                'Whether you’ll sell or keep the property',
             ] },
-            { h: 'Plan the way out first', p: [
-                'If you’re keeping the property, the mortgage that repays the loan has to work on the finished value and the rent. We check that before we look for the bridging loan, including whether your next lender wants you to have owned the property for a minimum time.',
-                'If you’re selling, allow for the works running over and the sale taking longer than you’d like. A loan term with some slack costs less than an extension at the end.',
+            { h: 'The risks', p: [
+                'The property used as security may be repossessed if you don’t repay the loan. Works can cost more or take longer than planned, and the finished property may be worth less than you hoped. Keep some money aside for this, and have a second way to repay if you can.',
             ] },
         ],
         faqs: [
-            ['Can a bridging loan cover the cost of the works?', 'Yes, many lenders will fund some or all of the works as well as the purchase. How much depends on the value now, the value once finished and your experience.'],
-            ['Can I get a refurbishment loan as a first-time landlord?', 'Yes, though there are fewer lenders to choose from and they tend to prefer lighter works. A clear schedule of works and a reliable builder both help.'],
-            ['Can I borrow against a property I already own to do it up?', 'Yes. If there’s already a mortgage on it, the new loan can sometimes sit behind it as a second charge, or it can repay the mortgage and fund the works together.'],
-            ['What happens if the works overrun?', 'Tell us as soon as you know. It may be possible to extend the loan or move to another lender, but both cost money and neither is guaranteed. We build in extra time from the start for that reason.'],
+            ['Can a bridging loan cover the cost of the works?', 'Yes. Some loans cover the purchase and the works, and others cover only one. How much you can borrow depends on the property’s value now, its expected value afterwards and the cost of the works.'],
+            ['Can I get refurbishment finance as a first-time landlord?', 'Yes, some lenders accept first projects. They may offer you less, or prefer lighter works. A clear list of costs and a reliable builder will help.'],
+            ['Can I borrow against a property I already own to do it up?', 'Yes, if there’s enough value in it. If it has a mortgage, the new loan may need to repay it, or your current lender may need to agree to a second loan.'],
+            ['What happens if the works overrun?', 'Tell us early. Your lender may agree to extend the loan, but this isn’t guaranteed and usually costs more. You may also be able to move to another lender.'],
+            ['Can I use it for my own home?', 'Possibly, but the loan will normally be regulated if you or a close family member live there, or plan to. Regulated bridging loans are handled by Mark Higgins t/a Boxx Mortgages (FCA reference 834273). Your home may be repossessed if you don’t keep up repayments.'],
+            ['Can I use it for a shop or office?', 'Yes. See our guide to commercial bridging finance.'],
         ],
         guides: ['bridging-loan-for-refurbishment', 'short-term-finance-for-unmortgageable-property-uk', 'short-term-finance-for-property-renovation-uk', 'bridging-loans-for-hmo-conversion'],
     },

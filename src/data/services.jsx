@@ -290,6 +290,7 @@ export const serviceContent = {
 
                 <h3>What Is a Commercial Mortgage?</h3>
                 <p>A commercial mortgage is a secured loan used to purchase or refinance offices, industrial units, retail properties, mixed-use buildings, or investment property. Terms typically range from 5 to 25 years depending on occupancy and risk profile.</p>
+                <p>Where a purchase has to complete faster than a commercial mortgage allows, or the property is not yet in a condition a mortgage lender will accept, <a href="/insights/commercial-bridging-loan-uk">commercial bridging loans</a> can cover the gap until the longer-term facility is in place.</p>
 
                 <h3>Owner-Occupied vs Investment Mortgages</h3>
                 <p><strong>Owner-Occupied:</strong> For businesses purchasing their own premises.</p>
