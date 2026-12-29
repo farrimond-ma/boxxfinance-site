@@ -30,6 +30,7 @@ const ResourcePage = ({
     title,
     heroDescription,
     heroImage,
+    photoCredit,         // town and county pages: who took the photo
     service,
     author,              // { name, title, image, bio, email, linkedIn }
     contentHtml,         // null while loading
@@ -54,7 +55,7 @@ const ResourcePage = ({
 
     return (
         <>
-            <ResourceHero crumb={crumb} title={title} description={heroDescription} heroImage={heroImage} />
+            <ResourceHero crumb={crumb} title={title} description={heroDescription} heroImage={heroImage} photoCredit={photoCredit} />
 
             <div className="in art">
                 <TocSide items={toc} />

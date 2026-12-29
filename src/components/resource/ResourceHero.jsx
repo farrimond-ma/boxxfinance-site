@@ -14,7 +14,7 @@ export const heroVars = (heroImage) => (heroImage ? {
 
 // The full-screen photo at the top of every page. `plain` swaps the photo for a
 // short dark band, for form and legal pages.
-export const ResourceHero = ({ crumb, title, description, heroImage, primaryCtaTo = '#quote', ctaLabel = 'Get my free quote', showActions = true, plain = false, children }) => (
+export const ResourceHero = ({ crumb, title, description, heroImage, primaryCtaTo = '#quote', ctaLabel = 'Get my free quote', showActions = true, plain = false, photoCredit, children }) => (
     <section className={`top${plain ? ' plain' : ''}`} style={plain ? undefined : heroVars(heroImage)}>
         <div className="in">
             {crumb && <p className="crumb">{crumb}</p>}
@@ -29,6 +29,14 @@ export const ResourceHero = ({ crumb, title, description, heroImage, primaryCtaT
                 </div>
             )}
             {children}
+            {photoCredit && (
+                <p className="credit">
+                    Photo: <a href={photoCredit.source} target="_blank" rel="nofollow noopener noreferrer">{photoCredit.by}</a>
+                    {photoCredit.licence && <>, {photoCredit.licenceUrl
+                        ? <a href={photoCredit.licenceUrl} target="_blank" rel="nofollow noopener noreferrer">{photoCredit.licence}</a>
+                        : photoCredit.licence}</>}
+                </p>
+            )}
         </div>
     </section>
 );

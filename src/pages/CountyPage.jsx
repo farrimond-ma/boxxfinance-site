@@ -5,7 +5,7 @@ import SEO from '../components/SEO';
 import ResourcePage from '../components/resource/ResourcePage';
 import ResourceHero from '../components/resource/ResourceHero';
 import { PHONE_SCHEMA } from '../lib/contact';
-import { pickHero } from '../components/resource/heroPool';
+import { placeHero } from '../components/resource/heroPool';
 
 const AUTHOR = {
     name: 'Mark Higgins',
@@ -94,7 +94,8 @@ const CountyPage = () => {
                 formPage={`County: /locations/county/${page.slug}`}
                 title={displayTitle}
                 heroDescription={heroDescription}
-                heroImage={pickHero(page.slug)}
+                heroImage={placeHero(page)}
+                photoCredit={fullPage ? fullPage.photoCredit : null}
                 service="Bridging Finance"
                 author={AUTHOR}
                 contentHtml={fullPage ? (fullPage.content || '<p>No page content found.</p>') : null}

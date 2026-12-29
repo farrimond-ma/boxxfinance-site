@@ -5,7 +5,7 @@ import SEO from '../components/SEO';
 import ResourcePage from '../components/resource/ResourcePage';
 import ResourceHero from '../components/resource/ResourceHero';
 import { PHONE_SCHEMA } from '../lib/contact';
-import { pickHero } from '../components/resource/heroPool';
+import { placeHero } from '../components/resource/heroPool';
 
 const AUTHOR = {
     name: 'Mark Higgins',
@@ -16,10 +16,6 @@ const AUTHOR = {
     linkedIn: 'https://www.linkedin.com/in/mark-higgins-05ab363b2/',
 };
 
-// Rotate location heroes across the curated bridging-property pool (fetched
-// by scripts/fetch-bridging-heroes.js) so the 95 pages don't all share one
-// image. Deterministic per slug. If the pool isn't present yet the background
-// simply falls back to solid navy — no broken image.
 const LocationPage = () => {
     const { slug } = useParams();
 
@@ -104,7 +100,8 @@ const LocationPage = () => {
                 formPage={`Location: /locations/${page.slug}`}
                 title={displayTitle}
                 heroDescription={heroDescription}
-                heroImage={pickHero(page.slug)}
+                heroImage={placeHero(page)}
+                photoCredit={fullPage ? fullPage.photoCredit : null}
                 service={page.service}
                 author={AUTHOR}
                 contentHtml={fullPage ? (fullPage.content || '<p>No page content found.</p>') : null}

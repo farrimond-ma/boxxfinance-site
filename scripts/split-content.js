@@ -13,6 +13,16 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 
+// Photos of the towns and counties (Wikimedia Commons, credited on the page).
+// The index gets only the file name; the credit travels with the page's content.
+const placePhotos = JSON.parse(fs.readFileSync(path.join(rootDir, 'src', 'data', 'placePhotos.json'), 'utf8'));
+const withPhoto = (kind) => (item) => {
+  const found = placePhotos[kind][item[kind]];
+  if (!found) return item;
+  const { file, ...photoCredit } = found;
+  return { ...item, photo: file, photoCredit };
+};
+
 const SPLITS = [
   {
     source: path.join(rootDir, 'src', 'data', 'blogPosts.json'),
@@ -34,13 +44,15 @@ const SPLITS = [
     source: path.join(rootDir, 'src', 'data', 'locationPages.json'),
     index: path.join(rootDir, 'src', 'data', 'locationIndex.json'),
     contentDir: path.join(rootDir, 'public', 'content', 'locations'),
-    heavyFields: ['content', 'faqSchema'],
+    heavyFields: ['content', 'faqSchema', 'photoCredit'],
+    enrich: withPhoto('location'),
   },
   {
     source: path.join(rootDir, 'src', 'data', 'countyPages.json'),
     index: path.join(rootDir, 'src', 'data', 'countyIndex.json'),
     contentDir: path.join(rootDir, 'public', 'content', 'counties'),
-    heavyFields: ['content', 'faqSchema'],
+    heavyFields: ['content', 'faqSchema', 'photoCredit'],
+    enrich: withPhoto('county'),
   },
 ];
 
@@ -99,8 +111,9 @@ function normaliseFaqSchema(item) {
   return { ...item, [key]: { ...schema, '@type': 'FAQPage', mainEntity } };
 }
 
-for (const { source, index, contentDir, heavyFields, slim, publishedOnly } of SPLITS) {
-  const items = JSON.parse(fs.readFileSync(source, 'utf8'));
+for (const { source, index, contentDir, heavyFields, slim, enrich, publishedOnly } of SPLITS) {
+  const raw = JSON.parse(fs.readFileSync(source, 'utf8'));
+  const items = enrich ? raw.map((item) => item && enrich(item)) : raw;
 
   fs.rmSync(contentDir, { recursive: true, force: true });
   fs.mkdirSync(contentDir, { recursive: true });

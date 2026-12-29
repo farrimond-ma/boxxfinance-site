@@ -14,7 +14,12 @@ const HERO_POOL = [1, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 
 
 const slugHash = (slug) => [...String(slug)].reduce((a, c) => a + c.charCodeAt(0), 0);
 
-// Pages with no specific subject (locations, counties, service pages).
+// Town and county pages show a photo of the place itself. `photo` is added to the
+// index by split-content.js from src/data/placePhotos.json; a place without one
+// falls back to the shared pool.
+export const placeHero = (page) => (page.photo ? `/images/places/${page.photo}.webp` : pickHero(page.slug));
+
+// Pages with no specific subject (service pages).
 export const pickHero = (slug) => HERO_POOL[slugHash(slug) % HERO_POOL.length];
 
 // Bridging articles are matched to a picture of what they are about. The old
@@ -69,6 +74,6 @@ export const heroForPost = (post) => {
 
 export default HERO_POOL;
 
-// Phone-sized copies exist for the shared pool only, not for each article's own photo.
+// Phone-sized copies exist for the shared pool and the place photos only, not for each article's own photo.
 export const mobileHero = (url) =>
-    /^\/images\/hero\/[^?]+\.webp$/i.test(url || '') ? url.replace(/\.webp$/i, '-800.webp') : url;
+    /^\/images\/(?:hero|places)\/[^?]+\.webp$/i.test(url || '') ? url.replace(/\.webp$/i, '-800.webp') : url;
