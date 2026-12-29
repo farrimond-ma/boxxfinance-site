@@ -322,6 +322,7 @@ function readSitemapRoutes() {
   // served HTML and got the homepage's title and image for every one of them.
   const SHARED_NOINDEX_ROUTES = [
     '/your-enquiry',
+    '/tell-us-what-you-need',
     '/bridging-enquiry',
     '/development-finance-enquiry',
     '/book-an-appointment',

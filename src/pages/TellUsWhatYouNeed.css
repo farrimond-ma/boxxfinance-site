@@ -1,0 +1,28 @@
+/* /tell-us-what-you-need */
+.tell { max-width: calc(720px + 2 * var(--edge)); padding: clamp(36px, 5vw, 64px) var(--edge) clamp(56px, 7vw, 100px); }
+.tell h2 { font-size: clamp(27px, 2.8vw, 36px); margin-bottom: 26px; } .tell h2:focus { outline: none; }
+.tell .count { font-weight: 600; color: var(--brick); margin-bottom: 8px; }
+.tell progress { display: block; width: 100%; height: 6px; margin-bottom: 30px; border: 0; border-radius: 3px; overflow: hidden; background: var(--line); appearance: none; }
+.tell progress::-webkit-progress-bar { background: var(--line); } .tell progress::-webkit-progress-value { background: var(--brick); } .tell progress::-moz-progress-bar { background: var(--brick); }
+.tell .q { margin: 0 0 28px; padding: 0; border: 0; min-width: 0; }
+.tell .q > label, .tell legend { display: block; padding: 0; margin-bottom: 9px; font-weight: 600; color: var(--ink); } .tell .opt { font-weight: 400; color: var(--text); }
+.tell input:not([type=radio]), .tell textarea { display: block; width: 100%; min-height: 54px; padding: 12px 14px; border: 1px solid var(--edge-line); border-radius: 6px; background: #fff; color: var(--ink); font: inherit; }
+.tell textarea { resize: vertical; } .tell input::placeholder { color: #6d747d; opacity: 1; }
+.tell .short input { max-width: 260px; } .tell [aria-invalid] { border-color: var(--brick); box-shadow: 0 0 0 1px var(--brick); }
+.tell .q small { display: block; margin-top: 8px; font-size: 15px; line-height: 1.45; color: var(--text); } .tell .err { margin-top: 8px; font-weight: 600; color: var(--brick); }
+.tell .opts { display: flex; flex-wrap: wrap; gap: 10px; }
+.tell .opts label { position: relative; display: flex; align-items: center; min-height: 50px; padding: 10px 18px; border: 1px solid var(--edge-line); border-radius: 6px; background: #fff; font-weight: 600; line-height: 1.3; color: var(--ink); cursor: pointer; }
+.tell .opts label:hover { border-color: var(--brick); } .tell .opts label.on { background: var(--brick); border-color: var(--brick); color: #fff; }
+.tell .opts input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .tell .opts label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+.tell .cards .opts { display: grid; grid-template-columns: 1fr 1fr; } .tell .cards label { min-height: 62px; }
+.tell .gbp { position: relative; display: block; } .tell .gbp i { position: absolute; left: 14px; top: 0; line-height: 54px; font-style: normal; color: var(--text); } .tell .gbp input { padding-left: 30px; }
+.tell .adr { position: relative; }
+.tell .adr ul { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); max-height: 300px; overflow: auto; margin: 0; padding: 0; list-style: none; border: 1px solid var(--edge-line); border-radius: 6px; background: #fff; box-shadow: 0 8px 24px rgb(27 33 41 / .16); }
+.tell .adr li { padding: 13px 14px; line-height: 1.35; color: var(--ink); cursor: pointer; } .tell .adr li + li { border-top: 1px solid var(--line); } .tell .adr li:hover, .tell .adr li[aria-selected=true] { background: var(--pale); }
+.tell .tip { margin-bottom: 26px; padding: 16px 18px; border-radius: 6px; background: var(--pale); }
+.tell .move { display: flex; gap: 14px; margin-top: 10px; } .tell .move [type=submit] { flex: 1; max-width: 340px; } .tell .fine { margin: 18px 0; }
+.tell .chk { margin-bottom: 28px; } .tell .chk header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+.tell .chk h3 { font-size: 21px; margin: 0; } .tell .chk button { min-height: 44px; padding: 0 4px; border: 0; background: none; font: inherit; font-weight: 600; cursor: pointer; }
+.tell .chk dl { margin: 0; } .tell .chk dl div { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--line); } .tell .chk dd { margin: 0; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.tell .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 640px) { .tell .cards .opts { grid-template-columns: 1fr; } .tell .cards label { min-height: 54px; } .tell .chk dl div { grid-template-columns: 1fr; gap: 3px; } .tell .short input { max-width: none; } }

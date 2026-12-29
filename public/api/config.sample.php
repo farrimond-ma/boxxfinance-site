@@ -35,4 +35,9 @@ return [
     // draft an automatic text reply to a closed-lead nurture text. Must match the CRM's own
     // 'ai_sms_reply_key' config value exactly. Leave as CHANGE_ME to keep that endpoint disabled.
     'SMS_REPLY_KEY' => 'CHANGE_ME',
+
+    // Ideal Postcodes key for the address box on /tell-us-what-you-need (address.php). Until it is
+    // set, visitors type the address. ADDRESS_DAILY_MAX caps the paid lookups in a day.
+    'ADDRESS_KEY' => 'CHANGE_ME',
+    'ADDRESS_DAILY_MAX' => 60,
 ];

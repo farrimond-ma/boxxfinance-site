@@ -9,7 +9,7 @@ import { useEffect } from 'react';
 
 // Pages where the floating "Talk to us" chat pill would compete with an
 // already-open conversion funnel, so it's suppressed there.
-const HIDE_FLOATING_CTA = ['/your-enquiry', '/book-an-appointment', '/contact'];
+const HIDE_FLOATING_CTA = ['/your-enquiry', '/tell-us-what-you-need', '/book-an-appointment', '/contact'];
 const hideFloatingCta = (pathname) =>
     HIDE_FLOATING_CTA.includes(pathname) || pathname.startsWith('/chat-about-funding');
 
@@ -24,7 +24,7 @@ const Layout = () => {
         <div className="App">
             <ChatWidgetProvider>
                 <ReengageOpener />
-                <Navbar minimal={pathname === '/your-enquiry' || pathname === '/book-an-appointment'} />
+                <Navbar minimal={pathname === '/your-enquiry' || pathname === '/tell-us-what-you-need' || pathname === '/book-an-appointment'} />
                 <main>
                     <Outlet />
                 </main>

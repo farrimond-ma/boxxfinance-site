@@ -27,6 +27,7 @@ import AdLandingBridgingLoans from './pages/AdLandingBridgingLoans';
 import MetaBridgingLoans from './pages/MetaBridgingLoans';
 import AdLandingBridgingUnregulated from './pages/AdLandingBridgingUnregulated';
 import YourEnquiry from './pages/YourEnquiry';
+import TellUsWhatYouNeed from './pages/TellUsWhatYouNeed';
 import EnquiryForm from './components/EnquiryForm';
 import AdStopRepossession from './pages/AdStopRepossession';
 import BookAppointment from './pages/BookAppointment';
@@ -73,6 +74,7 @@ function App() {
           <Route path="chat-about-funding" element={<MultiStepForm />} />
           <Route path="chat-about-funding/:slug" element={<MultiStepForm />} />
           <Route path="your-enquiry" element={<YourEnquiry />} />
+          <Route path="tell-us-what-you-need" element={<TellUsWhatYouNeed />} />
           <Route path="progress-your-application" element={<OldEnquiryLink />} />
           {/* 2026-11-26: the two web enquiry forms (brief, then the visitor chooses a call or
               more questions). Deliberately separate from your-enquiry above,
