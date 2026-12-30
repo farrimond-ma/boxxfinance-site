@@ -289,10 +289,10 @@ export const LOAN_TYPES = [
                 head: ['Feature', 'Typical range'],
                 rows: [
                     ['Loan size', '£50,000 to £30 million'],
-                    ['Interest', '0.4% to 1.5% a month'],
+                    ['Interest', '0.45% to 1.5% a month'],
                     ['Loan against current value', 'Up to 70%'],
                     ['Loan against finished value', 'Up to 70%'],
-                    ['Term', '3 to 18 months'],
+                    ['Term', '3 to 24 months'],
                     ['Arrangement fee', '1% to 2% of the loan'],
                 ],
             }, after: [

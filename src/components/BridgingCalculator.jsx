@@ -119,7 +119,7 @@ const BridgingCalculator = ({ ctaTo = '#quote', heading = 'Work out what it woul
                                 <div className="n">£<input type="number" min="0" step="250" value={otherFees} onChange={(e) => setOtherFees(e.target.value)} /></div>
                             </label>
                         </div>
-                        <p className="hint">Rates are typically 0.4% to 1.5% a month and arrangement fees 1% to 2%.</p>
+                        <p className="hint">Rates are typically 0.45% to 1.5% a month and arrangement fees 1% to 2%.</p>
                     </div>
 
                     <div className="res" aria-live="polite">

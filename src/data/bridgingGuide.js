@@ -14,7 +14,7 @@ export const BRIDGING_GUIDE = {
             '<strong>Loan size:</strong> £50,000 to £30 million',
             '<strong>Interest:</strong> from 0.45% a month',
             '<strong>How much of the property’s value you can borrow:</strong> up to 70%',
-            '<strong>Length:</strong> usually 3 to 18 months',
+            '<strong>Length:</strong> usually 3 to 24 months',
             '<strong>Security:</strong> a property or land you own or are buying',
             '<strong>Lenders on our panel:</strong> more than 50',
         ] },
@@ -50,7 +50,7 @@ export const BRIDGING_GUIDE = {
             'Two of these have a fuller guide of their own: <a href="/bridging-loans/refurbishment">refurbishment finance</a> for a property that needs work before a mortgage lender will accept it, and <a href="/insights/commercial-bridging-loan-uk">commercial bridging finance</a> for shops, offices, warehouses and mixed-use buildings.',
         ] },
         { h: 'How much does a bridging loan cost?', p: ['Interest is charged by the month, and there are fees on top. Compare the total you’d repay, not only the monthly rate.'], ul: [
-            '<strong>Interest:</strong> typically 0.4% to 1.5% a month. You can pay it monthly, have it taken from the loan at the start, or pay it all at the end.',
+            '<strong>Interest:</strong> typically 0.45% to 1.5% a month. You can pay it monthly, have it taken from the loan at the start, or pay it all at the end.',
             '<strong>Arrangement fee:</strong> typically 1% to 2% of the loan, usually added to it.',
             '<strong>Valuation fee:</strong> depends on the property and its value. You normally pay this before the loan completes.',
             '<strong>Legal fees:</strong> you usually pay the lender’s solicitor as well as your own.',

@@ -38,7 +38,7 @@ const STEPS = [
 
 const FAQS = [
     { q: 'How quickly can a bridging loan be arranged?', a: 'In some cases, funding can complete within 7 to 14 days, subject to valuation and legal process. Timing depends on how quickly a valuation and legal work can be completed.' },
-    { q: 'What is the typical term of a bridging loan?', a: 'Most facilities run from 3 to 18 months, structured around your specific exit — a sale, a refinance onto a commercial mortgage, or completion of a development.' },
+    { q: 'What is the typical term of a bridging loan?', a: 'Most facilities run from 3 to 24 months, structured around your specific exit — a sale, a refinance onto a commercial mortgage, or completion of a development.' },
     { q: 'What loan-to-value is available?', a: 'Typically 60% to 75%, depending on the asset type and your exit strategy. We structure the facility around the exit, not just the headline rate.' },
     { q: 'Can interest be rolled up rather than paid monthly?', a: 'Yes. Interest can often be retained or rolled into the facility, reducing monthly payment pressure during the term.' },
     { q: 'Is a bridging loan regulated?', a: 'It depends on the property. Loans secured on a residential property you or a family member will live in are regulated; bridging for investment or commercial property is typically unregulated. We arrange both.' },
@@ -51,7 +51,7 @@ const AdLandingBridgingLoans = () => {
         <div className="adlp">
             <SEO
                 title="Bridging Loans UK | Fast Funding Quote"
-                description="Fast bridging loans from £50,000. Panel-of-lenders comparison, terms from 3 to 18 months. Get a same-day quote from Boxx Finance."
+                description="Fast bridging loans from £50,000. Panel-of-lenders comparison, terms from 3 to 24 months. Get a same-day quote from Boxx Finance."
                 noIndex={true}
             />
 
