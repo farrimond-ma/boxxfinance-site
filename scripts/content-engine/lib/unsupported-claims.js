@@ -20,6 +20,10 @@ const PATTERNS = [
   /\byears of experience (?:in |of )?(?:arranging|helping|funding)\b|\b(?:over|more than) a decade of\b/i,
   /\b(?:we|boxx(?: finance)?|our (?:team|brokers))\b[^.?!]{0,30}\b(?:arranged|helped|funded|completed|handled) (?:hundreds|dozens|thousands|countless|numerous)\b/i,
   /\b(?:clients?|colleagues?) of ours\b|\bone of our (?:clients|borrowers|landlords|developers)\b/i,
+  // One article was written as a broker telling their own clients' stories
+  /\bin my experience\b|\bclients? of mine\b|\bI(?:['’]ve| have)? (?:seen|see|worked on|lost count|always tell|been involved|arranged)\b|\bI['’]ve (?:seen|worked|lost|been)\b/,
+  /(?<!\b(?:once|when|after|until|if) )\bwe had\b/i,
+  /\b(?:our pipeline|our deal flow|(?:our|my) desk|through our doors)\b|\bcalls we get\b/i,
   // "Most loans we arrange in Hitchin..." implies a track record
   /\b(?:most|majority of|typical|most common|most frequent) (?:[\w’'-]+ ){1,8}?we (?:arrange|handle|place|deal with)(?! (?:both|bridging|finance|loans|funding|more|larger|smaller|the|a|auction)\b)/i,
   /\b(?:we|boxx(?: finance)?|our team) (?:recently |once |also )?(?:arranged|helped|funded|completed|placed|secured|closed)\b(?!\s*$)/i,
