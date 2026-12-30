@@ -16,6 +16,7 @@ const { fetchPexelsImage } = require('./lib/news-images');
 const { serviceImageQueries } = require('./lib/service-image-queries');
 const { loanPageFor, linksTo, ensureLoanPageLink } = require('./lib/loan-page');
 const { stripNotes, openingProblem, keepOpening } = require('./lib/article-opening');
+const { NO_CLAIMS_RULE, findUnsupportedClaims, assertNoUnsupportedClaims } = require('./lib/unsupported-claims');
 
 // Schema for the generated article, passed as a structured output so the model
 // CANNOT return unparseable JSON. Without it, the model occasionally emits an
@@ -641,7 +642,7 @@ ${isGuide ? LANDLORD_GUIDE_STRUCTURE.replace('SERVICE_URL', serviceUrl).replace(
 - Open with a single <p> of 50-70 words that directly and definitively answers the core question. Use declarative language ("X is...", "Businesses use X when...") — NOT hedging. This is what Google AI Overviews and ChatGPT extract as a featured answer. Within this opening paragraph, link the product name to the service page (${serviceUrl}) using keyword-rich anchor text (e.g. "${row.keyword}") — this counts toward the 3+ service-page links required below.
 - <h2> What this means in practice</h2>
 - <h2> How it works</h2>
-- <h2> Typical scenarios</h2>  ← Open with exactly this sentence (adapt only for singular/plural if you include more than one example): "The scenario below is illustrative — a composite example reflecting the shape of deals of this kind, not a specific, identifiable transaction." Then include ONE example with CONCRETE FIGURES: loan amount, loan-to-value, term, the exit, and a plausible completion timescale — bridging completions routinely run 3-6 weeks in practice, so do not default to an implausibly fast single-digit-working-day figure to sound impressive. Frame it explicitly as hypothetical — "Consider a landlord in [town] who needs..." — NOT as something that already happened ("A landlord in [town] needed..."). Do NOT use "we arranged", "we've placed", "a deal we handled", "real numbers", "anonymised", or any other phrasing that claims this is a real, specific, previously-completed Boxx case — it isn't one, and claiming otherwise is what this instruction exists to prevent. Vary the town, figures and scenario every time — do not reuse the town or day-count from this instruction itself, and do not let the example above become a template you echo. A scenario without numbers is not acceptable.
+- <h2> Typical scenarios</h2>  ← Open with exactly this sentence (adapt only for singular/plural if you include more than one example): "This is an illustration, not a real client or a quote." Then include ONE example with CONCRETE FIGURES: loan amount, loan-to-value, term, the exit, and a plausible completion timescale — bridging completions routinely run 3-6 weeks in practice, so do not default to an implausibly fast single-digit-working-day figure to sound impressive. Frame it explicitly as hypothetical — "Consider a landlord in [town] who needs..." — NOT as something that already happened ("A landlord in [town] needed..."). Do NOT use "we arranged", "we've placed", "a deal we handled", "real numbers", "anonymised", or any other phrasing that claims this is a real, specific, previously-completed Boxx case — it isn't one, and claiming otherwise is what this instruction exists to prevent. Vary the town, figures and scenario every time — do not reuse the town or day-count from this instruction itself, and do not let the example above become a template you echo. A scenario without numbers is not acceptable.
 - <h2> What lenders look for</h2>  ← REQUIRED SECTION. Concrete underwriting detail: typical loan-to-value ranges, realistic timescales from enquiry to funds, what security is acceptable, what evidence of the exit lenders expect, and the most common reasons applications are declined. This is the section competitors copy least and readers value most — be specific, use real UK ranges, never generic.
 - <h2> Common mistakes</h2>
 - <h2> Alternatives or comparisons</h2>  ← MUST state plainly when this product is the WRONG choice and what to use instead. Naming the situations where the reader should NOT take this product — and what genuinely suits them better — is the strongest trust signal on the page. Do not hedge it or bury it.
@@ -659,6 +660,8 @@ ${isGuide ? '' : `WORD COUNT — this is a hard requirement, not a guideline:
 - Each FAQ answer must be 40-70 words
 - Articles under 2000 words fail the site's SEO audit and are rejected, so expand thin sections with practical detail, realistic UK figures and broker insight before returning
 `}
+
+${NO_CLAIMS_RULE}
 
 AI SEARCH (AEO) — additional rules for Google AI Overviews and Perplexity:
 - SOURCING IS REQUIRED, not optional. Every article must cite at least one named, dated official source for a figure it uses — the FCA, the Bank of England, the ONS, UK Finance, HMRC, the Ministry of Justice or a named published dataset — written so the reader can see where the number came from, e.g. "FCA mortgage lending statistics, Q3 2026" or "Ministry of Justice mortgage possession statistics, Q2 2026". Only 15% of the existing library does this, and the site has never once been cited by an AI answer engine; an undated, unsourced page gets passed over in favour of the source itself. Name the body AND the period. If you do not have a real source for a figure, do not invent one: use the hedged general wording described in the compliance rules instead, and cite a named source for a different figure you do have.
@@ -944,6 +947,9 @@ function auditContentHtml(html, keyword, { guide = false, loanPage = null } = {}
   // keyword "PD rights bridging finance UK" and nothing checked the output.
   // Body-level compliance is not enough when the title is the thing people and
   // search engines see first.
+  for (const claim of findUnsupportedClaims(html))
+    issues.push(`Claims past work nobody has confirmed: "${claim.slice(0, 200)}" — rewrite the sentence as what Boxx does or what can happen, with no "we've", "we see" or "our experience"`);
+
   if (/bridging finance/i.test(html))
     issues.push('Body uses "bridging finance" — rewrite as "bridging loans" or "short-term property finance"');
 
@@ -1556,6 +1562,8 @@ async function main() {
 
   const host = relatedBlogs.length ? posts.find(p => p.slug === relatedBlogs[0].slug) : null;
   if (addInboundLink(host, finalSlug)) console.log(`Inbound related-article link added from: ${host.slug}`);
+  // Last check before it goes live: the fix passes above can leave a claim in.
+  assertNoUnsupportedClaims(newPost, finalSlug);
   posts.push(newPost);
   await pushBlogPostsFile(posts, sha, finalSlug);
   await updateSheetRow(sheets, row.rowIndex, finalSlug, fullUrl, publishedAt);

@@ -1,5 +1,6 @@
 require('dotenv').config();
 const { Octokit } = require('@octokit/rest');
+const { findClaimsInRecord } = require('./lib/unsupported-claims');
 
 // ─── Config ───────────────────────────────────────────────────────────────────
 const SITE_URL        = 'https://boxxfinance.co.uk';
@@ -93,6 +94,10 @@ function auditPostData(posts) {
       if (/\babout how (do|does|can|should|would|is|are)\b/i.test(text))
         pf.push(issue('ERROR', field, 'Ungrammatical "about how do/does/can..." construction — broken keyword insertion'));
     }
+
+    // ── Claims about past work that nobody has confirmed
+    for (const claim of new Set(findClaimsInRecord(post)))
+      pf.push(issue('ERROR', 'claims', `Claims past work nobody has confirmed: "${claim.slice(0, 160)}"`));
 
     // ── Content length
     // ERROR only for truly empty/broken content (< 300 words).

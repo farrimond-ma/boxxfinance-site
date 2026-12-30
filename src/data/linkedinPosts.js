@@ -463,7 +463,7 @@ export const linkedinPosts = [
     content: `
       <p>The biggest, most expensive mistake UK business owners make isn't choosing the wrong lender. It's waiting too long to apply.</p>
 
-      <p>In our experience, founders only think about funding when they desperately need it. Cash flow is suffocatingly tight. A massive VAT bill is due. A critical supplier invoice just landed. Or an incredible opportunity appeared that requires immediate capital.</p>
+      <p>Some founders only think about funding when they desperately need it. Cash flow is suffocatingly tight. A massive VAT bill is due. A critical supplier invoice just landed. Or an incredible opportunity appeared that requires immediate capital.</p>
 
       <p>By that point, the immense pressure is already on, and your leverage is gone.</p>
 

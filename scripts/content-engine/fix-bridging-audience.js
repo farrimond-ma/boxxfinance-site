@@ -9,6 +9,7 @@
 require('dotenv').config();
 const { Octokit } = require('@octokit/rest');
 const Anthropic = require('@anthropic-ai/sdk');
+const { NO_CLAIMS_RULE, assertNoUnsupportedClaims } = require('./lib/unsupported-claims');
 
 const octokit = new Octokit({ auth: process.env.GH_TOKEN || process.env.GITHUB_PAT });
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
@@ -75,13 +76,13 @@ THIS IS THE MOST IMPORTANT SECTION. Genuine local market insight:
 - Common bridging deal types and structures seen in this area
 - Lender appetite for ${city} property and how loan-to-value works locally
 - Any regional factors relevant to bridging finance in this city
-This must feel written by someone who actually arranges bridging loans in ${city} — not a generic paragraph with the city name swapped in. 2–3 substantive paragraphs.
+This must be specific to ${city} — not a generic paragraph with the city name swapped in. 2–3 substantive paragraphs.
 
 4. <h2>Our Bridging Loan Solutions for ${city} Borrowers</h2>
 What Boxx actually offers — loan amounts, terms, lender types, timescales, exit strategies (sale, remortgage, development completion). Link ${serviceUrl} at least once more using keyword-rich anchor text (e.g. "specialist bridging loan solutions"). Practical and specific — no waffle. 1–2 paragraphs.
 
 5. <h2>What a Typical Bridging Loan in ${city} Looks Like</h2>
-Open with exactly this sentence: "The example below is illustrative — a composite reflecting the shape of deals of this kind, not a specific, identifiable transaction." Then ONE example about a homeowner, landlord, or property investor — NOT a business — framed explicitly as hypothetical: "Consider a ${city}-based [homeowner / landlord / property investor] who needs..." NOT "Recently, we helped..." or any other phrasing that claims this is a real, specific, previously-completed Boxx case. Include a realistic loan amount, the challenge (chain break, auction deadline, refurbishment), what would be arranged, and the likely outcome. 1 solid paragraph.
+Open with exactly this sentence: "This is an illustration, not a real client or a quote." Then ONE example about a homeowner, landlord, or property investor — NOT a business — framed explicitly as hypothetical: "Consider a ${city}-based [homeowner / landlord / property investor] who needs..." NOT "Recently, we helped..." or any other phrasing that claims this is a real, specific, previously-completed Boxx case. Include a realistic loan amount, the challenge (chain break, auction deadline, refurbishment), what would be arranged, and the likely outcome. 1 solid paragraph.
 
 6. <h2>How the Process Works</h2>
 Four clear steps: initial enquiry → lender matching → offer received → completion. Brief and reassuring — show it's straightforward. Use a numbered list or 4 short sentences.
@@ -134,14 +135,16 @@ async function regenerate(city, relatedBlogs) {
   const response = await anthropic.messages.create({
     model: MODEL,
     max_tokens: 6000,
-    system: `You are an experienced UK commercial finance broker at Boxx Finance writing a location-specific landing page. Write as a trusted local expert. Natural, human, advisory tone. Never use em dashes. Never use generic AI phrases. No markdown, no backticks, no code fences. Return only a raw JSON object with no wrapper, no explanation.`,
+    system: `You are an experienced UK commercial finance broker at Boxx Finance writing a location-specific landing page. ${NO_CLAIMS_RULE} Natural, human, advisory tone. Never use em dashes. Never use generic AI phrases. No markdown, no backticks, no code fences. Return only a raw JSON object with no wrapper, no explanation.`,
     messages: [{ role: 'user', content: bridgingPrompt(city, serviceUrl, chatUrl, blogLinksText) }],
   });
 
   const rawText = response.content && response.content[0] && response.content[0].type === 'text'
     ? response.content[0].text : '';
   const raw = rawText.replace(/```json/g, '').replace(/```/g, '').replace(/“/g, '"').replace(/”/g, '"').trim();
-  return JSON.parse(raw);
+  const page = JSON.parse(raw);
+  assertNoUnsupportedClaims(page, `Bridging loans in ${city}`);
+  return page;
 }
 
 const PUSH_EVERY = 10; // commit progress periodically — a 116-page run takes a while

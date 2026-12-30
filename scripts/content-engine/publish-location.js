@@ -2,6 +2,7 @@ require('dotenv').config();
 const { Octokit } = require('@octokit/rest');
 const { createOpenAICompatClient } = require('./lib/anthropic-openai-shim');
 const { parseModelJson, logJsonFailure } = require('./lib/parse-model-json');
+const { NO_CLAIMS_RULE, assertNoUnsupportedClaims } = require('./lib/unsupported-claims');
 
 // Structured output schema — same reason as publish-blog.js: the model embeds a
 // large HTML document in a JSON string and occasionally emits an unescaped `"`
@@ -234,7 +235,7 @@ THIS IS THE MOST IMPORTANT SECTION. Genuine local market insight:
 - Common deal types and funding structures seen in this area
 - Lender appetite and how it applies to ${row.city} businesses
 - Any regional factors relevant to ${row.service.toLowerCase()} in this city
-This must feel written by someone who actually brokers deals in ${row.city} — not a generic paragraph with the city name swapped in. 2–3 substantive paragraphs.
+This must be specific to ${row.city} — not a generic paragraph with the city name swapped in. 2–3 substantive paragraphs.
 
 4. <h2>Our ${row.service} Solutions for ${row.city} Businesses</h2>
 What Boxx actually offers — amounts, terms, lender types, timescales. Link ${serviceUrl} at least once more using keyword-rich anchor text (e.g. "specialist ${row.service.toLowerCase()} solutions"). Practical and specific — no waffle. 1–2 paragraphs.
@@ -319,7 +320,7 @@ THIS IS THE MOST IMPORTANT SECTION. Genuine local market insight:
 - Common bridging deal types and structures seen in this area
 - Lender appetite for ${city} property and how loan-to-value works locally
 - Any regional factors relevant to bridging loans in this city
-This must feel written by someone who actually arranges bridging loans in ${city} — not a generic paragraph with the city name swapped in. 2–3 substantive paragraphs.
+This must be specific to ${city} — not a generic paragraph with the city name swapped in. 2–3 substantive paragraphs.
 
 4. <h2>Our Bridging Loan Solutions for ${city} Borrowers</h2>
 What Boxx actually offers — loan amounts, terms, lender types, timescales, exit strategies (sale, remortgage, development completion). Link ${serviceUrl} at least once more using keyword-rich anchor text (e.g. "specialist bridging loan solutions"). Practical and specific — no waffle. 1–2 paragraphs.
@@ -442,7 +443,7 @@ async function generateLocationPage(row, relatedBlogs) {
     messages: [
       {
         role: 'system',
-        content: `You are an experienced UK commercial finance broker at Boxx Finance writing a location-specific landing page. Write as a trusted local expert who genuinely understands the business finance landscape in this city. Natural, human, advisory tone — as if speaking directly to a local business owner. Never use em dashes. Never use generic AI phrases ("in today's landscape", "navigating the challenges", etc.). No markdown, no backticks, no code fences. Return only a raw JSON object with no wrapper, no explanation.`,
+        content: `You are an experienced UK commercial finance broker at Boxx Finance writing a location-specific landing page. Write as someone who knows the business finance landscape in this city, without claiming any local track record. ${NO_CLAIMS_RULE} Natural, human, advisory tone — as if speaking directly to a local business owner. Never use em dashes. Never use generic AI phrases ("in today's landscape", "navigating the challenges", etc.). No markdown, no backticks, no code fences. Return only a raw JSON object with no wrapper, no explanation.`,
       },
       {
         role: 'user',
@@ -472,6 +473,8 @@ async function generateLocationPage(row, relatedBlogs) {
   if (page.metaDescription) {
     page.metaDescription = fixComplianceLanguage(page.metaDescription).text;
   }
+
+  assertNoUnsupportedClaims(page, `${row.service} in ${row.city}`);
 
   return page;
 }

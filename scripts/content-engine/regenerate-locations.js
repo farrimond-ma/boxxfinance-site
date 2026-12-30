@@ -19,6 +19,7 @@ require('dotenv').config();
 const { Octokit } = require('@octokit/rest');
 const OpenAI = require('openai');
 const { google } = require('googleapis');
+const { NO_CLAIMS_RULE, assertNoUnsupportedClaims } = require('./lib/unsupported-claims');
 
 const octokit = new Octokit({ auth: process.env.GH_TOKEN || process.env.GITHUB_PAT });
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
@@ -100,7 +101,7 @@ async function generateLocationPage(service, city, slug, relatedBlogs) {
     messages: [
       {
         role: 'system',
-        content: `You are an experienced UK commercial finance broker at Boxx Finance writing a location-specific landing page. Write as a trusted local expert who genuinely understands the business finance landscape in this city. Natural, human, advisory tone — as if speaking directly to a local business owner. Never use em dashes. Never use generic AI phrases ("in today's landscape", "navigating the challenges", etc.). No markdown, no backticks, no code fences. Return only a raw JSON object with no wrapper, no explanation.`,
+        content: `You are an experienced UK commercial finance broker at Boxx Finance writing a location-specific landing page. Write as someone who knows the business finance landscape in this city, without claiming any local track record. ${NO_CLAIMS_RULE} Natural, human, advisory tone — as if speaking directly to a local business owner. Never use em dashes. Never use generic AI phrases ("in today's landscape", "navigating the challenges", etc.). No markdown, no backticks, no code fences. Return only a raw JSON object with no wrapper, no explanation.`,
       },
       {
         role: 'user',
@@ -130,13 +131,13 @@ THIS IS THE MOST IMPORTANT SECTION. Genuine local market insight:
 - Common deal types and funding structures seen in this area
 - Lender appetite and how it applies to ${city} businesses
 - Any regional factors relevant to ${service.toLowerCase()} in this city
-This must feel written by someone who actually brokers deals in ${city} — not a generic paragraph with the city name swapped in. 2–3 substantive paragraphs.
+This must be specific to ${city} — not a generic paragraph with the city name swapped in. 2–3 substantive paragraphs.
 
 4. <h2>Our ${service} Solutions for ${city} Businesses</h2>
 What Boxx actually offers — amounts, terms, lender types, timescales. Link ${serviceUrl} at least once more using keyword-rich anchor text (e.g. "specialist ${service.toLowerCase()} solutions"). Practical and specific — no waffle. 1–2 paragraphs.
 
 5. <h2>What a Typical ${service} Deal in ${city} Looks Like</h2>
-Open with exactly this sentence: "The example below is illustrative — a composite reflecting the shape of deals of this kind, not a specific, identifiable transaction." Then ONE example framed explicitly as hypothetical — "Consider a ${city}-based [specific type of business] that needs..." NOT "Recently, we helped..." or any other phrasing that claims this is a real, specific, previously-completed Boxx case. Include a realistic funding amount, the challenge faced, what product would be arranged, and the likely outcome. 1 solid paragraph.
+Open with exactly this sentence: "This is an illustration, not a real client or a quote." Then ONE example framed explicitly as hypothetical — "Consider a ${city}-based [specific type of business] that needs..." NOT "Recently, we helped..." or any other phrasing that claims this is a real, specific, previously-completed Boxx case. Include a realistic funding amount, the challenge faced, what product would be arranged, and the likely outcome. 1 solid paragraph.
 
 6. <h2>How the Process Works</h2>
 Four clear steps: initial enquiry → lender matching → offer received → completion. Brief and reassuring — show it's straightforward. Use a numbered list or 4 short sentences.
@@ -190,6 +191,7 @@ faqSchema: valid @type: FAQPage object, exactly matching the FAQ section in cont
     throw new Error(`Failed to parse GPT response as JSON for ${service} in ${city}`);
   }
 
+  assertNoUnsupportedClaims(page, `${service} in ${city}`);
   return page;
 }
 

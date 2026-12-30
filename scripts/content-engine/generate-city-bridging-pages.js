@@ -7,6 +7,7 @@
 require('dotenv').config();
 const { Octokit } = require('@octokit/rest');
 const Anthropic = require('@anthropic-ai/sdk');
+const { NO_CLAIMS_RULE, assertNoUnsupportedClaims } = require('./lib/unsupported-claims');
 
 const octokit = new Octokit({ auth: process.env.GH_TOKEN || process.env.GITHUB_PAT });
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
@@ -54,7 +55,7 @@ async function generate(city, relatedBlogs) {
   const response = await anthropic.messages.create({
     model: MODEL,
     max_tokens: 6000,
-    system: `You are an experienced UK commercial finance broker at Boxx Finance writing a location-specific landing page. Write as a trusted local expert who genuinely understands the business finance landscape in this city. Natural, human, advisory tone — as if speaking directly to a local business owner. Never use em dashes. Never use generic AI phrases ("in today's landscape", "navigating the challenges", etc.). No markdown, no backticks, no code fences. Return only a raw JSON object with no wrapper, no explanation.`,
+    system: `You are an experienced UK commercial finance broker at Boxx Finance writing a location-specific landing page. Never claim a local track record. ${NO_CLAIMS_RULE} Show that you understand the business finance landscape in this city. Natural, human, advisory tone — as if speaking directly to a local business owner. Never use em dashes. Never use generic AI phrases ("in today's landscape", "navigating the challenges", etc.). No markdown, no backticks, no code fences. Return only a raw JSON object with no wrapper, no explanation.`,
     messages: [
       {
         role: 'user',
@@ -90,7 +91,7 @@ This must feel written by someone who actually brokers deals in ${city} — not 
 What Boxx actually offers — amounts, terms, lender types, timescales, exit strategies. Link ${serviceUrl} at least once more using keyword-rich anchor text (e.g. "specialist bridging loan solutions"). Practical and specific — no waffle. 1–2 paragraphs.
 
 5. <h2>What a Typical Bridging Loan in ${city} Looks Like</h2>
-Open with exactly this sentence: "The example below is illustrative — a composite reflecting the shape of deals of this kind, not a specific, identifiable transaction." Then ONE example framed explicitly as hypothetical: "Consider a ${city}-based [property investor / homeowner / developer] who needs..." NOT "Recently, we helped..." or any other phrasing that claims this is a real, specific, previously-completed Boxx case. Include a realistic funding amount, the challenge (chain break, auction deadline, refurb, development exit), what would be arranged, and the likely outcome. 1 solid paragraph.
+Open with exactly this sentence: "This is an illustration, not a real client or a quote." Then ONE example framed explicitly as hypothetical: "Consider a ${city}-based [property investor / homeowner / developer] who needs..." NOT "Recently, we helped..." or any other phrasing that claims this is a real, specific, previously-completed Boxx case. Include a realistic funding amount, the challenge (chain break, auction deadline, refurb, development exit), what would be arranged, and the likely outcome. 1 solid paragraph.
 
 6. <h2>How the Process Works</h2>
 Four clear steps: initial enquiry → lender matching → offer received → completion. Brief and reassuring. Use a numbered list or 4 short sentences.
@@ -142,6 +143,7 @@ faqSchema: valid @type: FAQPage object, exactly matching the FAQ section in cont
     .replace(/“/g, '"').replace(/”/g, '"')
     .trim();
   const page = JSON.parse(raw);
+  assertNoUnsupportedClaims(page, `Bridging loans in ${city}`);
 
   // Force canonical bridging-loans naming regardless of model output
   const slug = `bridging-loans-${citySlug(city)}`;

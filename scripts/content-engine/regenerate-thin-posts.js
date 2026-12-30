@@ -16,6 +16,7 @@ const { Octokit } = require('@octokit/rest');
 const { createOpenAICompatClient } = require('./lib/anthropic-openai-shim');
 const { isBridgingService, pickBridgingHero } = require('./lib/bridging-hero');
 const Anthropic = require('@anthropic-ai/sdk');
+const { NO_CLAIMS_RULE, assertNoUnsupportedClaims } = require('./lib/unsupported-claims');
 const sharp     = require('sharp');
 const path      = require('path');
 const fs        = require('fs');
@@ -197,7 +198,9 @@ faqSchema must be a valid FAQ schema object matching the FAQ in contentHtml exac
 Keyword: ${keyword}
 Title: ${post.title}
 Service: ${service}
-Category: ${service}`;
+Category: ${service}
+
+${NO_CLAIMS_RULE}`;
 
   const response = await openai.chat.completions.create({
     model: 'gpt-4o', max_tokens: 8000,
@@ -400,6 +403,7 @@ async function main() {
   // 2. Humanize
   console.log('Humanizing content...');
   article.contentHtml = await humanize(article.contentHtml, meta.author);
+  assertNoUnsupportedClaims(article, post.slug);
 
   // 3. Hero image — bridging renders from the curated pool, so assign a pool
   //    image directly (no per-slug Pexels duplicate). Non-bridging re-fetches.
