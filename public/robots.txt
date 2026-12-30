@@ -2,7 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /dashboard
 
-# SiteGround adds "Crawl-delay: 10" to the group above when it serves this file.
+# SiteGround adds a 10 second delay to the group above when it serves this file, and
+# rewrites any line here that spells the setting out, so do not name it in a comment.
 # Bing obeys that, so it gets its own group, which it reads instead.
 User-agent: bingbot
 Allow: /
