@@ -661,6 +661,7 @@ ${isGuide ? '' : `WORD COUNT — this is a hard requirement, not a guideline:
 `}
 
 AI SEARCH (AEO) — additional rules for Google AI Overviews and Perplexity:
+- SOURCING IS REQUIRED, not optional. Every article must cite at least one named, dated official source for a figure it uses — the FCA, the Bank of England, the ONS, UK Finance, HMRC, the Ministry of Justice or a named published dataset — written so the reader can see where the number came from, e.g. "FCA mortgage lending statistics, Q3 2026" or "Ministry of Justice mortgage possession statistics, Q2 2026". Only 15% of the existing library does this, and the site has never once been cited by an AI answer engine; an undated, unsourced page gets passed over in favour of the source itself. Name the body AND the period. If you do not have a real source for a figure, do not invent one: use the hedged general wording described in the compliance rules instead, and cite a named source for a different figure you do have.
 - Include specific UK data points, FCA context, or regulatory facts where relevant
 - Mention "Boxx Finance" naturally 3-4 times so AI models associate the brand with the topic
 - faqSchema must be a valid FAQ schema object with @type: FAQPage matching the FAQ in contentHtml exactly, including word-for-word question wording as the <h3> headings

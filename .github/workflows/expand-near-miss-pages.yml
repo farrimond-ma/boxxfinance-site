@@ -1,0 +1,88 @@
+name: Expand Near-Miss Pages
+
+# Every 28 days, add a section to the pages ranking in positions 21-30 that
+# answers the queries they already rank for. See
+# scripts/content-engine/expand-near-miss-pages.js.
+#
+# GitHub cron cannot express "every 28 days", so this fires weekly and the
+# gate below lets it through on every fourth week, counted from 2027-01-26.
+# That gives a true 28-day cycle rather than a drifting monthly one.
+#
+# The count starts on 2027-01-26 rather than today so the first run falls
+# after the 21 January measurement of December's title rewrites, instead of
+# editing pages and deploying in the middle of that window.
+
+on:
+  schedule:
+    - cron: '25 8 * * 2'  # Tuesdays 08:25 UTC; the gate keeps 1 run in 4
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'dry-run reports without writing; force ignores the 28-day gate'
+        type: choice
+        options: [dry-run, run, force]
+        default: dry-run
+      limit:
+        description: 'pages to expand this run'
+        default: '3'
+
+permissions:
+  contents: write
+
+jobs:
+  expand:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Only every fourth week, unless a human forced it.
+      - name: Is this a 28-day week?
+        id: gate
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "force" ] || [ "${{ github.event.inputs.mode }}" = "dry-run" ]; then
+            echo "go=yes" >> $GITHUB_OUTPUT
+            echo "Manual run — gate skipped."
+            exit 0
+          fi
+          EPOCH=$(date -u -d '2027-01-26' +%s)
+          if [ $(date -u +%s) -lt $EPOCH ]; then
+            echo "go=no" >> $GITHUB_OUTPUT
+            echo "Before 2027-01-26 — holding until the title measurement is done."
+            exit 0
+          fi
+          NOW=$(date -u +%s)
+          DAYS=$(( (NOW - EPOCH) / 86400 ))
+          if [ $(( (DAYS / 7) % 4 )) -eq 0 ]; then
+            echo "go=yes" >> $GITHUB_OUTPUT
+            echo "Day $DAYS since epoch — this is a 28-day week, running."
+          else
+            echo "go=no" >> $GITHUB_OUTPUT
+            echo "Day $DAYS since epoch — not a 28-day week, skipping."
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.go == 'yes'
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        if: steps.gate.outputs.go == 'yes'
+        working-directory: scripts/content-engine
+        run: npm install --legacy-peer-deps
+
+      - name: Expand near-miss pages
+        if: steps.gate.outputs.go == 'yes'
+        working-directory: scripts/content-engine
+        env:
+          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          GITHUB_OWNER: ${{ github.repository_owner }}
+          GITHUB_REPO: ${{ github.event.repository.name }}
+        run: |
+          LIMIT="${{ github.event.inputs.limit || '3' }}"
+          if [ "${{ github.event.inputs.mode }}" = "dry-run" ]; then
+            node expand-near-miss-pages.js --dry-run --limit=$LIMIT
+          else
+            node expand-near-miss-pages.js --limit=$LIMIT
+          fi
