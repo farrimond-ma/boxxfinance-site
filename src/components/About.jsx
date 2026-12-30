@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { PHONE, PHONE_HREF } from '../lib/contact';
 import './About.css';
 
 // Homepage teaser (2026-09). The full six-paragraph story plus these same
@@ -68,7 +69,7 @@ const About = () => {
                                     <a href="mailto:mark@boxxfinance.co.uk" className="director-email gold-link">mark@boxxfinance.co.uk</a>
                                 </div>
                                 <div className="contact-link-row">
-                                    <a href="tel:01236702070" className="director-phone gold-link">01236 702070</a>
+                                    <a href={PHONE_HREF} className="director-phone gold-link">{PHONE}</a>
                                 </div>
                                 <div className="contact-link-row">
                                     <a href="https://www.linkedin.com/in/mark-higgins-05ab363b2/" target="_blank" rel="noopener noreferrer" className="director-linkedin-btn" title="Connect on LinkedIn">
@@ -92,7 +93,7 @@ const About = () => {
                                     <a href="mailto:tara@boxxfinance.co.uk" className="director-email gold-link">tara@boxxfinance.co.uk</a>
                                 </div>
                                 <div className="contact-link-row">
-                                    <a href="tel:01236702070" className="director-phone gold-link">01236 702070</a>
+                                    <a href={PHONE_HREF} className="director-phone gold-link">{PHONE}</a>
                                 </div>
                                 <div className="contact-link-row">
                                     <a href="https://www.linkedin.com/in/commercial-funding/" target="_blank" rel="noopener noreferrer" className="director-linkedin-btn" title="Connect on LinkedIn">

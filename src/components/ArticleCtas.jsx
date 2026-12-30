@@ -1,13 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { serviceCtaTo } from './resource/serviceSlug';
+import { PHONE, PHONE_HREF } from '../lib/contact';
 
 // Conversion blocks injected into article pages at RENDER time (not baked into
 // generated content) so every article — existing and future — gets identical,
 // centrally-editable CTAs. Copy lives here and nowhere else.
 
-const PHONE_DISPLAY = '01236 702070';
-const PHONE_HREF = 'tel:01236702070';
+// Taken from lib/contact so the CTA number cannot drift from the rest of
+// the site again: these were still the old landline after the number changed.
+const PHONE_DISPLAY = PHONE;
 
 const isBridging = (service) => (service || '').toLowerCase().includes('bridging');
 

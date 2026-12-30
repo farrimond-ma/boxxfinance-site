@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AMOUNT_BANDS } from './AmountBandSelect';
 import { useChatWidget } from './chat/ChatWidgetContext';
+import { PHONE } from '../lib/contact';
 import './Contact.css';
 
 const Contact = () => {
@@ -100,7 +101,7 @@ const Contact = () => {
                             <span className="icon">📞</span>
                             <div>
                                 <h4>Phone</h4>
-                                <p>01236 702070</p>
+                                <p>{PHONE}</p>
                             </div>
                         </div>
 
