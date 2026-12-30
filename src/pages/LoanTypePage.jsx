@@ -9,11 +9,10 @@ import Faqs from '../components/resource/Faqs';
 import KeepReading from '../components/resource/KeepReading';
 import QuoteSection from '../components/QuoteSection';
 import { faqSchemaFrom } from '../lib/faqSchema';
+import { ORG_REF, SITE, breadcrumbSchema } from '../lib/schema';
 import { loanTypeBySlug } from '../data/loanTypes';
 import NotFound from './NotFound';
 import '../components/resource/ResourcePage.css';
-
-const SITE = 'https://boxxfinance.co.uk';
 
 /** /bridging-loans/<slug>: one page for each reason people borrow. */
 const LoanTypePage = () => {
@@ -32,16 +31,9 @@ const LoanTypePage = () => {
             description: type.metaDescription,
             url,
             areaServed: 'GB',
-            provider: { '@type': 'Organization', name: 'Boxx Finance', url: SITE },
+            provider: ORG_REF,
         },
-        {
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'Bridging loans', item: `${SITE}/funding-solutions/bridging-loans` },
-                { '@type': 'ListItem', position: 2, name: type.name, item: url },
-            ],
-        },
+        breadcrumbSchema([['Bridging loans', '/funding-solutions/bridging-loans'], [type.name, `/bridging-loans/${type.slug}`]]),
         faqSchemaFrom(type.faqs),
     ];
 

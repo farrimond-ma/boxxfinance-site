@@ -2,4 +2,10 @@ User-agent: *
 Allow: /
 Disallow: /dashboard
 
+# SiteGround adds "Crawl-delay: 10" to the group above when it serves this file.
+# Bing obeys that, so it gets its own group, which it reads instead.
+User-agent: bingbot
+Allow: /
+Disallow: /dashboard
+
 Sitemap: https://boxxfinance.co.uk/sitemap.xml

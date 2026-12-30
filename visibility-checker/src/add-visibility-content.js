@@ -43,7 +43,7 @@ const PILLAR_SERVICE = {
 };
 
 const SERVICE_META = {
-  'Bridging Finance':    { slug: 'bridging-finance',    author: 'Mark Higgins',    url: '/funding-solutions/bridging-finance'    },
+  'Bridging Finance':    { slug: 'bridging-finance',    author: 'Mark Higgins',    url: '/funding-solutions/bridging-loans'      },
   'Development Finance': { slug: 'development-finance', author: 'Mark Higgins',    url: '/funding-solutions/development-finance' },
   'Commercial Mortgage': { slug: 'commercial-mortgages',author: 'Mark Higgins',    url: '/funding-solutions/commercial-mortgages'},
   'Invoice Finance':     { slug: 'invoice-finance',     author: 'Tara Jameson',    url: '/funding-solutions/invoice-finance'     },

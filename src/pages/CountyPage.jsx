@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import countyPages from '../data/countyIndex.json';
 import SEO from '../components/SEO';
+import { ORG_REF, breadcrumbSchema } from '../lib/schema';
 import ResourcePage from '../components/resource/ResourcePage';
 import ResourceHero from '../components/resource/ResourceHero';
 import { PHONE_SCHEMA } from '../lib/contact';
@@ -65,16 +66,13 @@ const CountyPage = () => {
         url: `https://boxxfinance.co.uk/locations/county/${page.slug}`,
         telephone: PHONE_SCHEMA,
         areaServed: { '@type': 'AdministrativeArea', name: page.county, containedInPlace: { '@type': 'Country', name: 'United Kingdom' } },
-        provider: {
-            '@type': 'Organization',
-            name: 'Boxx Finance',
-            url: 'https://boxxfinance.co.uk',
-        },
+        provider: ORG_REF,
         serviceType: 'Bridging Loans',
     };
+    const crumbs = breadcrumbSchema([['Locations', '/locations'], [page.county, `/locations/county/${page.slug}`]]);
     const pageSchema = fullPage && fullPage.faqSchema
-        ? [localServiceSchema, fullPage.faqSchema]
-        : [localServiceSchema];
+        ? [localServiceSchema, crumbs, fullPage.faqSchema]
+        : [localServiceSchema, crumbs];
     const displayTitle = (page.title || '').split('|')[0].trim();
     const heroDescription = page.metaDescription || displayTitle;
 

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import locationPages from '../data/locationIndex.json';
 import SEO from '../components/SEO';
+import { ORG_REF, breadcrumbSchema } from '../lib/schema';
 import ResourcePage from '../components/resource/ResourcePage';
 import ResourceHero from '../components/resource/ResourceHero';
 import { PHONE_SCHEMA } from '../lib/contact';
@@ -69,16 +70,13 @@ const LocationPage = () => {
         url: `https://boxxfinance.co.uk/locations/${page.slug}`,
         telephone: PHONE_SCHEMA,
         areaServed: { '@type': 'City', name: page.location, containedInPlace: { '@type': 'Country', name: 'United Kingdom' } },
-        provider: {
-            '@type': 'Organization',
-            name: 'Boxx Finance',
-            url: 'https://boxxfinance.co.uk',
-        },
+        provider: ORG_REF,
         serviceType: serviceName,
     };
+    const crumbs = breadcrumbSchema([['Locations', '/locations'], [page.location, `/locations/${page.slug}`]]);
     const pageSchema = fullPage && fullPage.faqSchema
-        ? [localServiceSchema, fullPage.faqSchema]
-        : [localServiceSchema];
+        ? [localServiceSchema, crumbs, fullPage.faqSchema]
+        : [localServiceSchema, crumbs];
     // Some location titles carry a "| Commercial Finance Broker" meta suffix;
     // strip it so the big hero H1 reads cleanly (full title still used for SEO).
     const displayTitle = (page.title || '').split('|')[0].trim();

@@ -18,7 +18,7 @@ const SHEET_TAB = 'ContentEngine';
 // ── Pillars ───────────────────────────────────────────────────────────────────
 
 const PILLARS = [
-  { name: 'Bridging Finance',      slug: 'bridging-finance',      url: '/funding-solutions/bridging-finance',      priority: 1 },
+  { name: 'Bridging Finance',      slug: 'bridging-finance',      url: '/funding-solutions/bridging-loans',        priority: 1 },
   { name: 'Business Loans',        slug: 'business-loans',        url: '/funding-solutions/business-loans',        priority: 2 },
   { name: 'Development Finance',   slug: 'development-finance',   url: '/funding-solutions/development-finance',   priority: 3 },
   { name: 'Invoice Finance',       slug: 'invoice-finance',       url: '/funding-solutions/invoice-finance',       priority: 4 },

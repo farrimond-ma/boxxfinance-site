@@ -67,6 +67,20 @@ jobs:
           echo "=== DIST TEST ARTICLE ==="
           ls -la dist/insights/test-article-for-github-publishing || true
 
+      # Read by the IndexNow workflow once this one has finished. Never blocks a deploy:
+      # if it fails, IndexNow finds nothing to read and reports the failure itself.
+      - name: Fingerprint pages for IndexNow
+        continue-on-error: true
+        run: node scripts/indexnow.js manifest page-fingerprints.json
+
+      - name: Keep the fingerprints
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: page-fingerprints
+          path: page-fingerprints.json
+          retention-days: 3
+
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:
@@ -87,9 +101,3 @@ jobs:
           # single deploy.
           exclude: |
             **/api/config.php
-
-      - name: Ping search engines with updated sitemap
-        run: |
-          curl -s "https://www.google.com/ping?sitemap=https://boxxfinance.co.uk/sitemap.xml" || true
-          curl -s "https://www.bing.com/webmaster/ping.aspx?siteMap=https://boxxfinance.co.uk/sitemap.xml" || true
-          echo "Search engine sitemap pings sent"

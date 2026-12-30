@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import smeData from '../data/smeFundingData.json';
 import { ResourceHero } from '../components/resource/ResourceHero';
+import { ORG_REF, SITE } from '../lib/schema';
 import './SmeFundingIndex.css';
 
 // UK SME Funding Index — rebuilt 2026-07-15 on real Bank of England data.
@@ -15,7 +16,6 @@ import './SmeFundingIndex.css';
 // RULE: never render a number that is not present in smeFundingData.json, and
 // never present a stale observation as the current month.
 
-const SITE = 'https://boxxfinance.co.uk';
 
 const byKey = (key) => smeData.series.find((s) => s.key === key) || null;
 
@@ -99,7 +99,7 @@ const SmeFundingIndex = () => {
         dateModified: smeData.retrievedAt,
         license: smeData.source.licenceUrl,
         isBasedOn: { '@type': 'Dataset', name: smeData.source.name, url: smeData.source.url },
-        creator: { '@type': 'Organization', name: 'Boxx Finance', url: SITE },
+        creator: ORG_REF,
         sourceOrganization: { '@type': 'Organization', name: 'Bank of England', url: 'https://www.bankofengland.co.uk' },
         variableMeasured: smeData.series.map((s) => ({
             '@type': 'PropertyValue',

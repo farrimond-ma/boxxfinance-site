@@ -47,6 +47,7 @@ on:
       - "Publish Pinterest Pin"
       - "Content Engine Health Check"
       - "Deploy Site"
+      - "IndexNow"
       - "Regenerate Thin Posts"
       - "AI Visibility Check"
       - "Search Console Insights"

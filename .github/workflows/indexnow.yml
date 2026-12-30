@@ -1,0 +1,49 @@
+name: IndexNow
+
+# After each deploy, tells Bing which pages are new or changed (see
+# scripts/indexnow.js). Separate from Deploy Site because the Facebook and LinkedIn
+# publishers only run when that succeeds, and Bing being down must not stop them.
+
+on:
+  workflow_run:
+    workflows: ["Deploy Site"]
+    types: [completed]
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  submit:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Get the page fingerprints from the deploy
+        uses: actions/download-artifact@v4
+        with:
+          name: page-fingerprints
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      # What was last accepted. Saved only if this job succeeds. If it has expired,
+      # every page is sent again, which does no harm.
+      - uses: actions/cache@v4
+        with:
+          path: .indexnow
+          key: indexnow-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-
+
+      - name: Send new and changed pages
+        run: node scripts/indexnow.js submit page-fingerprints.json .indexnow/sent.json

@@ -13,6 +13,7 @@ import GuideSections from '../components/resource/GuideSections';
 import Faqs from '../components/resource/Faqs';
 import { BRIDGING_GUIDE, GUIDE_UPDATED } from '../data/bridgingGuide';
 import { faqSchemaFrom } from '../lib/faqSchema';
+import { ORG_REF, SITE } from '../lib/schema';
 import { pickHero } from '../components/resource/heroPool';
 import NotFound from './NotFound';
 import '../components/resource/ResourcePage.css';
@@ -22,7 +23,6 @@ import '../components/resource/ResourcePage.css';
 const ON_PAGE_FORM = ['bridging-loans', 'development-finance'];
 const ctaFor = (slug) => (ON_PAGE_FORM.includes(slug) ? '#quote' : `/chat-about-funding/${slug}`);
 
-const SITE = 'https://boxxfinance.co.uk';
 const BRIDGING_URL = `${SITE}/funding-solutions/bridging-loans`;
 const bridgingToc = [...BRIDGING_GUIDE.sections.map((s) => ({ id: headingId(s.h), text: s.h })), { id: 'section-faqs', text: 'Common questions' }];
 const bridgingSchema = [
@@ -35,7 +35,7 @@ const bridgingSchema = [
         description: 'Short-term loans secured on property, arranged for landlords, homeowners and property investors across the UK.',
         url: BRIDGING_URL,
         areaServed: 'GB',
-        provider: { '@type': 'Organization', name: 'Boxx Finance', url: SITE, telephone: '+44 333 006 8311' },
+        provider: ORG_REF,
     },
     {
         '@context': 'https://schema.org',
@@ -43,7 +43,7 @@ const bridgingSchema = [
         name: 'Bridging loans',
         url: BRIDGING_URL,
         dateModified: GUIDE_UPDATED,
-        publisher: { '@type': 'Organization', name: 'Boxx Finance', url: SITE },
+        publisher: ORG_REF,
     },
     faqSchemaFrom(BRIDGING_GUIDE.faqs),
 ];
@@ -71,7 +71,7 @@ const Service = ({ slug, service }) => {
                 title={service.metaTitle || service.title}
                 description={service.metaDescription || service.description}
                 keywords={service.metaKeywords}
-                schema={isBridging ? bridgingSchema : service.schema}
+                schema={isBridging ? bridgingSchema : { ...service.schema, provider: ORG_REF }}
                 type="service"
             />
             <ResourceHero

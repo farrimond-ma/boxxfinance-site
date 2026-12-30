@@ -155,7 +155,7 @@ async function loadCities(sheets) {
 const SERVICE_META = {
   'Bridging Finance': {
     slug: 'bridging-finance',
-    serviceUrl: '/funding-solutions/bridging-finance',
+    serviceUrl: '/funding-solutions/bridging-loans',
     category: 'Bridging Finance',
   },
 };

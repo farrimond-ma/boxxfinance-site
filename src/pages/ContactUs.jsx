@@ -4,7 +4,8 @@ import SEO from '../components/SEO';
 import QuoteSection from '../components/QuoteSection';
 import { ResourceHero } from '../components/resource/ResourceHero';
 import { useChatWidget } from '../components/chat/ChatWidgetContext';
-import { EMAIL, PHONE, PHONE_HREF, PHONE_SCHEMA, SMS_HREF, WHATSAPP, WHATSAPP_URL } from '../lib/contact';
+import { ORGANIZATION } from '../lib/schema';
+import { EMAIL, PHONE, PHONE_HREF, SMS_HREF, WHATSAPP, WHATSAPP_URL } from '../lib/contact';
 import './ContactUs.css';
 
 const schema = {
@@ -12,20 +13,7 @@ const schema = {
     '@type': 'ContactPage',
     name: 'Contact Boxx Finance',
     url: 'https://boxxfinance.co.uk/contact',
-    mainEntity: {
-        '@type': 'Organization',
-        name: 'Boxx Finance',
-        url: 'https://boxxfinance.co.uk',
-        telephone: PHONE_SCHEMA,
-        email: EMAIL,
-        address: {
-            '@type': 'PostalAddress',
-            streetAddress: 'Atrium Business Centre, North Caldeen Road',
-            addressLocality: 'Coatbridge',
-            postalCode: 'ML5 4EF',
-            addressCountry: 'GB',
-        },
-    },
+    mainEntity: ORGANIZATION,
 };
 
 const ContactUs = () => {

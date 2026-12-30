@@ -85,6 +85,11 @@ function faqsFromBody(html) {
   return out.filter((f) => f.q.endsWith('?') && f.a);
 }
 
+// Links to the bridging pages' old addresses go straight to the new ones, so readers
+// and crawlers skip the redirect. Done here because older articles and the content
+// queue in the Google Sheet both still hold the old address.
+const updateLinks = (json) => json.replace(/\/(funding-solutions|chat-about-funding)\/bridging-finance(?![\w/-])/g, '/$1/bridging-loans');
+
 function normaliseFaqSchema(item) {
   const key = item.schema ? 'schema' : item.faqSchema ? 'faqSchema' : null;
   if (!key) return item;
@@ -130,7 +135,7 @@ for (const { source, index, contentDir, heavyFields, slim, enrich, publishedOnly
     if (!item || item.status !== 'published') continue;
     const slug = String(item.slug || '');
     if (!/^[a-z0-9][a-z0-9-]*$/i.test(slug)) continue; // guard against path escapes
-    fs.writeFileSync(path.join(contentDir, `${slug}.json`), JSON.stringify(normaliseFaqSchema(item)));
+    fs.writeFileSync(path.join(contentDir, `${slug}.json`), updateLinks(JSON.stringify(normaliseFaqSchema(item))));
     written++;
   }
 

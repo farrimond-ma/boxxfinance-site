@@ -5,6 +5,7 @@ import PersonLinks from '../components/PersonLinks';
 import QuoteSection from '../components/QuoteSection';
 import { ResourceHero } from '../components/resource/ResourceHero';
 import { TEAM } from '../data/team';
+import { ORGANIZATION, personAnchor, personSchema } from '../lib/schema';
 import '../components/resource/ResourcePage.css';
 
 const schema = {
@@ -13,10 +14,8 @@ const schema = {
     name: 'About Boxx Finance',
     url: 'https://boxxfinance.co.uk/about-us',
     mainEntity: {
-        '@type': 'Organization',
-        name: 'Boxx Finance',
-        url: 'https://boxxfinance.co.uk',
-        employee: TEAM.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.title })),
+        ...ORGANIZATION,
+        employee: TEAM.map((p) => personSchema(p.name)),
     },
 };
 
@@ -51,7 +50,7 @@ const AboutUs = () => (
                 </div>
                 <h2 id="team">The team</h2>
                 {TEAM.map((p) => (
-                    <div className="who" key={p.name}>
+                    <div className="who" id={personAnchor(p.name)} key={p.name}>
                         <img src={p.image} alt={p.name} loading="lazy" />
                         <div>
                             <h3>{p.name}</h3>

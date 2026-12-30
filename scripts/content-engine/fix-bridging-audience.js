@@ -125,8 +125,8 @@ faqSchema: valid @type: FAQPage object, exactly matching the FAQ section in cont
 }
 
 async function regenerate(city, relatedBlogs) {
-  const serviceUrl = 'https://boxxfinance.co.uk/funding-solutions/bridging-finance';
-  const chatUrl = 'https://boxxfinance.co.uk/chat-about-funding/bridging-finance';
+  const serviceUrl = 'https://boxxfinance.co.uk/funding-solutions/bridging-loans';
+  const chatUrl = 'https://boxxfinance.co.uk/chat-about-funding/bridging-loans';
   const blogLinksText = relatedBlogs.length
     ? `\nRelated blog posts to link naturally in the body — the title is for reference only, write a 3-5 word keyword-rich anchor (never use the raw title as anchor text):\n${relatedBlogs.map((b) => `${b.url} — title: "${b.title}"`).join('\n')}`
     : '';

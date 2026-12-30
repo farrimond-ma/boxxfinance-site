@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import blogPosts from '../data/blogIndex.json';
 import SEO from '../components/SEO';
+import { ORG_REF, SITE, breadcrumbSchema, personSchema } from '../lib/schema';
 import ResourcePage from '../components/resource/ResourcePage';
 import ResourceHero from '../components/resource/ResourceHero';
 import { heroForPost } from '../components/resource/heroPool';
@@ -23,8 +24,6 @@ const AUTHORS = {
         linkedIn: 'https://www.linkedin.com/in/commercial-funding/',
     },
 };
-
-const SITE_URL = 'https://boxxfinance.co.uk';
 
 // Keyed by the post's service. Event names are what appear in Meta Events Manager.
 const PIXEL_EVENT_BY_SERVICE = {
@@ -90,7 +89,7 @@ const BlogPost = () => {
         description: fullPost?.excerpt || post.metaDescription || post.excerpt || '',
         // Matches DEFAULT_OG_IMAGE in SEO.jsx — header_bg.png was a retired
         // stock photo still being served to Google as an article image.
-        image: heroImage ? (heroImage.startsWith('http') ? heroImage : `${SITE_URL}${heroImage}`) : `${SITE_URL}/social-card.jpg`,
+        image: heroImage ? (heroImage.startsWith('http') ? heroImage : `${SITE}${heroImage}`) : `${SITE}/social-card.jpg`,
         // Real publication time where known — post.date is the SCHEDULED date
         // for the bridging pipeline and can run days early (see postDates.js).
         datePublished: publishedAtOf(post) || '',
@@ -100,10 +99,12 @@ const BlogPost = () => {
         // telling Google they had never been touched — understating freshness
         // on the whole evergreen library.
         dateModified: post.updatedAt || post.date || '',
-        author: { '@type': 'Person', name: post.author || 'Mark Higgins', url: `${SITE_URL}/` },
-        publisher: { '@type': 'Organization', name: 'Boxx Finance', logo: { '@type': 'ImageObject', url: `${SITE_URL}/boxx-finance-logo.png` } },
-        mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/insights/${post.slug}` },
+        author: personSchema(post.author || 'Mark Higgins'),
+        publisher: { ...ORG_REF, logo: { '@type': 'ImageObject', url: `${SITE}/boxx-finance-logo.png` } },
+        mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE}/insights/${post.slug}` },
     };
+
+    const crumbs = breadcrumbSchema([['Guides', '/insights'], [post.title, `/insights/${post.slug}`]]);
 
     const heroDescription = post.metaDescription || post.excerpt || '';
 
@@ -113,7 +114,7 @@ const BlogPost = () => {
                 title={post.metaTitle || post.title}
                 description={post.metaDescription || post.excerpt}
                 keywords={fullPost?.keywords}
-                schema={fullPost && fullPost.schema ? [articleSchema, fullPost.schema] : articleSchema}
+                schema={fullPost && fullPost.schema ? [articleSchema, crumbs, fullPost.schema] : [articleSchema, crumbs]}
                 type="article"
                 canonical={`/insights/${post.slug}`}
                 image={heroImage}

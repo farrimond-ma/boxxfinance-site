@@ -80,6 +80,10 @@ Options -Indexes -MultiViews
 
   RewriteRule ^contact-us/?$ /contact [R=301,L]
 
+  # /bridging-loans is only the folder holding the loan pages, so asking for it on
+  # its own gave a 403. The main bridging page is the one people are after.
+  RewriteRule ^bridging-loans/?$ /funding-solutions/bridging-loans [R=301,L]
+
   # ── Duplicate/cannibalising insights articles — CONSOLIDATED 2026-08-17 ────
   # An external AI review of the site (asked to compare it against a
   # competitor) flagged severe keyword cannibalisation: the same question
