@@ -22,12 +22,15 @@ const PATTERNS = [
   /\b(?:clients?|colleagues?) of ours\b|\bone of our (?:clients|borrowers|landlords|developers)\b/i,
   // "Most loans we arrange in Hitchin..." implies a track record
   /\b(?:most|majority of|typical|most common|most frequent) (?:[\w’'-]+ ){1,8}?we (?:arrange|handle|place|deal with)(?! (?:both|bridging|finance|loans|funding|more|larger|smaller|the|a|auction)\b)/i,
-  /\bwe recently (?:arranged|helped|funded|completed)\b/i,
+  /\b(?:we|boxx(?: finance)?|our team) (?:recently |once |also )?(?:arranged|helped|funded|completed|placed|secured|closed)\b(?!\s*$)/i,
 ];
 
 const NO_CLAIMS_RULE = `NO CLAIMS ABOUT PAST WORK (hard rule): never say or imply what Boxx Finance has done before. No numbers of loans or clients, no years of experience, no local track record, no completion speeds "we've achieved", no "we see", "we've seen" or "in our experience", and no client stories told as real. Say what Boxx does ("we arrange bridging loans for landlords") or what can happen ("a lender can decline..."). Label any example as made up: "This is an illustration, not a real client or a quote."`;
 
-const isClaim = (sentence) => PATTERNS.some((p) => p.test(sentence));
+// The three real deals in src/data/deals.js. A sentence about one of them is true.
+const CONFIRMED = /£3\.75m|\b11 properties\b|\b(?:32|37|44) days\b/;
+
+const isClaim = (sentence) => !CONFIRMED.test(sentence) && PATTERNS.some((p) => p.test(sentence));
 
 /** Sentences in a piece of HTML or plain text that claim past work. */
 function findUnsupportedClaims(text) {
