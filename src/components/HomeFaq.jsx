@@ -26,7 +26,7 @@ const HomeFaq = () => (
                 <p>
                     The questions we are asked most often. For detail on a specific situation,{' '}
                     <Link to="/insights">browse our guides</Link> or{' '}
-                    <Link to="/chat-about-funding/bridging-loans">talk to us about your case</Link>.
+                    <Link to="/bridging-loan-quote">talk to us about your case</Link>.
                 </p>
             </div>
             <FaqAccordion faqSchema={homeFaqSchema} />

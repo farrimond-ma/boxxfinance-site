@@ -31,8 +31,7 @@ export function serviceToSlug(service) {
 // a product we no longer promote. The page itself is untouched — only where
 // its "start your enquiry" button lands.
 export function serviceCtaTo(service) {
-    const slug = serviceToSlug(service);
-    if (!slug) return '/chat-about-funding';
-    if (!FOCUS_SERVICES.includes(slug)) return `/chat-about-funding/${RETIRED_SERVICE_CTA}`;
-    return `/chat-about-funding/${slug}`;
+    const slug = serviceToSlug(service) || 'bridging-loans';
+    const to = FOCUS_SERVICES.includes(slug) ? slug : RETIRED_SERVICE_CTA;
+    return to === 'bridging-loans' ? '/bridging-loan-quote' : `/chat-about-funding/${to}`;
 }

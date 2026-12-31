@@ -17,7 +17,7 @@ const NotFound = () => (
                     <Link to="/bridging-loan-calculator">Bridging loan calculator</Link>
                     <Link to="/insights">Guides</Link>
                     <Link to="/locations">Locations</Link>
-                    <Link to="/chat-about-funding">Get a quote</Link>
+                    <Link to="/bridging-loan-quote">Get a quote</Link>
                 </div>
             </div>
         </section>

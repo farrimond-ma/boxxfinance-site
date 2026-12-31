@@ -120,7 +120,7 @@ const Locations = () => {
                 title="Where we arrange loans"
                 description={`We arrange bridging loans all over the UK. Find your town below, from ${total} we’ve written about. The same team handles every case.`}
                 heroImage="/images/hero/home-older-terraces.webp"
-                primaryCtaTo="/chat-about-funding/bridging-loans"
+                primaryCtaTo="/bridging-loan-quote"
             />
 
             <div className="in locations-body">
@@ -177,7 +177,7 @@ const Locations = () => {
                         <h3>Need a bridging loan where you are?</h3>
                         <p>Tell us about the property and when you need the money.</p>
                     </div>
-                    <Link to="/chat-about-funding/bridging-loans" className="b">
+                    <Link to="/bridging-loan-quote" className="b">
                         Get my free quote
                     </Link>
                 </div>
@@ -199,11 +199,11 @@ const Locations = () => {
 
                 <p className="locations-anywhere">
                     Can’t see your town? We cover the whole of the UK, so{' '}
-                    <Link className="link" to="/chat-about-funding">tell us what you need</Link>.
+                    <Link className="link" to="/bridging-loan-quote">tell us what you need</Link>.
                 </p>
             </div>
 
-            <FinalCtaBand ctaTo="/chat-about-funding/bridging-loans" />
+            <FinalCtaBand ctaTo="/bridging-loan-quote" />
         </>
     );
 };

@@ -98,7 +98,7 @@ const Blog = () => {
                 title="Bridging loan and property guides"
                 description="Plain answers on bridging loans for homeowners, landlords and investors, plus the property news that affects them."
                 heroImage="/images/hero/home-brick-homes.webp"
-                primaryCtaTo="/chat-about-funding"
+                primaryCtaTo="/bridging-loan-quote"
             />
 
             <section className="sec">

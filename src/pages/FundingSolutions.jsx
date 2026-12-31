@@ -44,7 +44,7 @@ const FundingSolutions = () => (
             title="How we can fund it"
             description="We’re a broker, not a lender. Tell us what you’re trying to do and we’ll find a loan that suits it."
             heroImage="/images/hero/home-modern-estate.webp"
-            primaryCtaTo="/chat-about-funding"
+            primaryCtaTo="/bridging-loan-quote"
         />
         <section className="sec">
             <div className="in">

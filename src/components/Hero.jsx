@@ -38,7 +38,7 @@ const Hero = () => (
         /* Swapped with the funding-solutions hero on 2026-11-26 (Mark's call): this
            street scene sits better behind the homepage headline. */
         heroImage="/images/hero/bridging-5.webp"
-        primaryCtaTo="/chat-about-funding/bridging-loans"
+        primaryCtaTo="/bridging-loan-quote"
     />
 );
 

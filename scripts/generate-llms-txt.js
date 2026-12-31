@@ -103,7 +103,7 @@ function build() {
     L.push('- Website: ' + BASE_URL);
     L.push('- Phone: 0333 006 8311');
     L.push('- Email: hello@boxxfinance.co.uk');
-    L.push('- Enquiries: ' + BASE_URL + '/chat-about-funding/bridging-loans');
+    L.push('- Enquiries: ' + BASE_URL + '/bridging-loan-quote');
     L.push('- Based in: Coatbridge, Scotland. Covers the UK.');
     L.push('- Member of the NACFB (National Association of Commercial Finance Brokers), member 39886');
     L.push('');

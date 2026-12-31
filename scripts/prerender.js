@@ -321,6 +321,7 @@ function readSitemapRoutes() {
   // URLs are pasted into Facebook ads, messages and emails, where the preview bot reads the
   // served HTML and got the homepage's title and image for every one of them.
   const SHARED_NOINDEX_ROUTES = [
+    '/chat-about-funding', // old address of the quote page, still in messages and adverts
     '/your-enquiry',
     '/tell-us-what-you-need',
     '/bridging-enquiry',

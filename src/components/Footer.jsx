@@ -24,6 +24,7 @@ const Footer = () => (
                     <ul>
                         <li><Link to="/funding-solutions/bridging-loans">Bridging loans</Link></li>
                         <li><Link to="/funding-solutions/development-finance">Development finance</Link></li>
+                        <li><Link to="/bridging-loan-quote">Bridging loan quote</Link></li>
                         <li><Link to="/bridging-loan-calculator">Bridging loan calculator</Link></li>
                         {/* Gives every location page a sitewide crawl path. */}
                         <li><Link to="/locations">UK locations</Link></li>

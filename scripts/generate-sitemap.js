@@ -20,7 +20,7 @@ const staticRoutes = [
     '/partners',
     '/about-us',
     '/contact',
-    '/chat-about-funding',
+    '/bridging-loan-quote',
     '/bridging-loan-calculator',
     '/uk-sme-funding-index',
     '/privacy-policy',

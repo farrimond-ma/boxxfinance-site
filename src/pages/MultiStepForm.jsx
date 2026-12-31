@@ -3,32 +3,13 @@ import { Link, useParams } from 'react-router-dom';
 import SEO from '../components/SEO';
 import AmountBandSelect from '../components/AmountBandSelect';
 import EnquiryForm from '../components/EnquiryForm';
-import QuoteSection from '../components/QuoteSection';
+import BridgingQuotePage from './BridgingQuotePage';
 import { ResourceHero } from '../components/resource/ResourceHero';
 import { serviceContent } from '../data/services';
 import { GOOGLE_SCRIPT_URL, postForm, referralCode } from '../lib/enquiry';
 import { PHONE, PHONE_HREF } from '../lib/contact';
 import '../components/resource/ResourcePage.css';
 import './MultiStepForm.css';
-
-/** /chat-about-funding and /chat-about-funding/bridging-loans: the site's quote form. */
-const BridgingQuote = ({ canonical }) => (
-    <>
-        <SEO
-            title="Get a Bridging Loan Quote"
-            description="Tell us what the loan is for and how much you need. We’ll search our panel of 50+ lenders and ring you to talk it through. Free, with no obligation."
-            canonical={canonical}
-        />
-        <ResourceHero plain title="Get a bridging loan quote" description="Five quick questions. It’s free and there’s no obligation." showActions={false} />
-        <QuoteSection page="Quote page: /chat-about-funding" title="What happens next" text="One of the team will ring you to talk it through. If it’s urgent, ring us." />
-        <section className="sec">
-            <div className="in">
-                <h2>Building or converting?</h2>
-                <p>For larger building projects, use our <Link className="link" to="/development-finance-enquiry">development finance form</Link>.</p>
-            </div>
-        </section>
-    </>
-);
 
 // Helper component for currency input
 const CurrencyInput = ({ label, name, value, onChange, placeholder }) => {
@@ -306,7 +287,7 @@ const ServiceEnquiry = ({ service }) => {
 const MultiStepForm = () => {
     const { slug } = useParams();
     const service = slug && Object.hasOwn(serviceContent, slug) ? serviceContent[slug] : null;
-    if (!service || slug === 'bridging-loans') return <BridgingQuote canonical="/chat-about-funding" />;
+    if (!service || slug === 'bridging-loans') return <BridgingQuotePage />;
     if (slug === 'development-finance') return <EnquiryForm service="development" />;
     return <ServiceEnquiry key={slug} service={service} />;
 };

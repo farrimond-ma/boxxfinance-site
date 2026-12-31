@@ -88,7 +88,9 @@ function faqsFromBody(html) {
 // Links to the bridging pages' old addresses go straight to the new ones, so readers
 // and crawlers skip the redirect. Done here because older articles and the content
 // queue in the Google Sheet both still hold the old address.
-const updateLinks = (json) => json.replace(/\/(funding-solutions|chat-about-funding)\/bridging-finance(?![\w/-])/g, '/$1/bridging-loans');
+const updateLinks = (json) => json.replace(/\/(funding-solutions|chat-about-funding)\/bridging-finance(?![\w/-])/g, '/$1/bridging-loans')
+  // The quote page moved too. The old address still works, for links outside the site.
+  .replace(/\/chat-about-funding\/bridging-loans(?![\w/-])/g, '/bridging-loan-quote');
 
 function normaliseFaqSchema(item) {
   const key = item.schema ? 'schema' : item.faqSchema ? 'faqSchema' : null;

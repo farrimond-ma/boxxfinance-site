@@ -41,7 +41,7 @@ export const ResourceHero = ({ crumb, title, description, heroImage, primaryCtaT
     </section>
 );
 
-export const FinalCtaBand = ({ ctaTo = '/chat-about-funding', title = 'Ready to talk it through?' }) => (
+export const FinalCtaBand = ({ ctaTo = '/bridging-loan-quote', title = 'Ready to talk it through?' }) => (
     <section className="end">
         <div className="in">
             <div>
