@@ -461,7 +461,7 @@ const STORY_LINKS = [
   {
     theme: 'mortgage decline or credit history',
     match: /mortgage (?:rejected|declined|refused|decline)|credit score|adverse credit|bad credit|\bccj\b|county court judgment|mortgage prisoner|affordability (?:rules|criteria|test)/i,
-    url: 'https://boxxfinance.co.uk/insights/bridging-loan-bad-credit-uk',
+    url: 'https://boxxfinance.co.uk/insights/bridging-lenders-no-credit-check-uk',
   },
   {
     theme: 'landlords and buy-to-let',

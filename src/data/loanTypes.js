@@ -49,7 +49,7 @@ export const LOAN_TYPES = [
             ] },
             { h: 'What the loan does', p: [
                 'It repays the lender that’s taking action, along with the arrears and their costs. You then have a set period, usually several months, to sell the property at a proper price or refinance it.',
-                'It works when there’s enough equity in the property, or in another one you own, and a realistic way to repay at the end. Missed payments don’t rule you out, because the lender is mainly looking at the property and your plan.',
+                'It works when there’s enough equity in the property, or in another one you own, and a realistic way to repay at the end. <a href="/insights/bridging-lenders-no-credit-check-uk">Missed payments or a CCJ</a> don’t rule you out, because the lender is mainly looking at the property and your plan.',
                 'The interest can often be added to the loan instead of being paid each month, which helps if money is already tight. It does mean you owe more at the end, so we’ll show you the full amount to repay before you decide.',
             ] },
             { h: 'How you’d pay it back', p: ['This is the first thing a lender will ask, and it’s the part we’ll spend most time on with you.'], ul: [
@@ -134,7 +134,7 @@ export const LOAN_TYPES = [
                 '<strong>Leave it in place.</strong> A second charge loan sits behind your mortgage, so you keep the rate you have. Your current lender normally has to agree.',
             ], after: ['How much you can raise depends on the property’s value, what’s already owed on it and how you’ll repay the loan.'] },
             { h: 'How you’d pay it back', p: ['A bridging loan is short, so you need a way out of it from the start.'], ul: [
-                '<strong>Move to a longer mortgage.</strong> We’ll look at what a mortgage lender is likely to ask for, such as the rent, the condition of the property and your credit history, before you take the bridging loan.',
+                '<strong>Move to a longer mortgage.</strong> We’ll look at what a mortgage lender is likely to ask for, such as the rent, the condition of the property and <a href="/insights/bridging-lenders-no-credit-check-uk">your credit history</a>, before you take the bridging loan.',
                 '<strong>Sell the property.</strong> You’ll need a realistic price and enough time for a buyer to complete.',
                 '<strong>Sell another property.</strong> This can clear the loan and leave you with the ones you want to keep.',
             ] },

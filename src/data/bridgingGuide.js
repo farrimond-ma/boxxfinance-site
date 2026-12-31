@@ -6,7 +6,7 @@
 //
 // Same shape as the sections in loanTypes.js. Figures are the approved panel
 // ones; loans come from deals.js. The cost example is the calculator's own sum.
-export const GUIDE_UPDATED = '2026-12-26';
+export const GUIDE_UPDATED = '2026-12-31';
 
 export const BRIDGING_GUIDE = {
     sections: [
@@ -36,7 +36,7 @@ export const BRIDGING_GUIDE = {
             '<strong>A realistic way to repay.</strong> Lenders call this your exit. It’s usually a sale or a mortgage, and they’ll ask for proof.',
             '<strong>A property they’re happy to lend on.</strong> Many will accept homes that need work, empty buildings, shops with flats above and land, which a normal mortgage lender may turn down.',
         ], after: [
-            'Your income matters less than it does for a mortgage, unless you’ll be paying the interest each month. Bad credit doesn’t rule you out either. Lenders will ask what happened and check it won’t stop you repaying, which matters most if you plan to move to a mortgage.',
+            'Your income matters less than it does for a mortgage, unless you’ll be paying the interest each month. <a href="/insights/bridging-lenders-no-credit-check-uk">Bad credit</a> doesn’t rule you out either. Lenders will ask what happened and check it won’t stop you repaying, which matters most if you plan to move to a mortgage.',
         ] },
         { h: 'What can you use one for?', p: ['Each of these has its own page with more detail.'], ul: [
             '<a href="/bridging-loans/stop-repossession">Stopping a repossession</a>, or dealing with a receiver',
