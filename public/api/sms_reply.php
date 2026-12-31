@@ -21,6 +21,8 @@ if (!file_exists($configPath)) {
     exit;
 }
 $config = require $configPath;
+// Set here, not read from config.php; see chat.php.
+$config['PHONE_NUMBER'] = '0333 006 8311';
 require_once __DIR__ . '/prompt.php';
 
 // Shared-secret auth, same idea as the CRM's own intake_key — this endpoint costs real API money
