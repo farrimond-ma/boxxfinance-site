@@ -39,6 +39,10 @@ if (!file_exists($configPath)) {
     exit;
 }
 $config = require $configPath;
+// The public phone number is set here, not read from config.php: that file only
+// lives on the server, so it kept giving out the old number after a change.
+// Keep in step with src/lib/contact.js.
+$config['PHONE_NUMBER'] = '0333 006 8311';
 
 require_once __DIR__ . '/prompt.php';
 
