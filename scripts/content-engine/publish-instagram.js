@@ -1,5 +1,6 @@
 ﻿require('dotenv').config();
 const { plainSocialText } = require('./lib/plain-social-text');
+const { writeSocialPost } = require('./lib/write-social-post');
 const GITHUB_OWNER = process.env.GITHUB_OWNER || 'farrimond-ma';
 const GITHUB_REPO  = process.env.GITHUB_REPO  || 'boxxfinance-site';
 const BLOG_FILE    = 'src/data/blogPosts.json';
@@ -65,8 +66,10 @@ async function generateCaption(post) {
   const text = getArticleText(post, 2000);
   const url  = post.url.startsWith('http') ? post.url : SITE_URL + post.url;
   const prompt = 'Write an Instagram caption for Boxx Finance.\nTitle: ' + post.title + (text ? '\nContent: ' + text : '') + '\n\nCaption requirements:\n- Hook line (max 15 words) that shows above "more"\n- 3-4 punchy lines from the article\n- 4-5 natural emojis\n- CTA: "Link in bio" or similar\n- Blank line then 20-25 hashtags on one line\n\nFormat:\nCAPTION:\n[hook]\n\n[body]\n\n[cta]\n\nHASHTAGS:\n#tag1 #tag2 ...';
-  const r = await anthropic.messages.create({ model:'claude-haiku-4-5-20251001', max_tokens:600, messages:[{role:'user',content:prompt}] });
-  const t = r.content[0].type === 'text' ? plainSocialText(r.content[0].text) : '';
+  const t = await writeSocialPost(async (rule) => {
+    const r = await anthropic.messages.create({ model:'claude-haiku-4-5-20251001', max_tokens:600, messages:[{role:'user',content:prompt + '\n\n' + rule}] });
+    return r.content[0].type === 'text' ? plainSocialText(r.content[0].text) : '';
+  });
   const cap = (t.match(/CAPTION:\n([\s\S]*?)(?=HASHTAGS:|$)/) || ['',''])[1].trim();
   const tags = (t.match(/HASHTAGS:\n([\s\S]*)$/) || ['',''])[1].trim();
   return tags ? cap + '\n\n' + tags : cap;

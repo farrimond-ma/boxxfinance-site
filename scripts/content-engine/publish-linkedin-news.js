@@ -1,5 +1,6 @@
 require('dotenv').config();
 const { plainSocialText } = require('./lib/plain-social-text');
+const { writeSocialPost } = require('./lib/write-social-post');
 const { Octokit } = require('@octokit/rest');
 const Anthropic = require('@anthropic-ai/sdk');
 const { getAccessToken } = require('./linkedin-token');
@@ -157,13 +158,14 @@ Write a LinkedIn commentary (80-120 words total):
 
 Output the commentary text only. No labels, no preamble.`;
 
-  const r = await anthropic.messages.create({
-    model: 'claude-haiku-4-5-20251001',
-    max_tokens: 400,
-    messages: [{ role: 'user', content: prompt }],
+  return writeSocialPost(async (rule) => {
+    const r = await anthropic.messages.create({
+      model: 'claude-haiku-4-5-20251001',
+      max_tokens: 400,
+      messages: [{ role: 'user', content: `${prompt}\n\n${rule}` }],
+    });
+    return r.content[0].type === 'text' ? plainSocialText(r.content[0].text) : '';
   });
-
-  return r.content[0].type === 'text' ? plainSocialText(r.content[0].text) : '';
 }
 
 // ── LinkedIn API ──────────────────────────────────────────────────────────────

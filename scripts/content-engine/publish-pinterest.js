@@ -1,5 +1,6 @@
 ﻿require('dotenv').config();
 const { plainSocialText } = require('./lib/plain-social-text');
+const { writeSocialPost } = require('./lib/write-social-post');
 const GITHUB_OWNER = process.env.GITHUB_OWNER || 'farrimond-ma';
 const GITHUB_REPO  = process.env.GITHUB_REPO  || 'boxxfinance-site';
 const BLOG_FILE    = 'src/data/blogPosts.json';
@@ -67,8 +68,10 @@ function getBoardId(service) {
 async function generatePinDescription(post) {
   const text = getArticleText(post, 1500);
   const prompt = 'Write a Pinterest pin description for Boxx Finance.\nTitle: ' + post.title + (text ? '\nContent: ' + text : '') + '\n\n150-300 chars, useful insight, ends with 3-5 hashtags. Return ONLY the description.';
-  const r = await anthropic.messages.create({ model:'claude-haiku-4-5-20251001', max_tokens:200, messages:[{role:'user',content:prompt}] });
-  return r.content[0].type === 'text' ? plainSocialText(r.content[0].text) : post.title;
+  return writeSocialPost(async (rule) => {
+    const r = await anthropic.messages.create({ model:'claude-haiku-4-5-20251001', max_tokens:200, messages:[{role:'user',content:prompt + '\n\n' + rule}] });
+    return r.content[0].type === 'text' ? plainSocialText(r.content[0].text) : post.title;
+  });
 }
 
 async function createPin(post, description, imageUrl, boardId) {

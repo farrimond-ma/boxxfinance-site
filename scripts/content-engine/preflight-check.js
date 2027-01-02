@@ -146,11 +146,25 @@ async function checkSheets() {
  * Checking the token directly means a stale token is caught the morning it dies
  * rather than on the next scheduled post.
  */
+// A member login lasts 60 days and cannot be renewed without signing in again,
+// so the warning has to come before it dies. Returns null if LinkedIn won't say.
+async function linkedInDaysLeft(token) {
+  const { LINKEDIN_CLIENT_ID: id, LINKEDIN_CLIENT_SECRET: secret } = process.env;
+  if (!id || !secret) return null;
+  const res = await fetch('https://www.linkedin.com/oauth/v2/introspectToken', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ client_id: id, client_secret: secret, token }),
+  });
+  if (!res.ok) return null;
+  const { expires_at: expiresAt } = await res.json();
+  return expiresAt ? Math.floor((expiresAt * 1000 - Date.now()) / 86400000) : null;
+}
+
 async function checkLinkedIn() {
   const tokens = [
     ['LinkedIn (org)', process.env.LINKEDIN_ORG_ACCESS_TOKEN],
     ['LinkedIn (Mark)', process.env.LINKEDIN_ACCESS_TOKEN_MARK],
-    ['LinkedIn (Andrew)', process.env.LINKEDIN_ACCESS_TOKEN_ANDREW],
   ];
   for (const [label, token] of tokens) {
     if (!token) { record(label, false, 'token not set', { fatal: false }); continue; }
@@ -159,7 +173,12 @@ async function checkLinkedIn() {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
-        record(label, true, 'token valid');
+        const days = await linkedInDaysLeft(token).catch(() => null);
+        if (days !== null && days <= 14) {
+          record(label, false, `LOGIN RUNS OUT IN ${days} DAYS. Sign in again before then or LinkedIn posts will stop.`, { fatal: false });
+        } else {
+          record(label, true, days === null ? 'token valid (could not read its expiry date)' : `token valid, ${days} days left`);
+        }
       } else if (res.status === 401) {
         record(label, false, 'TOKEN EXPIRED — regenerate it; LinkedIn posts will fail.', { fatal: false });
       } else {

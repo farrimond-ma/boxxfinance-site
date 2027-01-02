@@ -1,5 +1,6 @@
 ﻿require('dotenv').config();
 const { plainSocialText } = require('./lib/plain-social-text');
+const { writeSocialPost } = require('./lib/write-social-post');
 const { Octokit } = require('@octokit/rest');
 const Anthropic = require('@anthropic-ai/sdk');
 const { getAccessToken } = require('./linkedin-token');
@@ -89,7 +90,7 @@ const POST_FORMATS = [
     name: 'story',
     emojis: false,
     wordRange: '180-230',
-    instructions: `Opens with a real-feeling scenario or case ("A business owner came to us needing X..." — no real names). Describe the challenge, the approach, the outcome. Close with a one-sentence lesson and a CTA. 3-4 hashtags on the last line.`,
+    instructions: `Opens with "Say you..." or "Imagine you..." and puts the reader in a situation from the article. It must be plainly hypothetical: never a real client, never something Boxx has done. Describe the problem, the options, and what to check first. Close with a one-sentence lesson and a CTA. 3-4 hashtags on the last line.`,
   },
   {
     name: 'take',
@@ -123,8 +124,10 @@ async function generateLinkedInPost(post, author) {
   const base = `You are writing a LinkedIn post for ${author} at Boxx Finance.\n\nPost format: ${fmt.name}\nWord count: ${fmt.wordRange} words\n${emojiLine}\n\nInstructions:\n${fmt.instructions}\n\nHashtags in POST only. FIRST_COMMENT has no hashtags and NO URL or link — just one teaser sentence (we add the link separately).\n\nFormat:\nPOST:\n[text + hashtags]\n\nFIRST_COMMENT:\n[one teaser sentence, no URL, no hashtags]`;
   const src  = text ? `Article: "${post.title}"\nContent: ${text}\n\n${base}` : `Topic: "${post.title}"\n\n${base}`;
 
-  const r = await anthropic.messages.create({ model:'claude-haiku-4-5-20251001', max_tokens:700, messages:[{role:'user',content:src}] });
-  const t = r.content[0].type === 'text' ? plainSocialText(r.content[0].text) : '';
+  const t = await writeSocialPost(async (rule) => {
+    const r = await anthropic.messages.create({ model:'claude-haiku-4-5-20251001', max_tokens:700, messages:[{role:'user',content:`${src}\n\n${rule}`}] });
+    return r.content[0].type === 'text' ? plainSocialText(r.content[0].text) : '';
+  });
 
   // Strip any URL the model included despite instructions, then append the real one.
   let commentText = (t.match(/FIRST_COMMENT:\n([\s\S]*?)$/) || ['',''])[1].trim();
